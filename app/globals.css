@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { background: #F3EAF2; }
+body { color: #2B2233; font-family: Nunito, ui-rounded, system-ui, sans-serif; font-weight: 500; -webkit-tap-highlight-color: transparent; }
+* { min-width: 0; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+.emoji3d { filter: drop-shadow(0 10px 14px rgba(150, 80, 130, .22)); user-select: none; -webkit-user-drag: none; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
