@@ -5,18 +5,30 @@ import { useState } from 'react';
 import { Emoji3D } from '@/components/Emoji3D';
 import { Button } from '@/components/ui';
 import { setState } from '@/lib/store';
+import { LIVE } from '@/lib/supa';
+import { parentSignIn, useLive } from '@/lib/live';
 
 /** Ota-onalar kirishi: login va parolni bog'cha rahbari beradi (email va SMS shart emas) */
 export function ParentLogin() {
   const [login, setLogin] = useState('');
   const [pass, setPass] = useState('');
   const [show, setShow] = useState(false);
-  const [err, setErr] = useState('');
+  const { msg } = useLive();
+  const [err, setErr] = useState(msg);
+  const [busy, setBusy] = useState(false);
   const enter = () => setState((s) => ({ ...s, parentIn: true }));
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (login.trim().toLowerCase() === 'dilnoza' && pass === '1234') enter();
-    else setErr('Login yoki parol noto‘g‘ri. Namunada: dilnoza / 1234');
+    if (!LIVE) {
+      if (login.trim().toLowerCase() === 'dilnoza' && pass === '1234') enter();
+      else setErr('Login yoki parol noto‘g‘ri. Namunada: dilnoza / 1234');
+      return;
+    }
+    if (!login.trim() || !pass) return setErr('Login va parolni yozing');
+    setBusy(true);
+    const m = await parentSignIn(login, pass);
+    setBusy(false);
+    if (m) setErr(m);
   };
   const box = 'flex h-14 items-center gap-3 rounded-[18px] bg-white px-4 shadow-soft focus-within:ring-2 focus-within:ring-brand';
   return (
@@ -35,8 +47,8 @@ export function ParentLogin() {
           <input value={pass} onChange={(e) => { setPass(e.target.value); setErr(''); }} type={show ? 'text' : 'password'} placeholder="Parol" autoComplete="current-password" className="h-full flex-1 bg-transparent text-[16px] font-semibold outline-none placeholder:text-mute" />
           <button type="button" onClick={() => setShow((x) => !x)} aria-label={show ? 'Parolni yashirish' : 'Parolni ko‘rsatish'} className="text-mute">{show ? <EyeOff size={20} /> : <Eye size={20} />}</button></label>
         {err && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1, x: [0, -6, 6, 0] }} className="px-1 text-[13.5px] font-bold text-brand">{err}</motion.p>}
-        <Button full>Kirish</Button>
-        <button type="button" onClick={enter} className="h-12 rounded-full bg-white/70 text-[15px] font-extrabold text-solid-purple backdrop-blur">Demo kirish</button>
+        <Button full>{busy ? 'Kirilmoqda…' : 'Kirish'}</Button>
+        <button type="button" onClick={enter} className="h-12 rounded-full bg-white/70 text-[15px] font-extrabold text-solid-purple backdrop-blur">{LIVE ? 'Namunani ko‘rish' : 'Demo kirish'}</button>
       </motion.form>
       <div className="relative mt-auto pt-8 text-center text-[13px] font-semibold leading-relaxed text-mute">
         Login va parolni bog‘cha beradi.<br />Unutgan bo‘lsangiz, tarbiyachiga murojaat qiling.

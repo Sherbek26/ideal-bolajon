@@ -1,12 +1,13 @@
 'use client';
 import { motion } from 'framer-motion';
-import { Baby, Users, GraduationCap, Settings, MessageSquareWarning, LogOut, Palette, Globe, BellRing } from 'lucide-react';
+import { Baby, Users, GraduationCap, Settings, MessageSquareWarning, LogOut, Palette, Globe, BellRing, KeyRound } from 'lucide-react';
 import { useState } from 'react';
 import { Item, KV, PinkIcon, Row, Screen, Sheet, Switch } from '@/components/screen';
 import { Emoji3D } from '@/components/Emoji3D';
 import { Button, Chip, item } from '@/components/ui';
 import { child, groupInfo, teachers } from '@/lib/demo';
 import { setState, useStore } from '@/lib/store';
+import { changePassword, parentSignOut, useLive } from '@/lib/live';
 
 export function Profile({ go }: { go: (p: string) => void }) {
   const [out, setOut] = useState(false);
@@ -35,7 +36,7 @@ export function Profile({ go }: { go: (p: string) => void }) {
       </motion.div>
       <Sheet open={out} onClose={() => setOut(false)} title="Chiqmoqchimisiz?">
         <p className="text-[15px] font-semibold text-mute">Qayta kirish uchun bog&apos;cha bergan login va parolingiz kerak bo&apos;ladi.</p>
-        <div className="mt-5 grid grid-cols-2 gap-2.5"><Button variant="soft" onClick={() => setOut(false)}>Qolish</Button><Button onClick={() => { setOut(false); setState((s) => ({ ...s, parentIn: false })); }}>Chiqish</Button></div>
+        <div className="mt-5 grid grid-cols-2 gap-2.5"><Button variant="soft" onClick={() => setOut(false)}>Qolish</Button><Button onClick={() => { setOut(false); parentSignOut(); }}>Chiqish</Button></div>
       </Sheet>
     </div>
   );
@@ -87,7 +88,34 @@ export function Teachers({ onBack }: { onBack: () => void }) {
   );
 }
 
+function PasswordBox() {
+  const [p1, setP1] = useState('');
+  const [p2, setP2] = useState('');
+  const [msg, setMsg] = useState('');
+  const [busy, setBusy] = useState(false);
+  const save = async (e: React.FormEvent) => {
+    e.preventDefault(); setMsg('');
+    if (p1.length < 6) return setMsg('Parol kamida 6 belgi bo‘lsin');
+    if (p1 !== p2) return setMsg('Parollar bir xil emas');
+    setBusy(true);
+    const err = await changePassword(p1);
+    setBusy(false);
+    if (err) return setMsg(err);
+    setP1(''); setP2(''); setMsg('Parol o‘zgartirildi ✓');
+  };
+  const box = 'h-12 w-full rounded-[16px] bg-bg px-4 text-[16px] font-semibold outline-none focus:ring-2 focus:ring-brand/40';
+  return (
+    <form onSubmit={save} className="flex flex-col gap-2.5 rounded-[26px] bg-white p-4 shadow-soft">
+      <input type="password" value={p1} onChange={(e) => setP1(e.target.value)} placeholder="Yangi parol" autoComplete="new-password" className={box} />
+      <input type="password" value={p2} onChange={(e) => setP2(e.target.value)} placeholder="Yangi parolni takrorlang" autoComplete="new-password" className={box} />
+      {msg && <p className="px-1 text-[13.5px] font-bold text-brand">{msg}</p>}
+      <Button full>{busy ? 'Saqlanmoqda…' : 'Parolni saqlash'}</Button>
+    </form>
+  );
+}
+
 export function SettingsScreen({ onBack }: { onBack: () => void }) {
+  const live = useLive();
   const lang = useStore((s) => s.lang);
   const notif = useStore((s) => s.notif);
   const setN = (k: keyof typeof notif, v: boolean) => setState((s) => ({ ...s, notif: { ...s.notif, [k]: v } }));
@@ -109,6 +137,10 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
           </div>
         ))}
       </Item>
+      {live.status === 'in' && <>
+        <Item className="mb-2 mt-6 flex items-center gap-2 px-1 text-[17px] font-extrabold"><KeyRound size={18} className="text-brand" />Parolni o‘zgartirish</Item>
+        <Item><PasswordBox /></Item>
+      </>}
     </Screen>
   );
 }

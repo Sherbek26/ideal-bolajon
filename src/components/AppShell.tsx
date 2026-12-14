@@ -22,6 +22,7 @@ import { Reels } from '@/screens/Reels';
 import { Assistant } from '@/screens/Assistant';
 import { ParentLogin } from '@/screens/ParentLogin';
 import { useStore } from '@/lib/store';
+import { startLive, useLive } from '@/lib/live';
 
 const slide = {
   initial: { x: '100%' },
@@ -60,8 +61,11 @@ function renderPage(key: string, { go, back }: Nav) {
 
 /** Telefon kengligidagi ilova qobig'i: tablar + o'ngdan suzib kiradigan sahifalar to'plami */
 export function AppShell() {
-  const signedIn = useStore((s) => s.parentIn);
-  if (!signedIn) return <PhoneFrame><div className="no-scrollbar h-full overflow-y-auto"><ParentLogin /></div></PhoneFrame>;
+  const demoIn = useStore((s) => s.parentIn);
+  const live = useLive();
+  useEffect(() => { startLive(); }, []);
+  if (live.status === 'loading' && !demoIn) return <PhoneFrame><div className="grid h-full place-items-center"><span className="h-10 w-10 animate-spin rounded-full border-4 border-brand-soft border-t-brand" /></div></PhoneFrame>;
+  if (!(demoIn || live.status === 'in')) return <PhoneFrame><div className="no-scrollbar h-full overflow-y-auto"><ParentLogin /></div></PhoneFrame>;
   return <SignedIn />;
 }
 

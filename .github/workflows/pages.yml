@@ -24,6 +24,9 @@ jobs:
         env:
           GITHUB_PAGES: '1'
           PAGES_BASE_PATH: /${{ github.event.repository.name }}
+          # Ochiq (publishable) kalit: brauzer uchun mo'ljallangan, himoyani bazadagi RLS qoidalari beradi
+          NEXT_PUBLIC_SUPABASE_URL: https://ubbdwuwblrizktoqhkrt.supabase.co
+          NEXT_PUBLIC_SUPABASE_KEY: sb_publishable_h_XrgTdA3B8X6DqATBB4ow_wwzlYaU_
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

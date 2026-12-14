@@ -1,6 +1,7 @@
 'use client';
 // Kichik global holat: brauzerda (localStorage) saqlanadi. Keyin Supabase bilan almashadi.
 import { useSyncExternalStore } from 'react';
+import { LIVE } from './supa';
 
 export type RequestItem = { id: string; type: string; date: string; note: string; status: 'pending' | 'accepted' | 'rejected'; created: number; reply?: string };
 /** Admin paneldan yuklangan surat (namunada brauzerda saqlanadi) */
@@ -26,6 +27,8 @@ try {
   const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(KEY) : null;
   if (raw) state = { ...initial, ...JSON.parse(raw) };
 } catch { /* localStorage yo'q bo'lishi mumkin */ }
+// Haqiqiy saytda namunaga kirish faqat shu ochilishda amal qiladi: har safar login sahifasi chiqadi
+if (LIVE) state = { ...state, parentIn: false };
 
 const subs = new Set<() => void>();
 export function setState(fn: (s: State) => State) {

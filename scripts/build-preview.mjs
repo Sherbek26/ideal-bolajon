@@ -9,7 +9,7 @@ mkdirSync(out, { recursive: true });
 await build({
   entryPoints: ['src/preview.tsx'], bundle: true, minify: true, format: 'iife', outfile: `${out}/app.js`,
   jsx: 'automatic', target: 'es2019', alias: { '@': './src' },
-  define: { 'process.env.NEXT_PUBLIC_ASSET_BASE': '"./"', 'process.env.NODE_ENV': '"production"' }
+  define: { 'process.env.NEXT_PUBLIC_ASSET_BASE': '"./"', 'process.env.NEXT_PUBLIC_SUPABASE_URL': '""', 'process.env.NEXT_PUBLIC_SUPABASE_KEY': '""', 'process.env.NODE_ENV': '"production"' }
 });
 execSync(`npx tailwindcss -i app/globals.css -o ${out}/app.css --minify`, { stdio: 'inherit' });
 const css = readFileSync(`${out}/app.css`, 'utf8');
