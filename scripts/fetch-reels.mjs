@@ -8,8 +8,8 @@ const OUT = new URL('../public/reels.json', import.meta.url);
 const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_KEY;
 const UA = { 'user-agent': 'Mozilla/5.0 (IdealBolajon reels builder)', 'accept-language': 'en' };
-const BAD = /(\blive\b|стрим|прямой эфир|трансляц|\bstream|trailer|трейлер|teaser|тизер|реклама|\bad\b|giveaway|розыгрыш|horror|ужас|scary|halloween|хэллоуин|hanukkah|версия\)|сквозь вселенные|reaction|реакция|prank|пранк|unboxing|распаковка)/i;
-const PER_CHANNEL = 12;
+const BAD = /(\blive\b|стрим|прямой эфир|трансляц|\bstream|trailer|трейлер|teaser|тизер|реклама|\bad\b|giveaway|розыгрыш|horror|ужас|scary|halloween|хэллоуин|hanukkah|версия\)|сквозь вселенные|reaction|реакция|prank|пранк|unboxing|распаковка|rojdestvo|christmas|рождеств|xmas)/i;
+const PER_CHANNEL = 15;
 
 async function get(url, ms = 15000, extra = {}) {
   const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);

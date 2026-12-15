@@ -1,29 +1,103 @@
 {
-  "_note": "Faqat bolalar uchun rasmiy kanallar. expect: RSS sarlavhasida bo'lishi shart bo'lgan so'z (noto'g'ri kanal tushib qolmasligi uchun).",
+  "_note": "Faqat o'zbek tilidagi bolalar uchun rasmiy kanallar. expect: RSS sarlavhasida bo'lishi shart bo'lgan so'z (noto'g'ri kanal tushib qolmasligi uchun).",
   "channels": [
-    { "channel": "UCRv76wLBC73jiP7LX4C3l8Q", "name": "Маша и Медведь", "lang": "ru", "expect": "Маша" },
-    { "channel": "UC5A-Wp9ujcr5g9sYagAafEA", "name": "Смешарики", "lang": "ru", "expect": "Smeshariki" },
-    { "channel": "UCs_uv3QyUIQjBoL1Ij5BdlQ", "name": "Фиксики", "lang": "ru", "expect": "Фиксики" },
-    { "channel": "@tri_kota", "name": "Три кота", "lang": "ru", "expect": "Три кота" },
-    { "channel": "UCLsooMJoIpl_7ux2jvdPB-Q", "name": "Super Simple Songs", "lang": "en", "expect": "Super Simple" },
-    { "channel": "UCPlwvN0w4qFSP1FllALB92w", "name": "Numberblocks", "lang": "en", "expect": "Numberblocks" },
-    { "channel": "@PeppaPigOfficial", "name": "Peppa Pig", "lang": "en", "expect": "Peppa" },
-    { "channel": "@SesameStreet", "name": "Sesame Street", "lang": "en", "expect": "Sesame" }
+    {
+      "channel": "@AqlvoyChannel",
+      "name": "Aqlvoy",
+      "lang": "uz",
+      "expect": "Aqlvoy"
+    },
+    {
+      "channel": "UCJlgbSin_UacAnOXuRNw69Q",
+      "name": "Kids Tv Uzbekistan",
+      "lang": "uz",
+      "expect": "Kids Tv Uzbekistan"
+    }
   ],
   "pins": [
-    { "id": "_ODgPXyiuP0", "title": "Qiziqarli matematika", "channel": "Maktabgacha va maktab ta'limi vazirligi", "lang": "uz" },
-    { "id": "4qCgeti4zW4", "title": "Charxpalak", "channel": "Maktabgacha va maktab ta'limi vazirligi", "lang": "uz" },
-    { "id": "wCDHEeD2J68", "title": "Super kitob", "channel": "Maktabgacha va maktab ta'limi vazirligi", "lang": "uz" },
-    { "id": "3gnH_Hrat8w", "title": "Avtosarguzashtlar", "channel": "Maktabgacha va maktab ta'limi vazirligi", "lang": "uz" },
-    { "id": "T4Ls0tuO0Nk", "title": "Aqltoy sarguzashtlari", "channel": "Maktabgacha va maktab ta'limi vazirligi", "lang": "uz" },
-    { "id": "72YM1rqWpQg", "title": "Jajji pari", "channel": "Maktabgacha va maktab ta'limi vazirligi", "lang": "uz" },
-    { "id": "uuFwYoo3YPs", "title": "Qari bilganni pari bilmas", "channel": "Maktabgacha va maktab ta'limi vazirligi", "lang": "uz" },
-    { "id": "nTrNzlWaUzw", "title": "Rustam va Said", "channel": "Maktabgacha va maktab ta'limi vazirligi", "lang": "uz" },
-    { "id": "KhvI4h0tlMs", "title": "Quyosh yurti pahlavoni", "channel": "Maktabgacha va maktab ta'limi vazirligi", "lang": "uz" },
-    { "id": "r3iJ1y7Ceic", "title": "G'ildirakli uy", "channel": "Maktabgacha va maktab ta'limi vazirligi", "lang": "uz" },
-    { "id": "SPRJ4Ie5dJk", "title": "Quvvat", "channel": "Maktabgacha va maktab ta'limi vazirligi", "lang": "uz" },
-    { "id": "4yYI0ZOrPF4", "title": "Dovyurak oshpaz", "channel": "Maktabgacha va maktab ta'limi vazirligi", "lang": "uz" },
-    { "id": "KYofXUmAFCo", "title": "To'g'rivoy va Egrivoy", "channel": "Maktabgacha va maktab ta'limi vazirligi", "lang": "uz" },
-    { "id": "kGK1rcGOWQE", "title": "Afandi va laqma boy", "channel": "Maktabgacha va maktab ta'limi vazirligi", "lang": "uz" }
+    {
+      "id": "_ODgPXyiuP0",
+      "title": "Qiziqarli matematika",
+      "channel": "Maktabgacha va maktab ta'limi vazirligi",
+      "lang": "uz"
+    },
+    {
+      "id": "4qCgeti4zW4",
+      "title": "Charxpalak",
+      "channel": "Maktabgacha va maktab ta'limi vazirligi",
+      "lang": "uz"
+    },
+    {
+      "id": "wCDHEeD2J68",
+      "title": "Super kitob",
+      "channel": "Maktabgacha va maktab ta'limi vazirligi",
+      "lang": "uz"
+    },
+    {
+      "id": "3gnH_Hrat8w",
+      "title": "Avtosarguzashtlar",
+      "channel": "Maktabgacha va maktab ta'limi vazirligi",
+      "lang": "uz"
+    },
+    {
+      "id": "T4Ls0tuO0Nk",
+      "title": "Aqltoy sarguzashtlari",
+      "channel": "Maktabgacha va maktab ta'limi vazirligi",
+      "lang": "uz"
+    },
+    {
+      "id": "72YM1rqWpQg",
+      "title": "Jajji pari",
+      "channel": "Maktabgacha va maktab ta'limi vazirligi",
+      "lang": "uz"
+    },
+    {
+      "id": "uuFwYoo3YPs",
+      "title": "Qari bilganni pari bilmas",
+      "channel": "Maktabgacha va maktab ta'limi vazirligi",
+      "lang": "uz"
+    },
+    {
+      "id": "nTrNzlWaUzw",
+      "title": "Rustam va Said",
+      "channel": "Maktabgacha va maktab ta'limi vazirligi",
+      "lang": "uz"
+    },
+    {
+      "id": "KhvI4h0tlMs",
+      "title": "Quyosh yurti pahlavoni",
+      "channel": "Maktabgacha va maktab ta'limi vazirligi",
+      "lang": "uz"
+    },
+    {
+      "id": "r3iJ1y7Ceic",
+      "title": "G'ildirakli uy",
+      "channel": "Maktabgacha va maktab ta'limi vazirligi",
+      "lang": "uz"
+    },
+    {
+      "id": "SPRJ4Ie5dJk",
+      "title": "Quvvat",
+      "channel": "Maktabgacha va maktab ta'limi vazirligi",
+      "lang": "uz"
+    },
+    {
+      "id": "4yYI0ZOrPF4",
+      "title": "Dovyurak oshpaz",
+      "channel": "Maktabgacha va maktab ta'limi vazirligi",
+      "lang": "uz"
+    },
+    {
+      "id": "KYofXUmAFCo",
+      "title": "To'g'rivoy va Egrivoy",
+      "channel": "Maktabgacha va maktab ta'limi vazirligi",
+      "lang": "uz"
+    },
+    {
+      "id": "kGK1rcGOWQE",
+      "title": "Afandi va laqma boy",
+      "channel": "Maktabgacha va maktab ta'limi vazirligi",
+      "lang": "uz"
+    }
   ]
 }

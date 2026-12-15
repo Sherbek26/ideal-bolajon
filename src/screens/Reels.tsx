@@ -65,6 +65,11 @@ export function Reels() {
     return () => { off = true; };
   }, []);
 
+  // Faqat ro'yxatda bor tillar tugmasi chiqadi; bitta til bo'lsa tugmalar umuman chiqmaydi
+  const shownLangs = useMemo(() => {
+    const have = new Set((all ?? []).map((v) => v.lang));
+    return have.size > 1 ? LANGS.filter((l) => l.key === 'all' || have.has(l.key)) : [];
+  }, [all]);
   const list = useMemo(() => (all ?? []).filter((v) => lang === 'all' || v.lang === lang), [all, lang]);
 
   useEffect(() => {
@@ -84,7 +89,7 @@ export function Reels() {
           <span className="flex items-center gap-1 rounded-full bg-black/35 px-3 py-1 text-[12px] font-bold backdrop-blur"><ShieldCheck size={14} />Faqat bolalar uchun</span>
         </div>
         <div className="pointer-events-auto no-scrollbar mt-2 flex gap-2 overflow-x-auto">
-          {LANGS.map((l) => (
+          {shownLangs.map((l) => (
             <button key={l.key} onClick={() => pickLang(l.key)} className={`shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-extrabold backdrop-blur ${lang === l.key ? 'bg-white text-ink' : 'bg-black/35 text-white'}`}>{l.label}</button>
           ))}
         </div>
