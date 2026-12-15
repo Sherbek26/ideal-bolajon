@@ -1,7 +1,7 @@
 'use client';
 import { motion } from 'framer-motion';
 import { ChevronRight, Clock, Home as HomeIcon, Play, Target } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Item, Screen, Segmented } from '@/components/screen';
 import { Emoji3D } from '@/components/Emoji3D';
 import { tap } from '@/components/ui';
@@ -54,34 +54,49 @@ export function LessonDetail({ id, onBack, go }: { id: string; onBack: () => voi
   const now = nowInPlan();
   const [tab, setTab] = useState<'now' | 'year' | 'goals'>('now');
   const [age, setAge] = useState<'kichik' | 'katta'>('katta');
-  const month = s.plan[now.idx];
+  const topRef = useRef<HTMLDivElement>(null);
+  const [mi, setMi] = useState(now.idx);
+  const [wk, setWk] = useState(now.week);
+  const isNow = mi === now.idx;
+  const month = s.plan[mi];
+  const openMonth = (i: number) => { setMi(i); setWk(i === now.idx ? now.week : 0); setTab('now'); topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   return (
     <Screen title={s.title} onBack={onBack}>
+      <div ref={topRef} className="-mt-2 h-0 scroll-mt-24" />
       <Item className="relative overflow-hidden rounded-[28px] p-5" style={{ background: s.tint }}>
         <Emoji3D name={s.art} size={110} className="absolute -right-2 -top-2 rotate-6" />
         <div className="max-w-[68%]">
           <div className="text-[13px] font-extrabold" style={{ color: s.color }}>{month.m} · {month.topic}</div>
-          <div className="mt-1 text-[20px] font-extrabold leading-tight">{month.weeks[now.week]}</div>
+          <div className="mt-1 text-[20px] font-extrabold leading-tight">{month.weeks[wk]}</div>
+          {!isNow && <div className="mt-1 text-[12.5px] font-extrabold text-ink/55">{wk + 1}-hafta mavzusi</div>}
           <div className="mt-2 flex items-center gap-1.5 text-[12.5px] font-bold text-ink/60"><Clock size={14} />{s.perWeek}</div>
         </div>
-        <motion.button whileTap={tap} onClick={() => go(`practice/${s.practice}`)}
+        <motion.button whileTap={tap} onClick={() => go(`practice/${s.practice}.${mi}.${wk}`)}
           className="mt-4 flex w-full items-center justify-center gap-2 rounded-full py-3 text-[16px] font-extrabold text-white shadow-lift" style={{ background: s.color }}>
           <Play size={18} fill="currentColor" />{PRACTICE_LABEL[s.practice]}
         </motion.button>
       </Item>
 
-      <Item className="mt-4"><Segmented value={tab} onChange={setTab} options={[{ key: 'now', label: 'Shu oy' }, { key: 'year', label: 'Yillik reja' }, { key: 'goals', label: 'Maqsad' }]} /></Item>
+      <Item className="mt-4"><Segmented value={tab} onChange={setTab} options={[{ key: 'now', label: isNow ? 'Shu oy' : month.m }, { key: 'year', label: 'Yillik reja' }, { key: 'goals', label: 'Maqsad' }]} /></Item>
 
       {tab === 'now' && (
         <>
           <Item className="mt-4 rounded-[24px] bg-white p-4 shadow-soft">
-            <div className="mb-2 text-[16px] font-extrabold">{month.m}: {month.topic}</div>
-            {month.weeks.map((w, i) => (
-              <div key={i} className={`flex items-center gap-3 rounded-[14px] px-2 py-2 ${i === now.week ? 'bg-bg' : ''}`}>
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] font-black text-white" style={{ background: i <= now.week ? s.color : '#D9CFDA' }}>{i + 1}</span>
-                <span className={`text-[14.5px] ${i === now.week ? 'font-extrabold' : 'font-semibold text-ink/75'}`}>{w}</span>
-              </div>
-            ))}
+            <div className="mb-1 flex items-center justify-between gap-2">
+              <span className="text-[16px] font-extrabold">{month.m}: {month.topic}</span>
+              {!isNow && <button onClick={() => openMonth(now.idx)} className="shrink-0 rounded-full bg-bg px-3 py-1 text-[12px] font-extrabold" style={{ color: s.color }}>Shu oyga qaytish</button>}
+            </div>
+            <div className="mb-1.5 text-[12px] font-bold text-mute">Haftani tanlang, keyin yuqoridagi mashqni bajaring</div>
+            {month.weeks.map((w, i) => {
+              const done = mi < now.idx || (isNow && i < now.week);
+              return (
+                <button key={i} onClick={() => setWk(i)} className={`flex w-full items-center gap-3 rounded-[14px] px-2 py-2 text-left ${i === wk ? 'bg-bg' : ''}`}>
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] font-black text-white" style={{ background: i === wk || done ? s.color : '#D9CFDA' }}>{done && i !== wk ? '✓' : i + 1}</span>
+                  <span className={`flex-1 text-[14.5px] ${i === wk ? 'font-extrabold' : 'font-semibold text-ink/75'}`}>{w}</span>
+                  {i === wk && <Play size={14} style={{ color: s.color }} />}
+                </button>
+              );
+            })}
           </Item>
           <Item className="mt-3 rounded-[24px] bg-tint-mint p-4">
             <div className="mb-2 flex items-center gap-2 text-[16px] font-extrabold"><HomeIcon size={18} className="text-solid-green" />Uyda birga qiling</div>
@@ -97,9 +112,12 @@ export function LessonDetail({ id, onBack, go }: { id: string; onBack: () => voi
       {tab === 'year' && (
         <div className="mt-4 flex flex-col gap-2.5">
           {s.plan.map((m, i) => (
-            <Item key={m.m} className={`rounded-[22px] p-4 ${i === now.idx ? 'bg-white shadow-lift ring-2' : 'bg-white/70'}`} style={i === now.idx ? { ['--tw-ring-color' as string]: s.color } : undefined}>
-              <div className="flex items-baseline justify-between"><span className="text-[15.5px] font-extrabold">{m.m}</span><span className="text-[13px] font-extrabold" style={{ color: s.color }}>{m.topic}</span></div>
-              <div className="mt-1.5 text-[13px] font-semibold leading-relaxed text-ink/70">{m.weeks.join(' · ')}</div>
+            <Item key={m.m}>
+              <motion.button whileTap={tap} onClick={() => openMonth(i)} className={`w-full rounded-[22px] p-4 text-left ${i === now.idx ? 'bg-white shadow-lift ring-2' : 'bg-white/70'}`} style={i === now.idx ? { ['--tw-ring-color' as string]: s.color } : undefined}>
+                <div className="flex items-baseline justify-between gap-2"><span className="text-[15.5px] font-extrabold">{m.m}{i === now.idx && <span className="ml-2 text-[11.5px] font-extrabold" style={{ color: s.color }}>hozir</span>}</span><span className="text-[13px] font-extrabold" style={{ color: s.color }}>{m.topic}</span></div>
+                <div className="mt-1.5 text-[13px] font-semibold leading-relaxed text-ink/70">{m.weeks.join(' · ')}</div>
+                <div className="mt-2 flex items-center gap-1 text-[12.5px] font-extrabold" style={{ color: s.color }}>Ochish va mashq qilish<ChevronRight size={15} /></div>
+              </motion.button>
             </Item>
           ))}
         </div>

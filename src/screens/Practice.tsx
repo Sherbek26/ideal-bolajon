@@ -6,25 +6,37 @@ import { Item, Screen, Segmented } from '@/components/screen';
 import { Emoji3D } from '@/components/Emoji3D';
 import { Button, tap } from '@/components/ui';
 import { Confetti, rand, sfx, shuffle, speak, speakIn } from '@/components/fun';
-import { artic, colorsWords, emotions, emotionStories, japaneseCount, karateMoves, roadQuiz, words, type Practice as Kind } from '@/lib/subjects';
+import { artic, colorsWords, emotions, emotionStories, japaneseCount, karateMoves, roadQuiz, subjects, words, type Practice as Kind } from '@/lib/subjects';
 
 const TITLES: Record<Kind, string> = {
   abacus: 'Abakus', artic: 'Til mashqlari', chess: 'Shaxmat donalari', karate: 'Karate qizishi',
   emotions: 'Tuyg‘ular', traffic: 'Svetofor', 'words-ru': 'Ruscha so‘zlar', 'words-en': 'Inglizcha so‘zlar'
 };
 
+/* Yo'l: practice/<tur> yoki practice/<tur>.<oy>.<hafta> (oy: sentabr = 0 … may = 8) */
 export function PracticeScreen({ kind, onBack }: { kind: string; onBack: () => void }) {
-  const k = (kind in TITLES ? kind : 'abacus') as Kind;
+  const [raw, mStr, wStr] = (kind ?? '').split('.');
+  const k = (raw in TITLES ? raw : 'abacus') as Kind;
+  const mi = mStr !== undefined && mStr !== '' && !Number.isNaN(Number(mStr)) ? Math.max(0, Math.min(8, Number(mStr))) : undefined;
+  const wk = wStr !== undefined && !Number.isNaN(Number(wStr)) ? Math.max(0, Math.min(3, Number(wStr))) : 0;
+  const subj = subjects.find((x) => x.practice === k);
+  const month = mi !== undefined && subj ? subj.plan[mi] : undefined;
   return (
     <Screen title={TITLES[k]} onBack={onBack}>
-      {k === 'abacus' && <Abacus />}
-      {k === 'artic' && <Artic />}
-      {k === 'chess' && <Chess />}
+      {month && subj && (
+        <Item className="mb-4 rounded-[22px] p-4" style={{ background: subj.tint }}>
+          <div className="text-[13px] font-extrabold" style={{ color: subj.color }}>{month.m} · {month.topic}</div>
+          <div className="mt-1 text-[16.5px] font-extrabold leading-tight">{wk + 1}-hafta: {month.weeks[wk]}</div>
+        </Item>
+      )}
+      {k === 'abacus' && <Abacus month={mi} />}
+      {k === 'artic' && <Artic start={mi === undefined ? 0 : (mi * 2) % artic.length} />}
+      {k === 'chess' && <Chess month={mi} />}
       {k === 'karate' && <Karate />}
-      {k === 'emotions' && <Emotions />}
-      {k === 'traffic' && <Traffic />}
-      {k === 'words-ru' && <Words lang="ru" />}
-      {k === 'words-en' && <Words lang="en" />}
+      {k === 'emotions' && <Emotions month={mi} />}
+      {k === 'traffic' && <Traffic month={mi} />}
+      {k === 'words-ru' && <Words lang="ru" month={mi} />}
+      {k === 'words-en' && <Words lang="en" month={mi} />}
     </Screen>
   );
 }
@@ -32,11 +44,12 @@ export function PracticeScreen({ kind, onBack }: { kind: string; onBack: () => v
 /* ── 1. Abakus (soroban): 2 ustun, o'nlik va birlik ── */
 type Rod = { up: boolean; low: number };
 const rodVal = (r: Rod) => (r.up ? 5 : 0) + r.low;
-function Abacus() {
+function Abacus({ month }: { month?: number }) {
+  const startBig = month !== undefined && month >= 5;
   const [mode, setMode] = useState<'free' | 'task'>('task');
   const [rods, setRods] = useState<Rod[]>([{ up: false, low: 0 }, { up: false, low: 0 }]);
-  const [lvl, setLvl] = useState<'small' | 'big'>('small');
-  const [target, setTarget] = useState(() => rand(1, 9));
+  const [lvl, setLvl] = useState<'small' | 'big'>(startBig ? 'big' : 'small');
+  const [target, setTarget] = useState(() => (startBig ? rand(10, 99) : month !== undefined && month <= 1 ? rand(1, 4) : rand(1, 9)));
   const [burst, setBurst] = useState(0);
   const [score, setScore] = useState(0);
   const [bad, setBad] = useState(false);
@@ -113,8 +126,8 @@ function useTimer(secs: number, onEnd: () => void) {
   return { left, run, start: () => { if (left <= 0) setLeft(secs); setRun(true); }, stop: () => setRun(false), reset: () => { setRun(false); setLeft(secs); } };
 }
 
-function Artic() {
-  const [i, setI] = useState(0);
+function Artic({ start = 0 }: { start?: number }) {
+  const [i, setI] = useState(start);
   const [done, setDone] = useState<number[]>([]);
   const [burst, setBurst] = useState(0);
   const ex = artic[i];
@@ -171,8 +184,9 @@ function moves(p: Piece, x: number, y: number): [number, number][] {
   if (p === 'pawn') { if (ok(x, y - 1)) out.push([x, y - 1]); if (y === 6) out.push([x, y - 2]); }
   return out;
 }
-function Chess() {
-  const [p, setP] = useState<Piece>('rook');
+const MONTH_PIECE: Piece[] = ['rook', 'pawn', 'rook', 'queen', 'king', 'king', 'knight', 'queen', 'bishop'];
+function Chess({ month }: { month?: number }) {
+  const [p, setP] = useState<Piece>(month !== undefined ? MONTH_PIECE[month] : 'rook');
   const [pos, setPos] = useState<[number, number]>([3, 4]);
   const [star, setStar] = useState<[number, number]>([3, 0]);
   const [count, setCount] = useState(0);
@@ -275,8 +289,8 @@ function Karate() {
 }
 
 /* ── 5. Tuyg'ular va shar nafasi ── */
-function Emotions() {
-  const [tab, setTab] = useState<'game' | 'breath'>('game');
+function Emotions({ month }: { month?: number }) {
+  const [tab, setTab] = useState<'game' | 'breath'>(month === 2 || month === 6 ? 'breath' : 'game');
   return (
     <>
       <Item><Segmented value={tab} onChange={setTab} options={[{ key: 'game', label: 'Kim qanday his qildi?' }, { key: 'breath', label: 'Shar nafasi' }]} /></Item>
@@ -349,8 +363,8 @@ function Breath() {
 }
 
 /* ── 6. Svetofor o'yini va viktorina ── */
-function Traffic() {
-  const [tab, setTab] = useState<'light' | 'quiz'>('light');
+function Traffic({ month }: { month?: number }) {
+  const [tab, setTab] = useState<'light' | 'quiz'>(month !== undefined && month % 2 === 1 ? 'quiz' : 'light');
   return (
     <>
       <Item><Segmented value={tab} onChange={setTab} options={[{ key: 'light', label: 'Svetofor o‘yini' }, { key: 'quiz', label: 'Viktorina' }]} /></Item>
@@ -423,15 +437,21 @@ function RoadQuiz() {
 }
 
 /* ── 7. So'z kartalari (rus / ingliz) ── */
-function Words({ lang }: { lang: 'ru' | 'en' }) {
-  const [tab, setTab] = useState<'cards' | 'quiz' | 'colors'>('cards');
+/* Oylik reja bo'yicha boshlang'ich bo'lim: 0 salomlashish, 1 ranglar, 2 sanash, 3 oila, 4 o'yinchoqlar, 5 hayvonlar, 6 ovqat, 7 kiyim, 8 takrorlash */
+const MONTH_THEME: (string | null)[] = ['Oila', null, null, 'Oila', 'O‘yinchoqlar', 'Hayvonlar', 'Ovqat', 'Kiyim', 'Tabiat'];
+const NUMS = [
+  { n: 1, ru: 'один', en: 'one' }, { n: 2, ru: 'два', en: 'two' }, { n: 3, ru: 'три', en: 'three' }, { n: 4, ru: 'четыре', en: 'four' }, { n: 5, ru: 'пять', en: 'five' },
+  { n: 6, ru: 'шесть', en: 'six' }, { n: 7, ru: 'семь', en: 'seven' }, { n: 8, ru: 'восемь', en: 'eight' }, { n: 9, ru: 'девять', en: 'nine' }, { n: 10, ru: 'десять', en: 'ten' }
+];
+function Words({ lang, month }: { lang: 'ru' | 'en'; month?: number }) {
+  const [tab, setTab] = useState<'cards' | 'quiz' | 'colors' | 'nums'>(month === 1 ? 'colors' : month === 2 ? 'nums' : 'cards');
   const themes = [...new Set(words.map((w) => w.theme))];
-  const [theme, setTheme] = useState(themes[0]);
+  const [theme, setTheme] = useState((month !== undefined && MONTH_THEME[month]) || themes[0]);
   const list = words.filter((w) => w.theme === theme);
   return (
     <>
-      <Item><Segmented value={tab} onChange={setTab} options={[{ key: 'cards', label: 'Kartalar' }, { key: 'quiz', label: 'Top-chi?' }, { key: 'colors', label: 'Ranglar' }]} /></Item>
-      {tab !== 'colors' && (
+      <Item><Segmented value={tab} onChange={setTab} options={[{ key: 'cards', label: 'Kartalar' }, { key: 'quiz', label: 'Top-chi?' }, { key: 'colors', label: 'Ranglar' }, { key: 'nums', label: 'Sonlar' }]} /></Item>
+      {(tab === 'cards' || tab === 'quiz') && (
         <Item className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4">
           {themes.map((t) => <button key={t} onClick={() => setTheme(t)} className={`shrink-0 rounded-full px-3.5 py-1.5 text-[13.5px] font-extrabold ${t === theme ? 'bg-brand text-white' : 'bg-white shadow-soft'}`}>{t}</button>)}
         </Item>
@@ -450,6 +470,17 @@ function Words({ lang }: { lang: 'ru' | 'en' }) {
           </div>
         )}
         {tab === 'quiz' && <WordQuiz key={theme + lang} lang={lang} list={list} />}
+        {tab === 'nums' && (
+          <div className="grid grid-cols-2 gap-3">
+            {NUMS.map((c) => (
+              <motion.button key={c.n} whileTap={tap} onClick={() => speakIn(c[lang], lang)} className="flex flex-col items-center rounded-[22px] bg-white p-3 shadow-soft">
+                <span className="text-[40px] font-black leading-none text-brand">{c.n}</span>
+                <span className="mt-1 text-[17px] font-extrabold">{c[lang]}</span>
+                <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-0.5 text-[12px] font-extrabold text-brand"><Volume2 size={13} />Tinglash</span>
+              </motion.button>
+            ))}
+          </div>
+        )}
         {tab === 'colors' && (
           <div className="grid grid-cols-3 gap-3">
             {colorsWords.map((c) => (
