@@ -10,6 +10,7 @@ import { child, counters, health, homeStudy, homeTiles as t } from '@/lib/demo';
 import { useHabitsToday } from '@/screens/Habits';
 import { subjects } from '@/lib/subjects';
 import { nowInPlan } from '@/screens/Lessons';
+import { GAMES } from '@/screens/Games';
 
 
 const albumThumbs = [
@@ -134,7 +135,7 @@ export function Home({ open }: { open: (t: string) => void }) {
             {t.event.title}, {t.event.when}
           </Tile>
           <Tile tone="yellow" icon={Gamepad2} iconColor="yellow" title="O'yinlar" art="puzzle" onClick={() => open('games')}>
-            <b className="text-ink">{t.games.count}</b> ta o&apos;yin
+            <b className="text-ink">{GAMES.length}</b> ta o&apos;yin
           </Tile>
         </div>
       </motion.div>

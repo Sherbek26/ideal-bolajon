@@ -8,7 +8,7 @@ const OUT = new URL('../public/reels.json', import.meta.url);
 const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_KEY;
 const UA = { 'user-agent': 'Mozilla/5.0 (IdealBolajon reels builder)', 'accept-language': 'en' };
-const BAD = /(\blive\b|стрим|прямой эфир|трансляц|\bstream|trailer|трейлер|teaser|тизер|реклама|\bad\b|giveaway|розыгрыш|horror|ужас|scary)/i;
+const BAD = /(\blive\b|стрим|прямой эфир|трансляц|\bstream|trailer|трейлер|teaser|тизер|реклама|\bad\b|giveaway|розыгрыш|horror|ужас|scary|halloween|хэллоуин|hanukkah|версия\)|сквозь вселенные|reaction|реакция|prank|пранк|unboxing|распаковка)/i;
 const PER_CHANNEL = 12;
 
 async function get(url, ms = 15000, extra = {}) {
@@ -64,6 +64,7 @@ const channels = [...SRC.channels, ...dbChannels];
 
 const videos = [];
 const seen = new Set();
+const seenTitle = new Set();
 for (const ch of channels) {
   try {
     const id = await resolve(ch.channel);
@@ -73,9 +74,10 @@ for (const ch of channels) {
     let n = 0;
     const list = f.items.filter((v) => !BAD.test(v.title) && !hidden.has(v.id)).sort((a, b) => Number(b.short) - Number(a.short));
     for (const v of list) {
-      if (n >= PER_CHANNEL || seen.has(v.id)) continue;
+      const tk = v.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+      if (n >= PER_CHANNEL || seen.has(v.id) || seenTitle.has(tk)) continue;
       if (!(await embeddable(v.id))) continue;
-      seen.add(v.id); n++;
+      seen.add(v.id); seenTitle.add(tk); n++;
       videos.push({ id: v.id, title: v.title, channel: ch.name || f.title, lang: ch.lang || 'en', short: v.short, published: v.published });
     }
     console.log(`OK ${ch.name} -> ${id} "${f.title}": ${n} ta video`);
