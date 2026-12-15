@@ -1,12 +1,14 @@
 'use client';
 // Haqiqiy xodimlar paneli: Supabase bazasi bilan ishlaydi
 import { AnimatePresence, motion } from 'framer-motion';
-import { Baby, Check, Copy, Download, KeyRound, LayoutGrid, Loader2, Lock, Pencil, Plus, Search, Trash2, UserPlus, Users, X } from 'lucide-react';
+import { Baby, BookOpenCheck, Clapperboard, Check, Soup, Copy, Download, KeyRound, LayoutGrid, Loader2, Lock, Pencil, Plus, Search, Trash2, UserPlus, Users, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Emoji3D } from '@/components/Emoji3D';
 import { errText, loginEmail, loginFrom, sb, tempPassword, type Child, type Group, type Profile } from '@/lib/supa';
 import { AdminShell, AuthCard, type NavItem } from './AdminShell';
 import { Btn, Card, Field, H2, inputCls, Pill, toast } from './kit';
+import { MealsAdmin, ReelsAdmin } from './ContentAdmin';
+import { MethodAdmin } from './MethodAdmin';
 
 const db = () => sb('admin');
 const ARTS = ['boy', 'teddy', 'car', 'sunflower', 'rocket', 'balloon', 'ball', 'rainbow', 'robot', 'star', 'cat', 'palette', 'dog', 'sun', 'puzzle', 'strawberry', 'globe', 'heart'];
@@ -142,13 +144,16 @@ function useData() {
 type Data = ReturnType<typeof useData>;
 
 /* ── Panel ───────────────────────────────── */
-type Key = 'dash' | 'kids' | 'staff' | 'me';
+type Key = 'dash' | 'kids' | 'staff' | 'meals' | 'reels' | 'method' | 'me';
 function Panel({ me, onOut }: { me: Profile; onOut: () => void }) {
   const boss = me.role === 'rahbar';
   const data = useData();
   const list: NavItem<Key>[] = [
     { key: 'dash', label: 'Bosh sahifa', icon: LayoutGrid },
     ...(boss ? [{ key: 'kids' as Key, label: 'Bolalar va guruhlar', icon: Baby }, { key: 'staff' as Key, label: 'Xodimlar', icon: Users }] : []),
+    { key: 'meals', label: 'Ovqat rasmlari', icon: Soup },
+    { key: 'reels', label: 'Reels videolari', icon: Clapperboard },
+    { key: 'method', label: 'Metodika', icon: BookOpenCheck },
     { key: 'me', label: 'Parolim', icon: KeyRound }
   ];
   const [sec, setSec] = useState<Key>('dash');
@@ -162,7 +167,10 @@ function Panel({ me, onOut }: { me: Profile; onOut: () => void }) {
         : cur.key === 'dash' ? <Dash me={me} data={data} go={setSec} />
           : cur.key === 'kids' ? <Kids data={data} />
             : cur.key === 'staff' ? <StaffLive me={me} data={data} />
-              : <MyPassword />}
+              : cur.key === 'meals' ? <MealsAdmin />
+                : cur.key === 'reels' ? <ReelsAdmin />
+                  : cur.key === 'method' ? <MethodAdmin />
+                    : <MyPassword />}
     </AdminShell>
   );
 }

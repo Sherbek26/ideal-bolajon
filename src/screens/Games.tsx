@@ -5,7 +5,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Screen, Sheet } from '@/components/screen';
 import { Emoji3D } from '@/components/Emoji3D';
 import { Button, item, tap } from '@/components/ui';
-import { Confetti, rand, shuffle, speak } from '@/components/fun';
+import { Confetti, rand, sfx, shuffle, speak } from '@/components/fun';
+import { setState, useStore } from '@/lib/store';
+import { BalloonGame, OddGame, PatternGame, ShadowGame } from './GamesMore';
 
 export type Level = 'easy' | 'mid' | 'hard';
 const LEVELS: { key: Level; label: string; color: string; bg: string; stars: number }[] = [
@@ -19,14 +21,20 @@ export const GAMES = [
   { id: 'pairs', title: 'Juftini top', sub: 'Bir xil rasmlarni top', art: 'joker', bg: 'linear-gradient(135deg,#EEE6FD,#D6C6FF)' },
   { id: 'write', title: 'Yozishni o’rgan', sub: 'Harflarni yozib ko’r', art: 'memo', bg: 'linear-gradient(135deg,#FFF6DA,#FFE49A)' },
   { id: 'colors', title: 'Ranglar', sub: 'Aytilgan rangni top', art: 'palette', bg: 'linear-gradient(135deg,#E3F6EC,#BDEBD0)' },
-  { id: 'animals', title: 'Kim nima deydi', sub: 'Hayvon ovozini top', art: 'cow', bg: 'linear-gradient(135deg,#FFEFE2,#FFD2B0)' }
-];
+  { id: 'animals', title: 'Kim nima deydi', sub: 'Hayvon ovozini top', art: 'cow', bg: 'linear-gradient(135deg,#FFEFE2,#FFD2B0)' },
+  { id: 'balloons', title: 'Sharlarni yor', sub: 'Aytilgan raqamli sharni bos', art: 'balloon', bg: 'linear-gradient(135deg,#FFE0D1,#FFB89A)', isNew: true },
+  { id: 'shadow', title: 'Soyasini top', sub: 'Qaysi soya kimniki?', art: 'rabbit', bg: 'linear-gradient(135deg,#E9DDFF,#CDB8FF)', isNew: true },
+  { id: 'odd', title: 'Ortiqchasini top', sub: 'Qaysi biri bu guruhga kirmaydi?', art: 'magic', bg: 'linear-gradient(135deg,#E3F6EC,#BDEBD0)', isNew: true },
+  { id: 'pattern', title: 'Keyingisi qaysi?', sub: 'Naqshni davom ettir', art: 'blocks', bg: 'linear-gradient(135deg,#FFF6DA,#FFE49A)', isNew: true }
+] as { id: string; title: string; sub: string; art: string; bg: string; isNew?: boolean }[];
+export const STICKERS = ['unicorn', 'dino', 'rocket', 'crown2', 'teddy2', 'whale', 'butterfly', 'kite', 'snowman', 'penguin', 'ladybug', 'drum', 'gift', 'magic', 'medal', 'hedgehog', 'squirrel', 'owl', 'castle', 'rainbow'];
 
 export function GamesList({ onBack, go }: { onBack: () => void; go: (p: string) => void }) {
   const [sel, setSel] = useState<(typeof GAMES)[number] | null>(null);
   return (
     <Screen title="O'yinlar" onBack={onBack}>
-      <div className="flex flex-col gap-3">
+      <StickerAlbum />
+      <div className="mt-4 flex flex-col gap-3">
         {GAMES.map((g) => (
           <motion.button key={g.id} variants={item} whileTap={tap} onClick={() => setSel(g)}
             className="relative flex h-[118px] items-center overflow-hidden rounded-[28px] p-5 text-left shadow-soft" style={{ background: g.bg }}>
@@ -35,6 +43,7 @@ export function GamesList({ onBack, go }: { onBack: () => void; go: (p: string) 
               <span className="mt-1 block text-[13.5px] font-bold text-ink/60">{g.sub}</span>
             </span>
             <Emoji3D name={g.art} size={108} className="absolute -bottom-2 right-2 rotate-[-6deg]" />
+            {g.isNew && <span className="absolute left-4 top-3 rounded-full bg-brand px-2 py-0.5 text-[11px] font-black text-white">YANGI</span>}
           </motion.button>
         ))}
       </div>
@@ -54,9 +63,36 @@ export function GamesList({ onBack, go }: { onBack: () => void; go: (p: string) 
   );
 }
 
+/* ── Stikerlar albomi: har 5 yulduzga bitta stiker ── */
+function StickerAlbum() {
+  const stars = useStore((s) => s.gameStars);
+  const stickers = useStore((s) => s.stickers);
+  const [mute, setMute] = useState(false);
+  useEffect(() => { setMute(localStorage.getItem('ib-mute') === '1'); }, []);
+  const toggle = () => { const m = !mute; setMute(m); localStorage.setItem('ib-mute', m ? '1' : '0'); if (!m) sfx('pop'); };
+  return (
+    <motion.div variants={item} className="relative overflow-hidden rounded-[28px] bg-[linear-gradient(135deg,#FFF6DA,#FFE1EA)] p-4 shadow-soft">
+      <div className="flex items-center gap-3">
+        <motion.span animate={{ rotate: [0, -8, 8, 0] }} transition={{ repeat: Infinity, duration: 2.4 }}><Emoji3D name="fox" size={62} /></motion.span>
+        <div className="flex-1">
+          <div className="text-[17px] font-extrabold">Stikerlarim: {stickers.length}/{STICKERS.length}</div>
+          <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-white"><motion.div className="h-full rounded-full bg-solid-yellow" animate={{ width: `${((stars % 5) / 5) * 100}%` }} /></div>
+          <div className="mt-1 text-[12.5px] font-bold text-ink/60">Yangi stikergacha {5 - (stars % 5)} ta yulduz</div>
+        </div>
+        <button onClick={toggle} className="rounded-full bg-white px-3 py-1.5 text-[12.5px] font-extrabold shadow-soft">{mute ? 'Ovoz o‘chiq' : 'Ovoz yoniq'}</button>
+      </div>
+      {stickers.length > 0 && (
+        <div className="no-scrollbar -mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4">
+          {stickers.map((k, i) => <motion.span key={i} initial={{ scale: 0 }} animate={{ scale: 1 }} className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white shadow-soft"><Emoji3D name={k} size={36} /></motion.span>)}
+        </div>
+      )}
+    </motion.div>
+  );
+}
+
 /* ── O'yin qobig'i: progress, yulduzlar, natija ── */
 const ROUNDS = 5;
-function GameShell({ title, onBack, round, stars, children, onReplay }: { title: string; onBack: () => void; round: number; stars: number; children: React.ReactNode; onReplay: () => void }) {
+export function GameShell({ title, onBack, round, stars, children, onReplay }: { title: string; onBack: () => void; round: number; stars: number; children: React.ReactNode; onReplay: () => void }) {
   const [ask, setAsk] = useState(false);
   const done = round >= ROUNDS;
   return (
@@ -89,18 +125,29 @@ function GameShell({ title, onBack, round, stars, children, onReplay }: { title:
 }
 
 /** Umumiy holat: raund, yulduz, konfetti */
-function useRounds() {
+export function useRounds() {
   const [round, setRound] = useState(0);
   const [stars, setStars] = useState(0);
   const [burst, setBurst] = useState(0);
   const [miss, setMiss] = useState(false);
-  const win = () => { if (!miss) setStars((s) => s + 1); setBurst((b) => b + 1); speak('Barakalla!'); setTimeout(() => { setMiss(false); setRound((r) => r + 1); }, 1100); };
-  const wrong = () => setMiss(true);
+  const win = () => {
+    if (!miss) {
+      setStars((s) => s + 1);
+      setState((s) => {
+        const n = (s.gameStars ?? 0) + 1;
+        const earned = n % 5 === 0 && (s.stickers ?? []).length < STICKERS.length;
+        return { ...s, gameStars: n, stickers: earned ? [...(s.stickers ?? []), STICKERS[(s.stickers ?? []).length]] : s.stickers ?? [] };
+      });
+    }
+    sfx('win'); setBurst((b) => b + 1); speak(shuffle(['Barakalla!', 'Zo‘r!', 'Ofarin!', 'Juda yaxshi!'])[0]);
+    setTimeout(() => { setMiss(false); setRound((r) => r + 1); }, 1100);
+  };
+  const wrong = () => { sfx('bad'); setMiss(true); };
   const reset = () => { setRound(0); setStars(0); setMiss(false); };
   return { round, stars, burst, win, wrong, reset };
 }
 
-function Choice({ children, onClick, state }: { children: React.ReactNode; onClick: () => void; state: '' | 'ok' | 'bad' }) {
+export function Choice({ children, onClick, state }: { children: React.ReactNode; onClick: () => void; state: '' | 'ok' | 'bad' }) {
   return (
     <motion.button whileTap={tap} onClick={onClick} animate={state === 'bad' ? { x: [0, -8, 8, -6, 6, 0] } : state === 'ok' ? { scale: [1, 1.08, 1] } : {}}
       className={`grid h-[84px] place-items-center rounded-[24px] text-[34px] font-black shadow-soft transition-colors ${state === 'ok' ? 'bg-tint-mint text-solid-green ring-4 ring-solid-green' : state === 'bad' ? 'bg-tint-pink text-brand ring-4 ring-brand' : 'bg-white'}`}>
@@ -332,6 +379,10 @@ export function GamePlay({ id, onBack }: { id: string; onBack: () => void }) {
       {game === 'pairs' && <PairsGame level={level} onBack={onBack} />}
       {game === 'colors' && <ColorsGame level={level} onBack={onBack} />}
       {game === 'animals' && <AnimalsGame level={level} onBack={onBack} />}
+      {game === 'balloons' && <BalloonGame level={level} onBack={onBack} />}
+      {game === 'shadow' && <ShadowGame level={level} onBack={onBack} />}
+      {game === 'odd' && <OddGame level={level} onBack={onBack} />}
+      {game === 'pattern' && <PatternGame level={level} onBack={onBack} />}
     </AnimatePresence>
   );
 }

@@ -29,8 +29,8 @@ export function Screen({ title, onBack, children, right, bg }: { title: string; 
   );
 }
 
-export const Item = ({ children, className = '' }: { children: React.ReactNode; className?: string }) =>
-  <motion.div variants={item} className={className}>{children}</motion.div>;
+export const Item = ({ children, className = '', style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) =>
+  <motion.div variants={item} className={className} style={style}>{children}</motion.div>;
 
 /* ── Hafta kunlari skrolli ───────────────── */
 export function DayStrip({ days, value, onChange }: { days: Date[]; value: Date; onChange: (d: Date) => void }) {

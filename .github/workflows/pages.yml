@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Har kuni 05:30 (Toshkent) Reels yangilanadi
+    - cron: '30 0 * * *'
 permissions:
   contents: read
   pages: write
@@ -20,6 +23,12 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - name: Reels videolarini yangilash
+        run: node scripts/fetch-reels.mjs
+        continue-on-error: true
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://ubbdwuwblrizktoqhkrt.supabase.co
+          NEXT_PUBLIC_SUPABASE_KEY: sb_publishable_h_XrgTdA3B8X6DqATBB4ow_wwzlYaU_
       - run: npm run build
         env:
           GITHUB_PAGES: '1'

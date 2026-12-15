@@ -8,6 +8,8 @@ import { Emoji3D } from '@/components/Emoji3D';
 import { Chip, IconBadge, Progress, RoundButton, Tile, item, list, tap } from '@/components/ui';
 import { child, counters, health, homeStudy, homeTiles as t } from '@/lib/demo';
 import { useHabitsToday } from '@/screens/Habits';
+import { subjects } from '@/lib/subjects';
+import { nowInPlan } from '@/screens/Lessons';
 
 
 const albumThumbs = [
@@ -80,6 +82,23 @@ export function Home({ open }: { open: (t: string) => void }) {
           </span>
           <Emoji3D name="book" size={118} className="absolute -bottom-3 right-1 rotate-[-8deg]" />
         </motion.button>
+
+        {/* Bog'cha mashg'ulotlari */}
+        <motion.div variants={item} className="mt-3.5 rounded-[28px] bg-white p-4 shadow-soft">
+          <button onClick={() => open('lessons')} className="flex w-full items-center justify-between text-left">
+            <span><span className="block text-[18px] font-extrabold">Mashg‘ulotlar</span><span className="block text-[13px] font-bold text-mute">Shu haftaning mavzulari va uy mashqlari</span></span>
+            <span className="rounded-full bg-brand-soft px-3 py-1.5 text-[13px] font-extrabold text-brand">Hammasi</span>
+          </button>
+          <div className="no-scrollbar -mx-4 mt-3 flex gap-2.5 overflow-x-auto px-4 pb-1">
+            {subjects.map((s) => (
+              <motion.button key={s.id} whileTap={tap} onClick={() => open(`lessons/${s.id}`)} className="flex w-[92px] shrink-0 flex-col items-center rounded-[22px] p-2.5" style={{ background: s.tint }}>
+                <Emoji3D name={s.art} size={50} />
+                <span className="mt-1 text-center text-[12.5px] font-extrabold leading-tight">{s.short}</span>
+                <span className="mt-0.5 line-clamp-2 text-center text-[10.5px] font-bold leading-tight text-ink/55">{s.plan[nowInPlan().idx].topic}</span>
+              </motion.button>
+            ))}
+          </div>
+        </motion.div>
 
         {/* 2 ustunli to'r */}
         <div className="mt-3.5 grid grid-cols-2 gap-3">

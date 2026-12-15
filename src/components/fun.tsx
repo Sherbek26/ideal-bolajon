@@ -45,3 +45,39 @@ export function speak(text: string) {
 
 export const shuffle = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 export const rand = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
+
+/** Boshqa tilda o'qish: rus (ru-RU) yoki ingliz (en-US) */
+export function speakIn(text: string, lang: 'ru' | 'en' | 'uz') {
+  if (lang === 'uz') return speak(text);
+  try {
+    const synth = window.speechSynthesis; if (!synth) return;
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === 'ru' ? 'ru-RU' : 'en-US';
+    const v = synth.getVoices().find((x) => x.lang.toLowerCase().startsWith(lang));
+    if (v) u.voice = v; u.rate = 0.85;
+    synth.speak(u);
+  } catch { /* ovoz yo'q */ }
+}
+
+/** Kichik ovoz effektlari (fayl kerak emas, WebAudio) */
+let ctx: AudioContext | null = null;
+export function sfx(kind: 'ok' | 'bad' | 'pop' | 'win' | 'tap') {
+  try {
+    if (typeof window === 'undefined') return;
+    if (localStorage.getItem('ib-mute') === '1') return;
+    ctx ??= new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    const notes: Record<string, [number, number][]> = {
+      ok: [[660, 0], [880, 0.09]], bad: [[220, 0], [180, 0.12]], pop: [[900, 0]], tap: [[520, 0]],
+      win: [[523, 0], [659, 0.1], [784, 0.2], [1046, 0.32]]
+    };
+    const now = ctx.currentTime;
+    for (const [f, t] of notes[kind]) {
+      const o = ctx.createOscillator(); const g = ctx.createGain();
+      o.type = kind === 'bad' ? 'sawtooth' : 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, now + t); g.gain.exponentialRampToValueAtTime(kind === 'bad' ? 0.08 : 0.18, now + t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + t + (kind === 'win' ? 0.3 : 0.16));
+      o.connect(g).connect(ctx.destination); o.start(now + t); o.stop(now + t + 0.35);
+    }
+  } catch { /* ovoz yo'q */ }
+}

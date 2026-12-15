@@ -1,7 +1,11 @@
 'use client';
 import { motion } from 'framer-motion';
-import { useState } from 'react';
-import { DayStrip, Item, Screen } from '@/components/screen';
+import { AnimatePresence } from 'framer-motion';
+import { Camera, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { DayStrip, Item, Overlay, Screen } from '@/components/screen';
+import { LIVE, sb } from '@/lib/supa';
+import { dayKey, loadMealPhotos, type MealPhoto } from '@/lib/meals';
 import { Emoji3D } from '@/components/Emoji3D';
 import { menuFor } from '@/lib/demo';
 import { defaultDay, KUNLAR, menuWeek, weekDays } from '@/lib/dates';
@@ -33,6 +37,15 @@ export function Menu({ onBack }: { onBack: () => void }) {
   const [day, setDay] = useState(defaultDay());
   const week = menuWeek(day);
   const meals = menuFor(day, week);
+  const [photos, setPhotos] = useState<MealPhoto[]>([]);
+  const [view, setView] = useState<MealPhoto | null>(null);
+  useEffect(() => {
+    if (!LIVE) return;
+    let off = false;
+    setPhotos([]);
+    loadMealPhotos(sb('parent'), dayKey(day)).then((p) => { if (!off) setPhotos(p.filter((x) => x.url)); }).catch(() => {});
+    return () => { off = true; };
+  }, [day]);
 
   return (
     <Screen title="Menyu" onBack={onBack} bg={<Doodles />}>
@@ -55,6 +68,11 @@ export function Menu({ onBack }: { onBack: () => void }) {
             <motion.div key={m.key} variants={{ hidden: { opacity: 0, scale: 0.7 }, show: { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 300, damping: 22 } } }}
               className={`flex ${i % 2 ? 'justify-end' : 'justify-start'}`}>
               <div className="relative grid h-[190px] w-[190px] place-items-center rounded-full p-5 text-center shadow-soft" style={{ background: circles[i % circles.length] }}>
+                {(() => { const ph = photos.filter((p) => p.meal === m.key); return ph.length ? (
+                  <button onClick={() => setView(ph[0])} aria-label="Taom rasmi" className={`absolute -top-1 ${i % 2 ? '-left-2' : '-right-2'} h-[72px] w-[72px] overflow-hidden rounded-full border-4 border-white shadow-lift`}>
+                    <img src={ph[0].url} alt="" className="h-full w-full object-cover" />
+                    {ph.length > 1 && <span className="absolute bottom-0 right-0 rounded-full bg-brand px-1.5 text-[11px] font-black text-white">+{ph.length - 1}</span>}
+                  </button>) : null; })()}
                 <div className="flex flex-col items-center">
                   <Emoji3D name={m.art} size={58} />
                   <div className="mt-1 font-hand text-[23px] leading-none text-brand">{m.title}</div>
@@ -66,6 +84,29 @@ export function Menu({ onBack }: { onBack: () => void }) {
           ))}
         </motion.div>
       </div>
+
+      {photos.length > 0 && (
+        <Item className="relative mt-6 rounded-[26px] bg-white p-4 shadow-soft">
+          <div className="mb-3 flex items-center gap-2 text-[17px] font-extrabold"><Camera size={20} className="text-brand" />Oshxonadan rasmlar</div>
+          <div className="grid grid-cols-2 gap-2.5">
+            {photos.map((p) => (
+              <button key={p.id} onClick={() => setView(p)} className="relative overflow-hidden rounded-[18px]">
+                <img src={p.url} alt={p.meal} className="aspect-square w-full object-cover" />
+                <span className="absolute bottom-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-[12px] font-extrabold text-brand">{p.meal}</span>
+              </button>
+            ))}
+          </div>
+        </Item>
+      )}
+
+      <Overlay><AnimatePresence>{view && (
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setView(null)}
+          className="pointer-events-auto absolute inset-0 z-[70] flex flex-col items-center justify-center bg-black/85 p-4">
+          <button aria-label="Yopish" className="absolute right-4 top-[max(16px,env(safe-area-inset-top))] grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white"><X /></button>
+          <img src={view.url} alt={view.meal} className="max-h-[75%] w-full rounded-[22px] object-contain" />
+          <div className="mt-3 text-center text-white"><div className="font-hand text-[24px]">{view.meal}</div>{view.caption && <div className="text-[14px] font-semibold opacity-85">{view.caption}</div>}</div>
+        </motion.div>
+      )}</AnimatePresence></Overlay>
     </Screen>
   );
 }

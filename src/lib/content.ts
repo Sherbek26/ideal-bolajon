@@ -1,8 +1,9 @@
 /* Kutubxona, Reels va AI uchun namunaviy matnlar (o'zimiz yozgan) */
+import { moreBooks, moreRiddles, twisters as tw } from './tales';
 
-export type Book = { id: string; title: string; kind: 'book' | 'tale'; age: string; mins: number; art: string; bg: string; pages: { art: string; text: string }[] };
+export type Book = { id: string; title: string; kind: 'book' | 'tale'; age: string; mins: number; art: string; bg: string; source?: string; pages: { art: string; text: string }[] };
 
-export const books: Book[] = [
+const baseBooks: Book[] = [
   {
     id: 'quyosh', kind: 'tale', title: 'Quyoshcha va bulutcha', age: '3–6 yosh', mins: 3, art: 'sun', bg: 'linear-gradient(160deg,#FFE9A8,#FFC86B)',
     pages: [
@@ -49,7 +50,7 @@ export const books: Book[] = [
   }
 ];
 
-export const riddles = [
+const baseRiddles = [
   { q: 'Qishda ham, yozda ham bir rangda. Bu nima?', a: 'Archa', art: 'sparkles' },
   { q: 'Osmonda sariq koptok, hammani isitadi.', a: 'Quyosh', art: 'sun' },
   { q: 'O‘zi kichkina, to‘rt oyog‘i bor, «miyov» deydi.', a: 'Mushuk', art: 'cat' },
@@ -57,6 +58,11 @@ export const riddles = [
   { q: 'Varaqlari bor, lekin daraxt emas. Ichida ertaklar yashaydi.', a: 'Kitob', art: 'book' },
   { q: 'Yetti rangli ko‘prik, yomg‘irdan keyin chiqadi.', a: 'Kamalak', art: 'rainbow' }
 ];
+
+export const books: Book[] = [...baseBooks, ...moreBooks];
+export const riddles = [...baseRiddles, ...moreRiddles];
+export const twisters = tw;
+
 
 export const reels = [
   { id: 'r1', title: 'Ertalabki badantarbiya', by: 'Malika opa', group: 'Quyoshcha guruhi', likes: 128, comments: 14, art: ['sun', 'ball', 'star'], bg: ['#FFD9A8', '#FF9F6E'] },

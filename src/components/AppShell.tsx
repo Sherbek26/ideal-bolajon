@@ -19,6 +19,8 @@ import { Quiz, Study } from '@/screens/Study';
 import { GamePlay, GamesList } from '@/screens/Games';
 import { Library, Reader } from '@/screens/Library';
 import { Reels } from '@/screens/Reels';
+import { LessonDetail, LessonsList } from '@/screens/Lessons';
+import { PracticeScreen } from '@/screens/Practice';
 import { Assistant } from '@/screens/Assistant';
 import { ParentLogin } from '@/screens/ParentLogin';
 import { useStore } from '@/lib/store';
@@ -48,6 +50,8 @@ function renderPage(key: string, { go, back }: Nav) {
     case 'study': return arg === 'quiz' ? <Quiz onBack={back} /> : <Study onBack={back} go={go} />;
     case 'games': return arg ? <GamePlay id={arg} onBack={back} /> : <GamesList onBack={back} go={go} />;
     case 'book': return <Reader id={arg} onBack={back} />;
+    case 'lessons': return arg ? <LessonDetail id={arg} onBack={back} go={go} /> : <LessonsList onBack={back} go={go} />;
+    case 'practice': return <PracticeScreen kind={arg} onBack={back} />;
     case 'profile':
       if (arg === 'child') return <ChildInfo onBack={back} />;
       if (arg === 'group') return <GroupInfo onBack={back} />;

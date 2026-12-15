@@ -6,9 +6,9 @@ import { Screen, Segmented, Item } from '@/components/screen';
 import { Emoji3D } from '@/components/Emoji3D';
 import { item, list, tap } from '@/components/ui';
 import { speak } from '@/components/fun';
-import { books, riddles } from '@/lib/content';
+import { books, riddles, twisters } from '@/lib/content';
 
-type Seg = 'tale' | 'book' | 'riddle';
+type Seg = 'tale' | 'book' | 'riddle' | 'say';
 
 export function Library({ go }: { go: (p: string) => void }) {
   const [seg, setSeg] = useState<Seg>('tale');
@@ -22,10 +22,10 @@ export function Library({ go }: { go: (p: string) => void }) {
         </div>
       </header>
       <div className="px-4 pt-4">
-        <Segmented value={seg} onChange={setSeg} options={[{ key: 'tale', label: 'Ertaklar' }, { key: 'book', label: 'Kitoblar' }, { key: 'riddle', label: 'Topishmoqlar' }]} />
+        <Segmented value={seg} onChange={setSeg} options={[{ key: 'tale', label: 'Ertaklar' }, { key: 'book', label: 'Kitoblar' }, { key: 'riddle', label: 'Topishmoq' }, { key: 'say', label: 'Tez aytish' }]} />
         <AnimatePresence mode="wait">
           <motion.div key={seg} variants={list} initial="hidden" animate="show" exit={{ opacity: 0 }} className="mt-4 flex flex-col gap-3">
-            {seg === 'riddle' ? riddles.map((r, i) => <Riddle key={i} r={r} />) : books.filter((b) => b.kind === seg).map((b) => (
+            {seg === 'say' ? twisters.map((t, i) => <Twister key={i} t={t} />) : seg === 'riddle' ? riddles.map((r, i) => <Riddle key={i} r={r} />) : books.filter((b) => b.kind === seg).map((b) => (
               <motion.button key={b.id} variants={item} whileTap={tap} onClick={() => go(`book/${b.id}`)}
                 className="flex items-center gap-4 rounded-[26px] bg-white p-3 text-left shadow-soft">
                 <span className="grid h-[92px] w-[78px] shrink-0 place-items-center rounded-[18px]" style={{ background: b.bg }}><Emoji3D name={b.art} size={58} /></span>
@@ -40,6 +40,27 @@ export function Library({ go }: { go: (p: string) => void }) {
         </AnimatePresence>
       </div>
     </div>
+  );
+}
+
+function Twister({ t }: { t: (typeof twisters)[number] }) {
+  const [n, setN] = useState(0);
+  return (
+    <motion.div variants={item} className="rounded-[26px] bg-white p-4 shadow-soft">
+      <div className="flex items-start gap-3">
+        <Emoji3D name={t.art} size={54} />
+        <div className="flex-1">
+          <span className="inline-block rounded-full bg-tint-lavender px-2.5 py-0.5 text-[12px] font-extrabold text-solid-purple">«{t.sound}» tovushi</span>
+          <p className="mt-1.5 text-[17px] font-extrabold leading-snug">{t.t}</p>
+        </div>
+      </div>
+      <div className="mt-3 flex items-center gap-2">
+        <motion.button whileTap={tap} onClick={() => speak(t.t)} className="flex items-center gap-1.5 rounded-full bg-brand px-3.5 py-2 text-[14px] font-extrabold text-white"><Volume2 size={16} />Tinglash</motion.button>
+        <motion.button whileTap={tap} onClick={() => setN((x) => Math.min(x + 1, 3))} className="rounded-full bg-brand-soft px-3.5 py-2 text-[14px] font-extrabold text-brand">Aytdim!</motion.button>
+        <span className="ml-auto text-[20px]">{'⭐'.repeat(n)}<span className="opacity-20">{'⭐'.repeat(3 - n)}</span></span>
+      </div>
+      <p className="mt-2 text-[12.5px] font-bold text-mute">Avval sekin, keyin tezroq, uch marta ayting.</p>
+    </motion.div>
   );
 }
 
@@ -89,6 +110,7 @@ export function Reader({ id, onBack }: { id: string; onBack: () => void }) {
         <motion.button whileTap={tap} onClick={() => to(p + 1)} disabled={p === b.pages.length - 1} aria-label="Keyingi" className="grid h-12 w-12 place-items-center rounded-full bg-white shadow-soft disabled:opacity-40"><ChevronRight /></motion.button>
       </Item>
       {p === b.pages.length - 1 && <Item className="mt-4 text-center text-[15px] font-extrabold text-solid-purple">Tamom! Yoqdimi? Ertaga boshqasini o‘qiymiz 💜</Item>}
+      {b.source && <Item className="mt-2 text-center text-[12.5px] font-bold text-mute">{b.source}</Item>}
     </Screen>
   );
 }

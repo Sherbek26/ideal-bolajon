@@ -1,49 +1,126 @@
 'use client';
 import { motion } from 'framer-motion';
-import { Heart, MessageCircle, Send, Volume2 } from 'lucide-react';
-import { Emoji3D } from '@/components/Emoji3D';
-import { reels } from '@/lib/content';
+import { Heart, Play, ShieldCheck } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ASSET_BASE } from '@/lib/asset';
+import { LIVE, sb } from '@/lib/supa';
 import { setState, useStore } from '@/lib/store';
+
+/* Reels: faqat tanlangan rasmiy bolalar kanallari va vazirlik multfilmlari.
+   Ro'yxat har kuni ertalab yangilanadi (scripts/fetch-reels.mjs), tartib ham har kuni almashadi. */
+
+type Video = { id: string; title: string; channel: string; lang: string; short: boolean; pinned?: boolean; published?: string };
+type Lang = 'all' | 'uz' | 'ru' | 'en';
+const LANGS: { key: Lang; label: string }[] = [
+  { key: 'all', label: 'Hammasi' }, { key: 'uz', label: 'O‘zbekcha' }, { key: 'ru', label: 'Ruscha' }, { key: 'en', label: 'Inglizcha' }
+];
+
+const today = () => new Date().toISOString().slice(0, 10);
+function seeded(seed: string) {
+  let h = 2166136261;
+  for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; };
+}
+function dailyOrder(list: Video[]) {
+  const r = seeded(today());
+  const fresh = (v: Video) => (v.published && Date.now() - Date.parse(v.published) < 3 * 864e5 ? 1 : 0);
+  return list.map((v) => ({ v, k: r() - fresh(v) })).sort((a, b) => a.k - b.k).map((x) => x.v);
+}
 
 export function Reels() {
   const likes = useStore((s) => s.likes);
+  const [all, setAll] = useState<Video[] | null>(null);
+  const [lang, setLang] = useState<Lang>('all');
+  const [active, setActive] = useState(0);
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let off = false;
+    (async () => {
+      let vids: Video[] = [];
+      try { const r = await fetch(`${ASSET_BASE}reels.json?d=${today()}`); vids = (await r.json()).videos ?? []; } catch { /* tarmoq yo'q */ }
+      if (LIVE) {
+        // Xodimlar yashirgan videolar darhol chiqmaydi, qo'shganlari darhol chiqadi
+        const { data } = await sb('parent').from('reels_videos').select('video_id,title,channel,lang,kind');
+        if (data) {
+          const hide = new Set(data.filter((d) => d.kind === 'hide').map((d) => d.video_id));
+          const have = new Set(vids.map((v) => v.id));
+          vids = vids.filter((v) => !hide.has(v.id));
+          for (const d of data) if (d.kind === 'pin' && !have.has(d.video_id)) vids.push({ id: d.video_id, title: d.title || 'Video', channel: d.channel || 'Ideal Bolajon', lang: d.lang || 'uz', short: false, pinned: true });
+        }
+      }
+      if (!off) setAll(dailyOrder(vids));
+    })();
+    return () => { off = true; };
+  }, []);
+
+  const list = useMemo(() => (all ?? []).filter((v) => lang === 'all' || v.lang === lang), [all, lang]);
+
+  useEffect(() => {
+    const root = box.current; if (!root) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && e.intersectionRatio > 0.6) setActive(Number((e.target as HTMLElement).dataset.i)); }), { root, threshold: [0.6] });
+    root.querySelectorAll('[data-i]').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [list]);
+
+  const pickLang = (l: Lang) => { setLang(l); setActive(0); box.current?.scrollTo({ top: 0 }); };
+
   return (
-    <div className="no-scrollbar absolute inset-0 z-10 snap-y snap-mandatory overflow-y-auto bg-black">
-      {reels.map((r, i) => {
-        const liked = likes.includes(r.id);
-        return (
-          <section key={r.id} className="relative h-full w-full snap-start snap-always overflow-hidden" style={{ background: `linear-gradient(160deg, ${r.bg[0]}, ${r.bg[1]})` }}>
-            {/* Jonli sahna o'rniga harakatlanuvchi illyustratsiya */}
-            {r.art.map((a, k) => (
-              <motion.div key={a} className="absolute" style={{ left: `${[12, 52, 30][k]}%`, top: `${[16, 30, 52][k]}%` }}
-                animate={{ y: [0, -22, 0], rotate: [0, k % 2 ? 8 : -8, 0] }} transition={{ repeat: Infinity, duration: 3 + k, ease: 'easeInOut', delay: k * 0.4 }}>
-                <Emoji3D name={a} size={[120, 150, 110][k]} />
-              </motion.div>
-            ))}
-            <div className="absolute inset-x-0 top-0 flex items-center justify-between px-5 pt-[max(18px,env(safe-area-inset-top))] text-white">
-              <span className="text-[22px] font-extrabold drop-shadow">Reels</span>
-              <span className="rounded-full bg-black/20 px-3 py-1 text-[12.5px] font-bold backdrop-blur">{i + 1}/{reels.length}</span>
-            </div>
-            <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" />
-            <div className="absolute bottom-[112px] left-4 right-20 text-white">
-              <div className="flex items-center gap-2"><span className="grid h-9 w-9 place-items-center rounded-full bg-white/90"><Emoji3D name="teacher" size={28} /></span>
-                <span className="text-[15px] font-extrabold">{r.by}</span><span className="text-[13px] font-bold opacity-80">· {r.group}</span></div>
-              <div className="mt-2 text-[17px] font-extrabold leading-snug">{r.title}</div>
-              <div className="mt-1.5 flex items-center gap-1.5 text-[12.5px] font-bold opacity-80"><Volume2 size={14} />Ideal Bolajon · original ovoz</div>
-            </div>
-            <div className="absolute bottom-[120px] right-3 flex flex-col items-center gap-5 text-white">
-              <motion.button whileTap={{ scale: 0.8 }} aria-label="Yoqdi" onClick={() => setState((s) => ({ ...s, likes: liked ? s.likes.filter((x) => x !== r.id) : [...s.likes, r.id] }))} className="flex flex-col items-center">
-                <motion.span animate={liked ? { scale: [1, 1.35, 1] } : {}} className="grid h-12 w-12 place-items-center rounded-full bg-black/25 backdrop-blur">
-                  <Heart size={26} fill={liked ? '#E8174A' : 'none'} color={liked ? '#E8174A' : '#fff'} />
-                </motion.span>
-                <span className="mt-1 text-[12.5px] font-extrabold">{r.likes + (liked ? 1 : 0)}</span>
-              </motion.button>
-              <div className="flex flex-col items-center"><span className="grid h-12 w-12 place-items-center rounded-full bg-black/25 backdrop-blur"><MessageCircle size={24} /></span><span className="mt-1 text-[12.5px] font-extrabold">{r.comments}</span></div>
-              <div className="flex flex-col items-center"><span className="grid h-12 w-12 place-items-center rounded-full bg-black/25 backdrop-blur"><Send size={22} /></span><span className="mt-1 text-[12.5px] font-extrabold">Ulashish</span></div>
-            </div>
-          </section>
-        );
-      })}
+    <div className="absolute inset-0 z-10 bg-black">
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 px-4 pt-[max(14px,env(safe-area-inset-top))]">
+        <div className="flex items-center justify-between text-white">
+          <span className="text-[22px] font-extrabold drop-shadow">Reels</span>
+          <span className="flex items-center gap-1 rounded-full bg-black/35 px-3 py-1 text-[12px] font-bold backdrop-blur"><ShieldCheck size={14} />Faqat bolalar uchun</span>
+        </div>
+        <div className="pointer-events-auto no-scrollbar mt-2 flex gap-2 overflow-x-auto">
+          {LANGS.map((l) => (
+            <button key={l.key} onClick={() => pickLang(l.key)} className={`shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-extrabold backdrop-blur ${lang === l.key ? 'bg-white text-ink' : 'bg-black/35 text-white'}`}>{l.label}</button>
+          ))}
+        </div>
+      </div>
+
+      {all === null ? (
+        <div className="grid h-full place-items-center text-[15px] font-bold text-white/70">Videolar yuklanmoqda…</div>
+      ) : list.length === 0 ? (
+        <div className="grid h-full place-items-center px-8 text-center text-[15px] font-bold text-white/70">Bu tilda hozircha video yo‘q. Boshqa tilni tanlang.</div>
+      ) : (
+        <div ref={box} className="no-scrollbar h-full snap-y snap-mandatory overflow-y-auto">
+          {list.map((v, i) => {
+            const liked = likes.includes(v.id);
+            const on = i === active;
+            return (
+              <section key={v.id} data-i={i} className="relative flex h-full w-full snap-start snap-always items-center justify-center overflow-hidden">
+                <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-xl" />
+                <div className={`relative z-10 w-full ${v.short ? 'h-full' : 'aspect-video'}`}>
+                  {on ? (
+                    <iframe title={v.title} className="h-full w-full" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen
+                      src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3`} />
+                  ) : (
+                    <button onClick={() => setActive(i)} className="relative h-full w-full" aria-label="Ko‘rish">
+                      <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" />
+                      <span className="absolute inset-0 grid place-items-center"><span className="grid h-16 w-16 place-items-center rounded-full bg-white/85"><Play size={30} className="ml-1 text-brand" fill="currentColor" /></span></span>
+                    </button>
+                  )}
+                </div>
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/75 to-transparent px-4 pb-[104px] pt-16 text-white">
+                  <div className="flex items-end gap-3">
+                    <div className="flex-1">
+                      <div className="text-[13px] font-bold opacity-85">{v.channel}{v.pinned ? ' · tavsiya' : ''}</div>
+                      <div className="mt-1 line-clamp-2 text-[16px] font-extrabold leading-snug">{v.title}</div>
+                    </div>
+                    <motion.button whileTap={{ scale: 0.8 }} aria-label="Yoqdi" className="pointer-events-auto flex flex-col items-center"
+                      onClick={() => setState((s) => ({ ...s, likes: liked ? s.likes.filter((x) => x !== v.id) : [...s.likes, v.id] }))}>
+                      <motion.span animate={liked ? { scale: [1, 1.35, 1] } : {}} className="grid h-12 w-12 place-items-center rounded-full bg-black/30 backdrop-blur">
+                        <Heart size={26} fill={liked ? '#E8174A' : 'none'} color={liked ? '#E8174A' : '#fff'} />
+                      </motion.span>
+                    </motion.button>
+                  </div>
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

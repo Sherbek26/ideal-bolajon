@@ -18,9 +18,11 @@ type State = {
   uploads: Upload[];
   posts: Post[];
   parentIn: boolean; // ota-ona ilovaga kirganmi (namuna)
+  gameStars: number; // o'yinlarda yig'ilgan yulduzlar
+  stickers: string[]; // har 5 yulduzga bitta stiker
 };
 const KEY = 'ideal-bolajon:v1';
-const initial: State = { requests: [], habits: {}, streak: 4, likes: [], lang: 'uz', notif: { events: true, album: true, payment: true }, chat: [], uploads: [], posts: [], parentIn: false };
+const initial: State = { requests: [], habits: {}, streak: 4, likes: [], lang: 'uz', notif: { events: true, album: true, payment: true }, chat: [], uploads: [], posts: [], parentIn: false, gameStars: 0, stickers: [] };
 
 let state: State = initial;
 try {
