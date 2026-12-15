@@ -214,15 +214,18 @@ function Dash({ me, data, go }: { me: Profile; data: Data; go: (k: Key) => void 
 
 /* ── Parollarni ko'rsatish oynasi ────────── */
 type Cred = { name: string; who: string; login: string; pass: string };
-function Creds({ list, onClose }: { list: Cred[]; onClose: () => void }) {
+function Creds({ list, onClose: close }: { list: Cred[]; onClose: () => void }) {
+  const [saved, setSaved] = useState(list.length <= 3);
+  const [warn, setWarn] = useState(false);
+  const onClose = () => (saved || warn ? close() : setWarn(true));
   const text = list.map((c) => `${c.name}\t${c.who}\tlogin: ${c.login}\tparol: ${c.pass}`).join('\n');
-  const copy = async () => { try { await navigator.clipboard.writeText(text); toast('Nusxa olindi'); } catch { toast('Nusxa olib bo‘lmadi'); } };
+  const copy = async () => { try { await navigator.clipboard.writeText(text); setSaved(true); toast('Nusxa olindi'); } catch { toast('Nusxa olib bo‘lmadi'); } };
   const csv = () => {
     const rows = [['Ism', 'Kim uchun', 'Login', 'Parol'], ...list.map((c) => [c.name, c.who, c.login, c.pass])]
       .map((r) => r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['﻿' + rows], { type: 'text/csv;charset=utf-8' }));
-    a.download = 'ideal-bolajon-loginlar.csv'; a.click(); URL.revokeObjectURL(a.href);
+    a.download = 'ideal-bolajon-loginlar.csv'; a.click(); URL.revokeObjectURL(a.href); setSaved(true);
   };
   return (
     <Modal title="Login va parollar" onClose={onClose}>
@@ -236,6 +239,7 @@ function Creds({ list, onClose }: { list: Cred[]; onClose: () => void }) {
           </div>
         ))}
       </div>
+      {warn && !saved && <p className="mt-3 rounded-[14px] bg-tint-pink p-3 text-[13px] font-bold text-brand">{list.length} ta parol hali saqlanmadi. Yopsangiz, ularni qayta ko‘rib bo‘lmaydi. Avval “Excel uchun yuklab olish”ni bosing yoki yana “Yopish”ni bosing.</p>}
       <div className="mt-4 flex flex-wrap gap-2"><Btn onClick={copy}><Copy size={16} />Nusxa olish</Btn><Btn variant="soft" onClick={csv}><Download size={16} />Excel uchun yuklab olish</Btn><Btn variant="ghost" onClick={onClose}>Yopish</Btn></div>
     </Modal>
   );
@@ -351,7 +355,7 @@ function Kids({ data }: { data: Data }) {
         {newGroup && <GroupForm onClose={() => setNewGroup(false)} onDone={(id) => { setNewGroup(false); setG(id); reload(); }} />}
         {adding && <ChildForm groups={groups} people={people} defGroup={g !== 'all' && g !== 'none' ? g : groups[0]?.id} onClose={() => setAdding(false)} onDone={(c) => { setAdding(false); reload(); if (c) setCreds(c); }} />}
         {edit && <EditChild c={edit} groups={groups} onClose={() => setEdit(null)} onDone={() => { setEdit(null); reload(); }} />}
-        {bulk && <BulkImport groups={groups} people={people} defGroup={g !== 'all' && g !== 'none' ? g : groups[0]?.id} onClose={() => setBulk(false)} onDone={(c) => { setBulk(false); reload(); if (c.length) setCreds(c); }} />}
+        {bulk && <BulkImport groups={groups} people={people} kids={children} defGroup={g !== 'all' && g !== 'none' ? g : groups[0]?.id} onClose={() => setBulk(false)} onDone={(c) => { setBulk(false); reload(); if (c.length) setCreds(c); }} />}
         {creds && <Creds list={creds} onClose={() => setCreds(null)} />}
       </AnimatePresence>
     </div>
@@ -480,49 +484,103 @@ function EditChild({ c, groups, onClose, onDone }: { c: ChildRow; groups: Group[
   );
 }
 
-/** Ro'yxatni bir yo'la joylash: har qatorda "Bola; Ota-ona; Telefon" */
-function BulkImport({ groups, people, defGroup, onClose, onDone }: { groups: Group[]; people: Profile[]; defGroup?: string; onClose: () => void; onDone: (c: Cred[]) => void }) {
+/** Ro'yxatni bir yo'la joylash.
+ *  Oddiy: har qatorda "Bola; Ota-ona; Telefon; Tug'ilgan sana" (tanlangan guruhga).
+ *  Bir nechta guruh: "# Guruh nomi" qatori guruhni boshlaydi (yo'q bo'lsa ochiladi),
+ *  "Ustoz: F.I.Sh" qatori shu guruhga tarbiyachi login ochadi. Qayta joylansa, bor bolalar takrorlanmaydi. */
+type ImportRow = { kind: 'group'; name: string } | { kind: 'teacher'; name: string; group: string } | { kind: 'kid'; name: string; parent: string; phone: string; birth: string | null; group: string };
+const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+function parseImport(text: string, defGroupName: string): ImportRow[] {
+  const out: ImportRow[] = []; let g = defGroupName;
+  for (const raw of text.split('\n')) {
+    const l = raw.trim(); if (!l) continue;
+    if (l.startsWith('#')) { g = l.replace(/^#+/, '').trim(); if (g) out.push({ kind: 'group', name: g }); continue; }
+    const t = l.match(/^(ustoz|ustozi|tarbiyachi)\s*:+\s*(.+)$/i);
+    if (t) { out.push({ kind: 'teacher', name: t[2].trim(), group: g }); continue; }
+    const cells = l.split(/\t|;|\|/).map((x) => x.trim());
+    const birth = cells.find((c) => DATE_RE.test(c)) ?? null;
+    const [name, parent = '', phone = ''] = cells.filter((c) => c !== birth);
+    if (name) out.push({ kind: 'kid', name, parent, phone, birth, group: g });
+  }
+  return out;
+}
+const same = (a: string, b: string) => a.trim().toLowerCase().replace(/\s+/g, ' ') === b.trim().toLowerCase().replace(/\s+/g, ' ');
+
+function BulkImport({ groups, people, kids, defGroup, onClose, onDone }: { groups: Group[]; people: Profile[]; kids: ChildRow[]; defGroup?: string; onClose: () => void; onDone: (c: Cred[]) => void }) {
   const [group, setGroup] = useState(defGroup ?? '');
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(0);
   const [errs, setErrs] = useState<string[]>([]);
-  const rows = useMemo(() => text.split('\n').map((l) => l.split(/\t|;|\|/).map((x) => x.trim())).filter((r) => r[0]), [text]);
+  const defName = groups.find((x) => x.id === group)?.name ?? '';
+  const rows = useMemo(() => parseImport(text, defName), [text, defName]);
+  const nKids = rows.filter((r) => r.kind === 'kid').length;
+  const nGroups = rows.filter((r) => r.kind === 'group').length;
+  const nTeachers = rows.filter((r) => r.kind === 'teacher').length;
   const run = async () => {
     setBusy(true); setErrs([]); setDone(0);
     const taken = new Set(people.map((p) => p.login));
+    const gIds = new Map<string, string>(); groups.forEach((x) => gIds.set(x.name.trim().toLowerCase(), x.id));
+    const gid = async (name: string) => {
+      if (!name) return null;
+      const k = name.trim().toLowerCase();
+      if (!gIds.has(k)) {
+        const { data, error } = await db().from('groups').insert({ name: name.trim() }).select('id').single();
+        if (error) throw error;
+        gIds.set(k, (data as { id: string }).id);
+      }
+      return gIds.get(k)!;
+    };
     const known = new Map<string, string>(); // ota-ona (ism + telefon) -> id
     people.filter((p) => p.role === 'ota-ona').forEach((p) => known.set(`${p.full_name.toLowerCase()}|${(p.phone ?? '').replace(/\D/g, '')}`, p.id));
-    const creds: Cred[] = []; const bad: string[] = [];
-    for (const [kid, parent = '', phone = ''] of rows) {
+    const existing = kids.map((c) => ({ name: c.full_name, group: c.group_id }));
+    const creds: Cred[] = []; const bad: string[] = []; let added = 0; let skipped = 0;
+    for (const r of rows) {
       try {
-        const pName = parent || `${kid} (ota-onasi)`;
-        const key = `${pName.toLowerCase()}|${phone.replace(/\D/g, '')}`;
-        let pid = known.get(key);
-        if (!pid) {
-          const p = await createParent(pName, phone, taken, parent || kid);
-          pid = p.id; known.set(key, pid);
-          creds.push({ name: pName, who: `${kid}ning ota-onasi`, login: p.login, pass: p.pass });
+        if (r.kind === 'group') { await gid(r.name); }
+        else if (r.kind === 'teacher') {
+          const g = await gid(r.group);
+          if (people.some((p) => p.role === 'tarbiyachi' && same(p.full_name, r.name))) { skipped++; }
+          else {
+            const login = loginFrom(r.name, taken); const pass = tempPassword();
+            const { error } = await db().rpc('admin_create_user', { p_login: login, p_password: pass, p_full_name: r.name, p_role: 'tarbiyachi', p_phone: null, p_group: g });
+            if (error) throw error;
+            creds.push({ name: r.name, who: `Tarbiyachi${r.group ? ` · ${r.group}` : ''}`, login, pass });
+          }
+        } else {
+          const g = await gid(r.group);
+          if (existing.some((c) => c.group === g && same(c.name, r.name))) { skipped++; }
+          else {
+            const pName = r.parent || `${r.name} (ota-onasi)`;
+            const key = `${pName.toLowerCase()}|${r.phone.replace(/\D/g, '')}`;
+            let pid = known.get(key);
+            if (!pid) {
+              const p = await createParent(pName, r.phone, taken, r.parent || r.name);
+              pid = p.id; known.set(key, pid);
+              creds.push({ name: pName, who: `${r.name}ning ota-onasi${r.group ? ` · ${r.group}` : ''}`, login: p.login, pass: p.pass });
+            }
+            const { error } = await db().from('children').insert({ full_name: r.name, birth_date: r.birth, group_id: g, parent_id: pid, art: randomArt() });
+            if (error) throw error;
+            existing.push({ name: r.name, group: g }); added++;
+          }
         }
-        const { error } = await db().from('children').insert({ full_name: kid, group_id: group || null, parent_id: pid, art: randomArt() });
-        if (error) throw error;
-      } catch (x) { bad.push(`${kid}: ${errText(x)}`); }
+      } catch (x) { bad.push(`${r.name}: ${errText(x)}`); }
       setDone((n) => n + 1);
     }
     setBusy(false);
-    if (bad.length) { setErrs(bad); if (creds.length) toast(`${creds.length} ta login yaratildi`); }
-    else { toast(`${rows.length} ta bola qo‘shildi`); onDone(creds); }
-    if (bad.length && creds.length) onDone(creds);
+    const msg = `${added} ta bola qo‘shildi${skipped ? `, ${skipped} tasi avval bor edi` : ''}`;
+    if (bad.length) { setErrs(bad); toast(`${msg}. ${bad.length} ta xato, pastda ko‘ring`); if (creds.length) onDone(creds); }
+    else { toast(msg); onDone(creds); }
   };
   return (
     <Modal title="Ro‘yxatni joylash" onClose={busy ? () => {} : onClose}>
-      <p className="text-[13.5px] font-bold leading-relaxed text-mute">Har bir qatorga bitta bola: <b className="text-ink">Bola F.I.Sh; Ota-ona F.I.Sh; Telefon</b>. Excel’dan uchta ustunni nusxa olib joylasangiz ham bo‘ladi. Bir ota-ona ikki qatorda bo‘lsa (aka-uka), bitta login ochiladi.</p>
+      <p className="text-[13.5px] font-bold leading-relaxed text-mute">Har bir qatorga bitta bola: <b className="text-ink">Bola F.I.Sh; Ota-ona F.I.Sh; Telefon; Tug‘ilgan sana</b> (ota-ona, telefon va sana bo‘sh qolsa ham bo‘ladi). Bir nechta guruhni birdan joylash uchun guruh oldidan <b className="text-ink"># Guruh nomi</b>, tarbiyachi uchun <b className="text-ink">Ustoz: F.I.Sh</b> qatorini yozing. Qayta joylasangiz, bor bolalar takrorlanmaydi.</p>
       <div className="mt-3 flex flex-col gap-3">
-        <Field label="Qaysi guruhga"><GroupSelect groups={groups} value={group} onChange={setGroup} /></Field>
-        <textarea value={text} onChange={(e) => setText(e.target.value)} rows={8} placeholder={'Aliyev Muhammadali; Aliyeva Dilnoza; +998 90 123 45 67\nKarimova Sofiya; Karimov Jasur; +998 91 234 56 78'}
+        {nGroups === 0 && <Field label="Qaysi guruhga"><GroupSelect groups={groups} value={group} onChange={setGroup} /></Field>}
+        <textarea value={text} onChange={(e) => setText(e.target.value)} rows={9} placeholder={'# Quyoshcha\nUstoz: Karimova Nodira\nAliyev Muhammadali; Aliyeva Dilnoza; +998 90 123 45 67; 2021-03-14\nKarimova Sofiya'}
           className="w-full rounded-[14px] border border-[#EFE6F0] bg-bg p-3 text-[14px] font-semibold outline-none focus:border-brand" />
-        {rows.length > 0 && <p className="text-[13px] font-bold">{rows.length} ta bola topildi{busy && ` · ${done} tasi tayyor`}</p>}
-        {errs.length > 0 && <div className="rounded-[14px] bg-tint-pink p-3 text-[13px] font-bold text-brand">{errs.map((e, i) => <div key={i}>{e}</div>)}</div>}
+        {rows.length > 0 && <p className="text-[13px] font-bold">{nKids} ta bola{nGroups ? `, ${nGroups} ta guruh` : ''}{nTeachers ? `, ${nTeachers} ta tarbiyachi` : ''} topildi{busy && ` · ${done}/${rows.length} tayyor`}</p>}
+        {errs.length > 0 && <div className="max-h-40 overflow-auto rounded-[14px] bg-tint-pink p-3 text-[13px] font-bold text-brand">{errs.map((e, i) => <div key={i}>{e}</div>)}</div>}
         <Btn onClick={run} disabled={busy || !rows.length}>{busy ? 'Qo‘shilmoqda…' : `Qo‘shish va loginlarni yaratish`}</Btn>
       </div>
     </Modal>
