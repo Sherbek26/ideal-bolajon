@@ -1,0 +1,1955 @@
+[
+ {
+  "id": "maqtov-1",
+  "group": "Maqtov",
+  "text": "Barakalla!",
+  "say": "Barakalla!",
+  "ready": false
+ },
+ {
+  "id": "maqtov-2",
+  "group": "Maqtov",
+  "text": "Zo‘r!",
+  "say": "Zo‘r!",
+  "ready": false
+ },
+ {
+  "id": "maqtov-3",
+  "group": "Maqtov",
+  "text": "Ofarin!",
+  "say": "Ofarin!",
+  "ready": false
+ },
+ {
+  "id": "maqtov-4",
+  "group": "Maqtov",
+  "text": "Juda yaxshi!",
+  "say": "Juda yaxshi!",
+  "ready": false
+ },
+ {
+  "id": "maqtov-5",
+  "group": "Maqtov",
+  "text": "Barakalla, endi tinchlandik",
+  "say": "Barakalla, endi tinchlandik",
+  "ready": false
+ },
+ {
+  "id": "nafas-1",
+  "group": "Nafas mashqi",
+  "text": "Nafas ol",
+  "say": "Nafas ol",
+  "ready": false
+ },
+ {
+  "id": "nafas-2",
+  "group": "Nafas mashqi",
+  "text": "Sekin chiqar",
+  "say": "Sekin chiqar",
+  "ready": false
+ },
+ {
+  "id": "shar-0",
+  "group": "Sharlarni yor",
+  "text": "nol raqamli sharni yor",
+  "say": "Nol raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-1",
+  "group": "Sharlarni yor",
+  "text": "bir raqamli sharni yor",
+  "say": "Bir raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-2",
+  "group": "Sharlarni yor",
+  "text": "ikki raqamli sharni yor",
+  "say": "Ikki raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-3",
+  "group": "Sharlarni yor",
+  "text": "uch raqamli sharni yor",
+  "say": "Uch raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-4",
+  "group": "Sharlarni yor",
+  "text": "to‘rt raqamli sharni yor",
+  "say": "To‘rt raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-5",
+  "group": "Sharlarni yor",
+  "text": "besh raqamli sharni yor",
+  "say": "Besh raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-6",
+  "group": "Sharlarni yor",
+  "text": "olti raqamli sharni yor",
+  "say": "Olti raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-7",
+  "group": "Sharlarni yor",
+  "text": "yetti raqamli sharni yor",
+  "say": "Yetti raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-8",
+  "group": "Sharlarni yor",
+  "text": "sakkiz raqamli sharni yor",
+  "say": "Sakkiz raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-9",
+  "group": "Sharlarni yor",
+  "text": "to‘qqiz raqamli sharni yor",
+  "say": "To‘qqiz raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-10",
+  "group": "Sharlarni yor",
+  "text": "o‘n raqamli sharni yor",
+  "say": "O‘n raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-11",
+  "group": "Sharlarni yor",
+  "text": "o‘n bir raqamli sharni yor",
+  "say": "O‘n bir raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-12",
+  "group": "Sharlarni yor",
+  "text": "o‘n ikki raqamli sharni yor",
+  "say": "O‘n ikki raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-13",
+  "group": "Sharlarni yor",
+  "text": "o‘n uch raqamli sharni yor",
+  "say": "O‘n uch raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-14",
+  "group": "Sharlarni yor",
+  "text": "o‘n to‘rt raqamli sharni yor",
+  "say": "O‘n to‘rt raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-15",
+  "group": "Sharlarni yor",
+  "text": "o‘n besh raqamli sharni yor",
+  "say": "O‘n besh raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-16",
+  "group": "Sharlarni yor",
+  "text": "o‘n olti raqamli sharni yor",
+  "say": "O‘n olti raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-17",
+  "group": "Sharlarni yor",
+  "text": "o‘n yetti raqamli sharni yor",
+  "say": "O‘n yetti raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-18",
+  "group": "Sharlarni yor",
+  "text": "o‘n sakkiz raqamli sharni yor",
+  "say": "O‘n sakkiz raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-19",
+  "group": "Sharlarni yor",
+  "text": "o‘n to‘qqiz raqamli sharni yor",
+  "say": "O‘n to‘qqiz raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "shar-20",
+  "group": "Sharlarni yor",
+  "text": "yigirma raqamli sharni yor",
+  "say": "Yigirma raqamli sharni yor!",
+  "ready": false
+ },
+ {
+  "id": "rang-1",
+  "group": "Rangni top",
+  "text": "Qizil rangni top",
+  "say": "Qizil rangni top!",
+  "ready": false
+ },
+ {
+  "id": "rang-2",
+  "group": "Rangni top",
+  "text": "Ko’k rangni top",
+  "say": "Ko’k rangni top!",
+  "ready": false
+ },
+ {
+  "id": "rang-3",
+  "group": "Rangni top",
+  "text": "Sariq rangni top",
+  "say": "Sariq rangni top!",
+  "ready": false
+ },
+ {
+  "id": "rang-4",
+  "group": "Rangni top",
+  "text": "Yashil rangni top",
+  "say": "Yashil rangni top!",
+  "ready": false
+ },
+ {
+  "id": "rang-5",
+  "group": "Rangni top",
+  "text": "To’q sariq rangni top",
+  "say": "To’q sariq rangni top!",
+  "ready": false
+ },
+ {
+  "id": "rang-6",
+  "group": "Rangni top",
+  "text": "Binafsha rangni top",
+  "say": "Binafsha rangni top!",
+  "ready": false
+ },
+ {
+  "id": "rang-7",
+  "group": "Rangni top",
+  "text": "Pushti rangni top",
+  "say": "Pushti rangni top!",
+  "ready": false
+ },
+ {
+  "id": "rang-8",
+  "group": "Rangni top",
+  "text": "Jigarrang rangni top",
+  "say": "Jigarrang rangni top!",
+  "ready": false
+ },
+ {
+  "id": "rang-9",
+  "group": "Rangni top",
+  "text": "Qora rangni top",
+  "say": "Qora rangni top!",
+  "ready": false
+ },
+ {
+  "id": "rang-10",
+  "group": "Rangni top",
+  "text": "Havo rang rangni top",
+  "say": "Havo rang rangni top!",
+  "ready": false
+ },
+ {
+  "id": "hayvon-1",
+  "group": "Hayvon ovozlari",
+  "text": "Miyov-miyov",
+  "say": "Miyov-miyov",
+  "ready": false
+ },
+ {
+  "id": "hayvon-2",
+  "group": "Hayvon ovozlari",
+  "text": "Vov-vov",
+  "say": "Vov-vov",
+  "ready": false
+ },
+ {
+  "id": "hayvon-3",
+  "group": "Hayvon ovozlari",
+  "text": "Mo’-o’-o’",
+  "say": "Mo’-o’-o’",
+  "ready": false
+ },
+ {
+  "id": "hayvon-4",
+  "group": "Hayvon ovozlari",
+  "text": "Ho’-o’-o’",
+  "say": "Ho’-o’-o’",
+  "ready": false
+ },
+ {
+  "id": "hayvon-5",
+  "group": "Hayvon ovozlari",
+  "text": "R-r-r",
+  "say": "R-r-r",
+  "ready": false
+ },
+ {
+  "id": "harf-o",
+  "group": "Harflar",
+  "text": "O. Olma",
+  "say": "O... Olma.",
+  "ready": false
+ },
+ {
+  "id": "harf-u",
+  "group": "Harflar",
+  "text": "U. Uy",
+  "say": "U... Uy.",
+  "ready": false
+ },
+ {
+  "id": "harf-l",
+  "group": "Harflar",
+  "text": "L. Lola",
+  "say": "L... Lola.",
+  "ready": false
+ },
+ {
+  "id": "harf-t",
+  "group": "Harflar",
+  "text": "T. Tuya",
+  "say": "T... Tuya.",
+  "ready": false
+ },
+ {
+  "id": "harf-a",
+  "group": "Harflar",
+  "text": "A. Anor",
+  "say": "A... Anor.",
+  "ready": false
+ },
+ {
+  "id": "harf-b",
+  "group": "Harflar",
+  "text": "B. Baliq",
+  "say": "B... Baliq.",
+  "ready": false
+ },
+ {
+  "id": "harf-d",
+  "group": "Harflar",
+  "text": "D. Daraxt",
+  "say": "D... Daraxt.",
+  "ready": false
+ },
+ {
+  "id": "harf-e",
+  "group": "Harflar",
+  "text": "E. Eshik",
+  "say": "E... Eshik.",
+  "ready": false
+ },
+ {
+  "id": "harf-k",
+  "group": "Harflar",
+  "text": "K. Kitob",
+  "say": "K... Kitob.",
+  "ready": false
+ },
+ {
+  "id": "harf-m",
+  "group": "Harflar",
+  "text": "M. Mashina",
+  "say": "M... Mashina.",
+  "ready": false
+ },
+ {
+  "id": "harf-s",
+  "group": "Harflar",
+  "text": "S. Sabzi",
+  "say": "S... Sabzi.",
+  "ready": false
+ },
+ {
+  "id": "harf-z",
+  "group": "Harflar",
+  "text": "Z. Zebra",
+  "say": "Z... Zebra.",
+  "ready": false
+ },
+ {
+  "id": "harf-ot",
+  "group": "Harflar",
+  "text": "OT",
+  "say": "OT.",
+  "ready": false
+ },
+ {
+  "id": "harf-uy",
+  "group": "Harflar",
+  "text": "UY",
+  "say": "UY.",
+  "ready": false
+ },
+ {
+  "id": "harf-on",
+  "group": "Harflar",
+  "text": "ON",
+  "say": "ON.",
+  "ready": false
+ },
+ {
+  "id": "raqam-1",
+  "group": "Raqamlar",
+  "text": "1",
+  "say": "Bir.",
+  "ready": false
+ },
+ {
+  "id": "raqam-2",
+  "group": "Raqamlar",
+  "text": "2",
+  "say": "Ikki.",
+  "ready": false
+ },
+ {
+  "id": "raqam-3",
+  "group": "Raqamlar",
+  "text": "3",
+  "say": "Uch.",
+  "ready": false
+ },
+ {
+  "id": "raqam-4",
+  "group": "Raqamlar",
+  "text": "4",
+  "say": "To‘rt.",
+  "ready": false
+ },
+ {
+  "id": "raqam-5",
+  "group": "Raqamlar",
+  "text": "5",
+  "say": "Besh.",
+  "ready": false
+ },
+ {
+  "id": "raqam-6",
+  "group": "Raqamlar",
+  "text": "6",
+  "say": "Olti.",
+  "ready": false
+ },
+ {
+  "id": "raqam-7",
+  "group": "Raqamlar",
+  "text": "7",
+  "say": "Yetti.",
+  "ready": false
+ },
+ {
+  "id": "raqam-8",
+  "group": "Raqamlar",
+  "text": "8",
+  "say": "Sakkiz.",
+  "ready": false
+ },
+ {
+  "id": "raqam-9",
+  "group": "Raqamlar",
+  "text": "9",
+  "say": "To‘qqiz.",
+  "ready": false
+ },
+ {
+  "id": "raqam-12",
+  "group": "Raqamlar",
+  "text": "12",
+  "say": "O‘n ikki.",
+  "ready": false
+ },
+ {
+  "id": "raqam-15",
+  "group": "Raqamlar",
+  "text": "15",
+  "say": "O‘n besh.",
+  "ready": false
+ },
+ {
+  "id": "raqam-20",
+  "group": "Raqamlar",
+  "text": "20",
+  "say": "Yigirma.",
+  "ready": false
+ },
+ {
+  "id": "raqam-38",
+  "group": "Raqamlar",
+  "text": "38",
+  "say": "O‘ttiz sakkiz.",
+  "ready": false
+ },
+ {
+  "id": "raqam-47",
+  "group": "Raqamlar",
+  "text": "47",
+  "say": "Qirq yetti.",
+  "ready": false
+ },
+ {
+  "id": "shaxmat-1",
+  "group": "Shaxmat",
+  "text": "Shoh",
+  "say": "Shoh",
+  "ready": false
+ },
+ {
+  "id": "shaxmat-2",
+  "group": "Shaxmat",
+  "text": "Farzin",
+  "say": "Farzin",
+  "ready": false
+ },
+ {
+  "id": "shaxmat-3",
+  "group": "Shaxmat",
+  "text": "Ruh",
+  "say": "Ruh",
+  "ready": false
+ },
+ {
+  "id": "shaxmat-4",
+  "group": "Shaxmat",
+  "text": "Fil",
+  "say": "Fil",
+  "ready": false
+ },
+ {
+  "id": "shaxmat-6",
+  "group": "Shaxmat",
+  "text": "Piyoda",
+  "say": "Piyoda",
+  "ready": false
+ },
+ {
+  "id": "til-1",
+  "group": "Til mashqlari",
+  "text": "Tabassum",
+  "say": "Tabassum",
+  "ready": false
+ },
+ {
+  "id": "til-2",
+  "group": "Til mashqlari",
+  "text": "Naycha",
+  "say": "Naycha",
+  "ready": false
+ },
+ {
+  "id": "til-3",
+  "group": "Til mashqlari",
+  "text": "Kurakcha",
+  "say": "Kurakcha",
+  "ready": false
+ },
+ {
+  "id": "til-4",
+  "group": "Til mashqlari",
+  "text": "Igna",
+  "say": "Igna",
+  "ready": false
+ },
+ {
+  "id": "til-5",
+  "group": "Til mashqlari",
+  "text": "Soat",
+  "say": "Soat",
+  "ready": false
+ },
+ {
+  "id": "til-6",
+  "group": "Til mashqlari",
+  "text": "Belanchak",
+  "say": "Belanchak",
+  "ready": false
+ },
+ {
+  "id": "til-8",
+  "group": "Til mashqlari",
+  "text": "Mazali murabbo",
+  "say": "Mazali murabbo",
+  "ready": false
+ },
+ {
+  "id": "til-9",
+  "group": "Til mashqlari",
+  "text": "Zamburug‘",
+  "say": "Zamburug‘",
+  "ready": false
+ },
+ {
+  "id": "til-10",
+  "group": "Til mashqlari",
+  "text": "Shamcha",
+  "say": "Shamcha",
+  "ready": false
+ },
+ {
+  "id": "karate-1",
+  "group": "Karate",
+  "text": "Ta’zim (rei)",
+  "say": "Ta’zim",
+  "ready": false
+ },
+ {
+  "id": "karate-2",
+  "group": "Karate",
+  "text": "Joyida yugurish",
+  "say": "Joyida yugurish",
+  "ready": false
+ },
+ {
+  "id": "karate-3",
+  "group": "Karate",
+  "text": "Bosh aylantirish",
+  "say": "Bosh aylantirish",
+  "ready": false
+ },
+ {
+  "id": "karate-4",
+  "group": "Karate",
+  "text": "Qo‘l tegirmoni",
+  "say": "Qo‘l tegirmoni",
+  "ready": false
+ },
+ {
+  "id": "karate-5",
+  "group": "Karate",
+  "text": "Laylak",
+  "say": "Laylak",
+  "ready": false
+ },
+ {
+  "id": "karate-6",
+  "group": "Karate",
+  "text": "Zenkutsu-dachi",
+  "say": "Zenkutsu-dachi",
+  "ready": false
+ },
+ {
+  "id": "karate-7",
+  "group": "Karate",
+  "text": "Choku-zuki",
+  "say": "Choku-zuki",
+  "ready": false
+ },
+ {
+  "id": "karate-8",
+  "group": "Karate",
+  "text": "Mae-geri",
+  "say": "Mae-geri",
+  "ready": false
+ },
+ {
+  "id": "karate-9",
+  "group": "Karate",
+  "text": "Shar nafasi",
+  "say": "Shar nafasi",
+  "ready": false
+ },
+ {
+  "id": "tuygu-1",
+  "group": "Tuyg‘ular",
+  "text": "Xursand",
+  "say": "Xursand",
+  "ready": false
+ },
+ {
+  "id": "tuygu-2",
+  "group": "Tuyg‘ular",
+  "text": "Xafa",
+  "say": "Xafa",
+  "ready": false
+ },
+ {
+  "id": "tuygu-3",
+  "group": "Tuyg‘ular",
+  "text": "Jahli chiqqan",
+  "say": "Jahli chiqqan",
+  "ready": false
+ },
+ {
+  "id": "tuygu-4",
+  "group": "Tuyg‘ular",
+  "text": "Qo‘rqqan",
+  "say": "Qo‘rqqan",
+  "ready": false
+ },
+ {
+  "id": "tuygu-5",
+  "group": "Tuyg‘ular",
+  "text": "Hayron",
+  "say": "Hayron",
+  "ready": false
+ },
+ {
+  "id": "tuygu-6",
+  "group": "Tuyg‘ular",
+  "text": "Uyqusi kelgan",
+  "say": "Uyqusi kelgan",
+  "ready": false
+ },
+ {
+  "id": "tuygu-hikoya-1",
+  "group": "Tuyg‘ular",
+  "text": "Alining tug‘ilgan kunida unga velosiped sovg‘a qilishdi.",
+  "say": "Alining tug‘ilgan kunida unga velosiped sovg‘a qilishdi.",
+  "ready": false
+ },
+ {
+  "id": "tuygu-hikoya-2",
+  "group": "Tuyg‘ular",
+  "text": "Malikaning sharchasi uchib ketdi.",
+  "say": "Malikaning sharchasi uchib ketdi.",
+  "ready": false
+ },
+ {
+  "id": "tuygu-hikoya-3",
+  "group": "Tuyg‘ular",
+  "text": "Birov Jasurning qurgan minorasini buzib ketdi.",
+  "say": "Birov Jasurning qurgan minorasini buzib ketdi.",
+  "ready": false
+ },
+ {
+  "id": "tuygu-hikoya-4",
+  "group": "Tuyg‘ular",
+  "text": "Kechasi chiroq o‘chib qoldi va qorong‘i bo‘ldi.",
+  "say": "Kechasi chiroq o‘chib qoldi va qorong‘i bo‘ldi.",
+  "ready": false
+ },
+ {
+  "id": "tuygu-hikoya-5",
+  "group": "Tuyg‘ular",
+  "text": "Qutini ochsa, ichidan kuchukcha chiqdi!",
+  "say": "Qutini ochsa, ichidan kuchukcha chiqdi!",
+  "ready": false
+ },
+ {
+  "id": "tuygu-hikoya-6",
+  "group": "Tuyg‘ular",
+  "text": "Kun bo‘yi o‘ynab, kechqurun ko‘zlari yumilib ketyapti.",
+  "say": "Kun bo‘yi o‘ynab, kechqurun ko‘zlari yumilib ketyapti.",
+  "ready": false
+ },
+ {
+  "id": "tuygu-hikoya-7",
+  "group": "Tuyg‘ular",
+  "text": "Do‘sti unga o‘yinchog‘ini bo‘lishdi.",
+  "say": "Do‘sti unga o‘yinchog‘ini bo‘lishdi.",
+  "ready": false
+ },
+ {
+  "id": "tuygu-hikoya-8",
+  "group": "Tuyg‘ular",
+  "text": "Katta it qattiq vovulladi.",
+  "say": "Katta it qattiq vovulladi.",
+  "ready": false
+ },
+ {
+  "id": "yol-1",
+  "group": "Yo‘l qoidalari",
+  "text": "Svetoforning qaysi rangida to‘xtaymiz?",
+  "say": "Svetoforning qaysi rangida to‘xtaymiz?",
+  "ready": false
+ },
+ {
+  "id": "yol-2",
+  "group": "Yo‘l qoidalari",
+  "text": "Yo‘lni qayerdan kesib o‘tamiz?",
+  "say": "Yo‘lni qayerdan kesib o‘tamiz?",
+  "ready": false
+ },
+ {
+  "id": "yol-3",
+  "group": "Yo‘l qoidalari",
+  "text": "Yo‘ldan o‘tishdan oldin nima qilamiz?",
+  "say": "Yo‘ldan o‘tishdan oldin nima qilamiz?",
+  "ready": false
+ },
+ {
+  "id": "yol-4",
+  "group": "Yo‘l qoidalari",
+  "text": "Yo‘lni kim bilan kesib o‘tamiz?",
+  "say": "Yo‘lni kim bilan kesib o‘tamiz?",
+  "ready": false
+ },
+ {
+  "id": "yol-5",
+  "group": "Yo‘l qoidalari",
+  "text": "Mashinada nima taqamiz?",
+  "say": "Mashinada nima taqamiz?",
+  "ready": false
+ },
+ {
+  "id": "yol-6",
+  "group": "Yo‘l qoidalari",
+  "text": "Tez yordam mashinasi raqami?",
+  "say": "Tez yordam mashinasi raqami?",
+  "ready": false
+ },
+ {
+  "id": "yol-7",
+  "group": "Yo‘l qoidalari",
+  "text": "Koptok yo‘lga dumalab ketsa nima qilamiz?",
+  "say": "Koptok yo‘lga dumalab ketsa nima qilamiz?",
+  "ready": false
+ },
+ {
+  "id": "yol-8",
+  "group": "Yo‘l qoidalari",
+  "text": "Velosipedda nima kiyamiz?",
+  "say": "Velosipedda nima kiyamiz?",
+  "ready": false
+ },
+ {
+  "id": "yol-9",
+  "group": "Yo‘l qoidalari",
+  "text": "Yashil chiroq yondi. Darhol yuguramizmi?",
+  "say": "Yashil chiroq yondi. Darhol yuguramizmi?",
+  "ready": false
+ },
+ {
+  "id": "yol-10",
+  "group": "Yo‘l qoidalari",
+  "text": "Avtobus kutganda qayerda turamiz?",
+  "say": "Avtobus kutganda qayerda turamiz?",
+  "ready": false
+ },
+ {
+  "id": "viktorina-1",
+  "group": "Viktorina",
+  "text": "Mashina, raketa, tuya. Qaysi so’z «M» tovushi bilan boshlanadi?",
+  "say": "Mashina, raketa, tuya. Qaysi so’z «M» tovushi bilan boshlanadi?",
+  "ready": false
+ },
+ {
+  "id": "viktorina-2",
+  "group": "Viktorina",
+  "text": "Qaysi transport osmonda uchadi?",
+  "say": "Qaysi transport osmonda uchadi?",
+  "ready": false
+ },
+ {
+  "id": "viktorina-3",
+  "group": "Viktorina",
+  "text": "Eng qadimgi transport qaysi?",
+  "say": "Eng qadimgi transport qaysi?",
+  "ready": false
+ },
+ {
+  "id": "viktorina-4",
+  "group": "Viktorina",
+  "text": "Qaysi so’z «R» tovushi bilan boshlanadi?",
+  "say": "Qaysi so’z «R» tovushi bilan boshlanadi?",
+  "ready": false
+ },
+ {
+  "id": "viktorina-5",
+  "group": "Viktorina",
+  "text": "Qaysi biri transport emas?",
+  "say": "Qaysi biri transport emas?",
+  "ready": false
+ },
+ {
+  "id": "kitob-quyosh-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Quyoshcha va bulutcha",
+  "say": "Quyoshcha va bulutcha",
+  "ready": false
+ },
+ {
+  "id": "kitob-quyosh-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bir kuni ertalab Quyoshcha uyg‘ondi va hammaga kulib qaradi. Ammo osmonda kichkina bulutcha yig‘lab o‘tirardi.",
+  "say": "Bir kuni ertalab Quyoshcha uyg‘ondi va hammaga kulib qaradi. Ammo osmonda kichkina bulutcha yig‘lab o‘tirardi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-quyosh-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "— Nega yig‘layapsan? — so‘radi Quyoshcha. — Hech kim men bilan o‘ynamaydi, — dedi bulutcha.",
+  "say": "— Nega yig‘layapsan? — so‘radi Quyoshcha. — Hech kim men bilan o‘ynamaydi, — dedi bulutcha.",
+  "ready": false
+ },
+ {
+  "id": "kitob-quyosh-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Quyoshcha bulutchani quchoqladi. Bulutchadan mayda yomg‘ir tomdi, Quyoshcha esa unga nur sochdi.",
+  "say": "Quyoshcha bulutchani quchoqladi. Bulutchadan mayda yomg‘ir tomdi, Quyoshcha esa unga nur sochdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-quyosh-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Shunda osmonda chiroyli kamalak paydo bo‘ldi! Bolalar uni ko‘rib qarsak chalishdi. Do‘stlik — eng go‘zal rang.",
+  "say": "Shunda osmonda chiroyli kamalak paydo bo‘ldi! Bolalar uni ko‘rib qarsak chalishdi. Do‘stlik — eng go‘zal rang.",
+  "ready": false
+ },
+ {
+  "id": "kitob-ayiqcha-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Ayiqcha tishini yuvadi",
+  "say": "Ayiqcha tishini yuvadi",
+  "ready": false
+ },
+ {
+  "id": "kitob-ayiqcha-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Ayiqcha shirinlikni juda yaxshi ko‘rardi. Lekin kechqurun tishini yuvishni unutib qo‘yardi.",
+  "say": "Ayiqcha shirinlikni juda yaxshi ko‘rardi. Lekin kechqurun tishini yuvishni unutib qo‘yardi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-ayiqcha-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bir kuni tishchasi: «Menga yordam ber, ayiqcha!» — deb shivirladi.",
+  "say": "Bir kuni tishchasi: «Menga yordam ber, ayiqcha!» — deb shivirladi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-ayiqcha-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Ayiqcha cho‘tka va pastani oldi. Yuqoriga, pastga, aylantirib — tishlari yaltirab ketdi!",
+  "say": "Ayiqcha cho‘tka va pastani oldi. Yuqoriga, pastga, aylantirib — tishlari yaltirab ketdi!",
+  "ready": false
+ },
+ {
+  "id": "kitob-ayiqcha-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Endi ayiqcha har kuni ertalab va kechqurun tishini yuvadi. Sen ham shundaymisan?",
+  "say": "Endi ayiqcha har kuni ertalab va kechqurun tishini yuvadi. Sen ham shundaymisan?",
+  "ready": false
+ },
+ {
+  "id": "kitob-raketa-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Raketada oyga sayohat",
+  "say": "Raketada oyga sayohat",
+  "ready": false
+ },
+ {
+  "id": "kitob-raketa-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Muhammadali va do‘sti Robotcha raketaga o‘tirishdi. Uch, ikki, bir — uchdik!",
+  "say": "Muhammadali va do‘sti Robotcha raketaga o‘tirishdi. Uch, ikki, bir — uchdik!",
+  "ready": false
+ },
+ {
+  "id": "kitob-raketa-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Pastda Yer shari ko‘k va yashil bo‘lib ko‘rindi. Ko‘k — bu dengizlar, yashil — o‘rmon va dalalar.",
+  "say": "Pastda Yer shari ko‘k va yashil bo‘lib ko‘rindi. Ko‘k — bu dengizlar, yashil — o‘rmon va dalalar.",
+  "ready": false
+ },
+ {
+  "id": "kitob-raketa-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Atrofda yulduzlar miltillardi. Robotcha ularni sanadi: bir, ikki, uch… juda ko‘p!",
+  "say": "Atrofda yulduzlar miltillardi. Robotcha ularni sanadi: bir, ikki, uch… juda ko‘p!",
+  "ready": false
+ },
+ {
+  "id": "kitob-raketa-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Oyga qo‘nib, ular sakrab yurishdi — u yerda hamma narsa yengil! Keyin uyga qaytib, oyimga hammasini aytib berishdi.",
+  "say": "Oyga qo‘nib, ular sakrab yurishdi — u yerda hamma narsa yengil! Keyin uyga qaytib, oyimga hammasini aytib berishdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-mashina-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Kichkina mashina",
+  "say": "Kichkina mashina",
+  "ready": false
+ },
+ {
+  "id": "kitob-mashina-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Qizil mashinacha yo‘lga chiqdi. Svetofor qizil yondi — mashinacha to‘xtadi.",
+  "say": "Qizil mashinacha yo‘lga chiqdi. Svetofor qizil yondi — mashinacha to‘xtadi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-mashina-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Sariq chiroq — tayyorlan! Yashil chiroq — yo‘l ochiq!",
+  "say": "Sariq chiroq — tayyorlan! Yashil chiroq — yo‘l ochiq!",
+  "ready": false
+ },
+ {
+  "id": "kitob-mashina-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Mashinacha bolalarni bog‘chaga olib keldi. «Ehtiyot bo‘linglar, qo‘l ushlashib o‘tinglar!»",
+  "say": "Mashinacha bolalarni bog‘chaga olib keldi. «Ehtiyot bo‘linglar, qo‘l ushlashib o‘tinglar!»",
+  "ready": false
+ },
+ {
+  "id": "kitob-mushuk-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Mushukcha va sabzi",
+  "say": "Mushukcha va sabzi",
+  "ready": false
+ },
+ {
+  "id": "kitob-mushuk-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Mushukcha bog‘da katta sabzini ko‘rdi va uni sug‘urmoqchi bo‘ldi. Tortdi, tortdi — chiqmadi!",
+  "say": "Mushukcha bog‘da katta sabzini ko‘rdi va uni sug‘urmoqchi bo‘ldi. Tortdi, tortdi — chiqmadi!",
+  "ready": false
+ },
+ {
+  "id": "kitob-mushuk-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Kuchukcha yordamga keldi. Ikkovlashib tortishdi — baribir chiqmadi.",
+  "say": "Kuchukcha yordamga keldi. Ikkovlashib tortishdi — baribir chiqmadi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-mushuk-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Keyin sigir ham keldi. Uchovlashib bir, ikki, uch deb tortishdi —",
+  "say": "Keyin sigir ham keldi. Uchovlashib bir, ikki, uch deb tortishdi —",
+  "ready": false
+ },
+ {
+  "id": "kitob-mushuk-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Sabzi chiqdi! Ular sabzini bo‘lishib yeyishdi. Birga ishlasak, hamma narsa oson!",
+  "say": "Sabzi chiqdi! Ular sabzini bo‘lishib yeyishdi. Birga ishlasak, hamma narsa oson!",
+  "ready": false
+ },
+ {
+  "id": "kitob-toshbaqa-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Quyon va toshbaqa",
+  "say": "Quyon va toshbaqa",
+  "ready": false
+ },
+ {
+  "id": "kitob-toshbaqa-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Quyon juda tez yugurardi va bundan maqtanardi: «Hech kim meni quvib yetolmaydi!»",
+  "say": "Quyon juda tez yugurardi va bundan maqtanardi: «Hech kim meni quvib yetolmaydi!»",
+  "ready": false
+ },
+ {
+  "id": "kitob-toshbaqa-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Toshbaqa sekin yurardi. U jilmayib: «Keling, poyga qilamiz», dedi. Hamma hayron qoldi.",
+  "say": "Toshbaqa sekin yurardi. U jilmayib: «Keling, poyga qilamiz», dedi. Hamma hayron qoldi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-toshbaqa-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Poyga boshlandi. Quyon oldinga uchib ketdi, keyin daraxt soyasiga yotib: «Biroz uxlab olay», dedi.",
+  "say": "Poyga boshlandi. Quyon oldinga uchib ketdi, keyin daraxt soyasiga yotib: «Biroz uxlab olay», dedi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-toshbaqa-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Toshbaqa esa to‘xtamay, qadam-baqadam, sekin-sekin yuraverdi.",
+  "say": "Toshbaqa esa to‘xtamay, qadam-baqadam, sekin-sekin yuraverdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-toshbaqa-5",
+  "group": "Kitoblar va ertaklar",
+  "text": "Quyon uyg‘onganda toshbaqa marraga yetib bo‘lgan edi! Sabr va mehnat har doim yutadi.",
+  "say": "Quyon uyg‘onganda toshbaqa marraga yetib bo‘lgan edi! Sabr va mehnat har doim yutadi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-chumoli-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Chumoli va chigirtka",
+  "say": "Chumoli va chigirtka",
+  "ready": false
+ },
+ {
+  "id": "kitob-chumoli-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Yoz kunlari chumoli tinmay don tashirdi. Chigirtka esa kun bo‘yi skripka chalib, qo‘shiq aytardi.",
+  "say": "Yoz kunlari chumoli tinmay don tashirdi. Chigirtka esa kun bo‘yi skripka chalib, qo‘shiq aytardi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-chumoli-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "— Kel, birga o‘ynaylik! — derdi chigirtka. — Qishga tayyorlanyapman, — derdi chumoli.",
+  "say": "— Kel, birga o‘ynaylik! — derdi chigirtka. — Qishga tayyorlanyapman, — derdi chumoli.",
+  "ready": false
+ },
+ {
+  "id": "kitob-chumoli-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Qish keldi, hamma yoq qor bilan qoplandi. Chigirtka sovqotib, och qoldi.",
+  "say": "Qish keldi, hamma yoq qor bilan qoplandi. Chigirtka sovqotib, och qoldi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-chumoli-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "U chumolining eshigini taqillatdi. Mehribon chumoli uni ichkariga kiritib, issiq choy va don berdi.",
+  "say": "U chumolining eshigini taqillatdi. Mehribon chumoli uni ichkariga kiritib, issiq choy va don berdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-chumoli-5",
+  "group": "Kitoblar va ertaklar",
+  "text": "Chigirtka kelasi yozda mehnat qilishga va‘da berdi. Kechqurunlari esa hammaga kuy chalib berdi.",
+  "say": "Chigirtka kelasi yozda mehnat qilishga va‘da berdi. Kechqurunlari esa hammaga kuy chalib berdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-sher-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Sher va sichqoncha",
+  "say": "Sher va sichqoncha",
+  "ready": false
+ },
+ {
+  "id": "kitob-sher-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Katta sher uxlab yotgan edi. Kichkina sichqoncha bilmasdan uning burnidan sakrab o‘tdi.",
+  "say": "Katta sher uxlab yotgan edi. Kichkina sichqoncha bilmasdan uning burnidan sakrab o‘tdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-sher-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Sher uyg‘onib, sichqonchani panjasi bilan ushladi. — Meni qo‘yib yubor, bir kun senga yordam beraman! — dedi sichqoncha.",
+  "say": "Sher uyg‘onib, sichqonchani panjasi bilan ushladi. — Meni qo‘yib yubor, bir kun senga yordam beraman! — dedi sichqoncha.",
+  "ready": false
+ },
+ {
+  "id": "kitob-sher-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Sher kulib yubordi: «Shunday kichkina bo‘lib menga qanday yordam berasan?» Ammo uni qo‘yib yubordi.",
+  "say": "Sher kulib yubordi: «Shunday kichkina bo‘lib menga qanday yordam berasan?» Ammo uni qo‘yib yubordi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-sher-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bir kuni sher ovchilarning to‘riga ilinib qoldi. U qancha urinsa ham chiqolmadi.",
+  "say": "Bir kuni sher ovchilarning to‘riga ilinib qoldi. U qancha urinsa ham chiqolmadi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-sher-5",
+  "group": "Kitoblar va ertaklar",
+  "text": "Sichqoncha yugurib keldi va o‘tkir tishlari bilan to‘rni kemirib, sherni ozod qildi. Kichkina do‘st ham katta yordam beradi!",
+  "say": "Sichqoncha yugurib keldi va o‘tkir tishlari bilan to‘rni kemirib, sherni ozod qildi. Kichkina do‘st ham katta yordam beradi!",
+  "ready": false
+ },
+ {
+  "id": "kitob-qarga-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Aqlli qarg‘a",
+  "say": "Aqlli qarg‘a",
+  "ready": false
+ },
+ {
+  "id": "kitob-qarga-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Issiq kunda qarg‘a juda chanqadi. U bir ko‘zani topdi, ammo suv tubida juda oz edi.",
+  "say": "Issiq kunda qarg‘a juda chanqadi. U bir ko‘zani topdi, ammo suv tubida juda oz edi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-qarga-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Tumshug‘i suvga yetmadi. Qarg‘a o‘ylab qoldi: «Nima qilsam ekan?»",
+  "say": "Tumshug‘i suvga yetmadi. Qarg‘a o‘ylab qoldi: «Nima qilsam ekan?»",
+  "ready": false
+ },
+ {
+  "id": "kitob-qarga-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "U mayda toshlarni bittalab ko‘zaga tashlay boshladi. Bir, ikki, uch… Suv asta-sekin ko‘tarildi!",
+  "say": "U mayda toshlarni bittalab ko‘zaga tashlay boshladi. Bir, ikki, uch… Suv asta-sekin ko‘tarildi!",
+  "ready": false
+ },
+ {
+  "id": "kitob-qarga-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Qarg‘a suvni miriqib ichdi. Shoshilmay o‘ylagan odam har doim yo‘lini topadi.",
+  "say": "Qarg‘a suvni miriqib ichdi. Shoshilmay o‘ylagan odam har doim yo‘lini topadi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-shamol-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Shamol va Quyosh",
+  "say": "Shamol va Quyosh",
+  "ready": false
+ },
+ {
+  "id": "kitob-shamol-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Shamol va Quyosh bahslashdi: «Kim kuchliroq?» Pastda plashli bir yo‘lovchi ketayotgan edi.",
+  "say": "Shamol va Quyosh bahslashdi: «Kim kuchliroq?» Pastda plashli bir yo‘lovchi ketayotgan edi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-shamol-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "— Kim uning plashini yechtira olsa, o‘sha kuchli, — dedi Quyosh. Shamol qattiq esa boshladi.",
+  "say": "— Kim uning plashini yechtira olsa, o‘sha kuchli, — dedi Quyosh. Shamol qattiq esa boshladi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-shamol-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Shamol qancha kuchli essa, yo‘lovchi plashiga shuncha mahkam o‘ranib oldi.",
+  "say": "Shamol qancha kuchli essa, yo‘lovchi plashiga shuncha mahkam o‘ranib oldi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-shamol-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Keyin Quyosh mehr bilan iliq nur sochdi. Yo‘lovchi isib, plashini o‘zi yechib oldi. Mehr kuchdan kuchliroq!",
+  "say": "Keyin Quyosh mehr bilan iliq nur sochdi. Yo‘lovchi isib, plashini o‘zi yechib oldi. Mehr kuchdan kuchliroq!",
+  "ready": false
+ },
+ {
+  "id": "kitob-kaptar-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Kaptar va chumoli",
+  "say": "Kaptar va chumoli",
+  "ready": false
+ },
+ {
+  "id": "kitob-kaptar-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Chumoli ariq bo‘yida suv ichayotib, suvga tushib ketdi. U yordam so‘rab qichqirdi.",
+  "say": "Chumoli ariq bo‘yida suv ichayotib, suvga tushib ketdi. U yordam so‘rab qichqirdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-kaptar-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Daraxtdagi kaptar bir bargni uzib, suvga tashladi. Chumoli bargga chiqib, qirg‘oqqa yetib oldi.",
+  "say": "Daraxtdagi kaptar bir bargni uzib, suvga tashladi. Chumoli bargga chiqib, qirg‘oqqa yetib oldi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-kaptar-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bir kuni bola kaptarga tosh otmoqchi bo‘ldi. Chumoli buni ko‘rib, bolaning oyog‘ini chimdib oldi.",
+  "say": "Bir kuni bola kaptarga tosh otmoqchi bo‘ldi. Chumoli buni ko‘rib, bolaning oyog‘ini chimdib oldi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-kaptar-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bola chalg‘idi, kaptar esa uchib ketdi. Yaxshilik qilsang, yaxshilik qaytadi.",
+  "say": "Bola chalg‘idi, kaptar esa uchib ketdi. Yaxshilik qilsang, yaxshilik qaytadi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-ochkoz-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Ochko‘z kuchukcha",
+  "say": "Ochko‘z kuchukcha",
+  "ready": false
+ },
+ {
+  "id": "kitob-ochkoz-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Kuchukcha og‘zida katta suyak bilan ko‘prikdan o‘tib ketayotgan edi.",
+  "say": "Kuchukcha og‘zida katta suyak bilan ko‘prikdan o‘tib ketayotgan edi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-ochkoz-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Suvga qaradi-yu, o‘zining aksini ko‘rdi: «Anavi kuchukchaning suyagi kattaroq ekan!»",
+  "say": "Suvga qaradi-yu, o‘zining aksini ko‘rdi: «Anavi kuchukchaning suyagi kattaroq ekan!»",
+  "ready": false
+ },
+ {
+  "id": "kitob-ochkoz-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "U o‘sha suyakni olmoqchi bo‘lib «Vov!» dedi. Og‘zidagi suyak suvga tushib, oqib ketdi.",
+  "say": "U o‘sha suyakni olmoqchi bo‘lib «Vov!» dedi. Og‘zidagi suyak suvga tushib, oqib ketdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-ochkoz-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Kuchukcha hech narsasiz qoldi. Bor narsangga shukr qilish kerak.",
+  "say": "Kuchukcha hech narsasiz qoldi. Bor narsangga shukr qilish kerak.",
+  "ready": false
+ },
+ {
+  "id": "kitob-uloqcha-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Echki va uch uloqcha",
+  "say": "Echki va uch uloqcha",
+  "ready": false
+ },
+ {
+  "id": "kitob-uloqcha-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Ona echki bozorga ketayotib uloqchalariga dedi: «Eshikni faqat mening ovozimga ochinglar!»",
+  "say": "Ona echki bozorga ketayotib uloqchalariga dedi: «Eshikni faqat mening ovozimga ochinglar!»",
+  "ready": false
+ },
+ {
+  "id": "kitob-uloqcha-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Uloqchalar qo‘shiq aytishdi: «Onajon qaytadi, sut olib keladi». Ular eshikni mahkam yopib o‘tirishdi.",
+  "say": "Uloqchalar qo‘shiq aytishdi: «Onajon qaytadi, sut olib keladi». Ular eshikni mahkam yopib o‘tirishdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-uloqcha-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bo‘ri kelib, yo‘g‘on ovozda: «Eshikni och, men onangman!» dedi. — Bu onamning ovozi emas! — deyishdi uloqchalar.",
+  "say": "Bo‘ri kelib, yo‘g‘on ovozda: «Eshikni och, men onangman!» dedi. — Bu onamning ovozi emas! — deyishdi uloqchalar.",
+  "ready": false
+ },
+ {
+  "id": "kitob-uloqcha-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bo‘ri qancha urinsa ham, uloqchalar eshikni ochishmadi. Bo‘ri o‘rmonga qochib ketdi.",
+  "say": "Bo‘ri qancha urinsa ham, uloqchalar eshikni ochishmadi. Bo‘ri o‘rmonga qochib ketdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-uloqcha-5",
+  "group": "Kitoblar va ertaklar",
+  "text": "Onasi qaytib, ularni maqtadi. Esda tut: notanish odamga eshikni ochma, kattalarni chaqir!",
+  "say": "Onasi qaytib, ularni maqtadi. Esda tut: notanish odamga eshikni ochma, kattalarni chaqir!",
+  "ready": false
+ },
+ {
+  "id": "kitob-qozichoq-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Uch qo‘zichoq uyi",
+  "say": "Uch qo‘zichoq uyi",
+  "ready": false
+ },
+ {
+  "id": "kitob-qozichoq-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Uch qo‘zichoq o‘zlariga uy qurishga qaror qilishdi.",
+  "say": "Uch qo‘zichoq o‘zlariga uy qurishga qaror qilishdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-qozichoq-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Birinchisi tezda xashakdan uy qurib, o‘ynagani ketdi. Ikkinchisi shoxchalardan uy qurdi.",
+  "say": "Birinchisi tezda xashakdan uy qurib, o‘ynagani ketdi. Ikkinchisi shoxchalardan uy qurdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-qozichoq-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Uchinchisi esa uzoq ishladi: g‘isht tashidi, devor ko‘tardi, mustahkam uy qurdi.",
+  "say": "Uchinchisi esa uzoq ishladi: g‘isht tashidi, devor ko‘tardi, mustahkam uy qurdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-qozichoq-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Kuchli shamol turdi. Xashak va shoxcha uylar uchib ketdi! Ikki qo‘zichoq ukasining uyiga yugurdi.",
+  "say": "Kuchli shamol turdi. Xashak va shoxcha uylar uchib ketdi! Ikki qo‘zichoq ukasining uyiga yugurdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-qozichoq-5",
+  "group": "Kitoblar va ertaklar",
+  "text": "G‘isht uy qimirlamadi. Uchovi issiq uyda choy ichishdi. Mehnat bilan qilingan ish mustahkam bo‘ladi.",
+  "say": "G‘isht uy qimirlamadi. Uchovi issiq uyda choy ichishdi. Mehnat bilan qilingan ish mustahkam bo‘ladi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-zumrad-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Zumrad va Qimmat",
+  "say": "Zumrad va Qimmat",
+  "ready": false
+ },
+ {
+  "id": "kitob-zumrad-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bir bor ekan, bir yo‘q ekan, Zumrad ismli mehnatkash qiz bor ekan. Uning singlisi Qimmat esa erinchoq ekan.",
+  "say": "Bir bor ekan, bir yo‘q ekan, Zumrad ismli mehnatkash qiz bor ekan. Uning singlisi Qimmat esa erinchoq ekan.",
+  "ready": false
+ },
+ {
+  "id": "kitob-zumrad-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bir kuni Zumrad o‘rmonda adashib qoldi va kichkina uychaga yetib keldi. U yerda yolg‘iz kampir yashardi.",
+  "say": "Bir kuni Zumrad o‘rmonda adashib qoldi va kichkina uychaga yetib keldi. U yerda yolg‘iz kampir yashardi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-zumrad-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Zumrad kampirga yordam berdi: uyni supurdi, suv tashidi, non yopdi. Kampir unga rahmat aytib, bir sandiqcha berdi.",
+  "say": "Zumrad kampirga yordam berdi: uyni supurdi, suv tashidi, non yopdi. Kampir unga rahmat aytib, bir sandiqcha berdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-zumrad-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Uyda sandiqchani ochishsa, ichi qimmatbaho toshlarga to‘la ekan! Qimmat ham sovg‘a olmoqchi bo‘lib o‘rmonga ketdi.",
+  "say": "Uyda sandiqchani ochishsa, ichi qimmatbaho toshlarga to‘la ekan! Qimmat ham sovg‘a olmoqchi bo‘lib o‘rmonga ketdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-zumrad-5",
+  "group": "Kitoblar va ertaklar",
+  "text": "Qimmat esa kampirga yordam bermadi, faqat «Menga ham sandiq ber!» dedi. Kampir unga bo‘sh sandiqcha berdi.",
+  "say": "Qimmat esa kampirga yordam bermadi, faqat «Menga ham sandiq ber!» dedi. Kampir unga bo‘sh sandiqcha berdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-zumrad-6",
+  "group": "Kitoblar va ertaklar",
+  "text": "Qimmat uyalib ketdi va shundan keyin opasidek mehnatkash bo‘ldi. Mehnat va mehr — eng katta boylik.",
+  "say": "Qimmat uyalib ketdi va shundan keyin opasidek mehnatkash bo‘ldi. Mehnat va mehr — eng katta boylik.",
+  "ready": false
+ },
+ {
+  "id": "kitob-bogirsoq-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bo‘g‘irsoq",
+  "say": "Bo‘g‘irsoq",
+  "ready": false
+ },
+ {
+  "id": "kitob-bogirsoq-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Buvijon xamir qorib, dumaloq bo‘g‘irsoq pishirdi va uni sovusin deb deraza tokchasiga qo‘ydi.",
+  "say": "Buvijon xamir qorib, dumaloq bo‘g‘irsoq pishirdi va uni sovusin deb deraza tokchasiga qo‘ydi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-bogirsoq-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bo‘g‘irsoq dumalab-dumalab yo‘lga chiqdi: «Men bo‘g‘irsoq, dumaloqman, buvimdan qochib ketdim!»",
+  "say": "Bo‘g‘irsoq dumalab-dumalab yo‘lga chiqdi: «Men bo‘g‘irsoq, dumaloqman, buvimdan qochib ketdim!»",
+  "ready": false
+ },
+ {
+  "id": "kitob-bogirsoq-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Yo‘lda quyon, bo‘ri va ayiq uchradi. Bo‘g‘irsoq hammasiga qo‘shiq aytib, dumalab o‘tib ketaverdi.",
+  "say": "Yo‘lda quyon, bo‘ri va ayiq uchradi. Bo‘g‘irsoq hammasiga qo‘shiq aytib, dumalab o‘tib ketaverdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-bogirsoq-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Keyin ayyor tulki chiqdi: «Qo‘shig‘ing zo‘r ekan, burnimga chiqib ayt!» Bo‘g‘irsoq o‘ylab qoldi…",
+  "say": "Keyin ayyor tulki chiqdi: «Qo‘shig‘ing zo‘r ekan, burnimga chiqib ayt!» Bo‘g‘irsoq o‘ylab qoldi…",
+  "ready": false
+ },
+ {
+  "id": "kitob-bogirsoq-5",
+  "group": "Kitoblar va ertaklar",
+  "text": "«Yo‘q, buvim meni kutyapti!» dedi-da, uyiga dumalab qaytdi. Notanishlar gapiga ishonma, uyingga qayt!",
+  "say": "«Yo‘q, buvim meni kutyapti!» dedi-da, uyiga dumalab qaytdi. Notanishlar gapiga ishonma, uyingga qayt!",
+  "ready": false
+ },
+ {
+  "id": "kitob-uycha-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Kichkina uycha",
+  "say": "Kichkina uycha",
+  "ready": false
+ },
+ {
+  "id": "kitob-uycha-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Dalada kichkina uycha turardi. Unga sichqoncha kelib joylashdi.",
+  "say": "Dalada kichkina uycha turardi. Unga sichqoncha kelib joylashdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-uycha-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Keyin baqacha keldi: «Uychada kim bor?» — «Men sichqonchaman. Kir, birga yashaymiz!»",
+  "say": "Keyin baqacha keldi: «Uychada kim bor?» — «Men sichqonchaman. Kir, birga yashaymiz!»",
+  "ready": false
+ },
+ {
+  "id": "kitob-uycha-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Ularga quyoncha, keyin tulkicha ham qo‘shildi. Hammasi birga ovqat pishirib, qo‘shiq aytishardi.",
+  "say": "Ularga quyoncha, keyin tulkicha ham qo‘shildi. Hammasi birga ovqat pishirib, qo‘shiq aytishardi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-uycha-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bir kuni ayiq keldi va uychaga sig‘madi. Uycha qiyshayib qoldi!",
+  "say": "Bir kuni ayiq keldi va uychaga sig‘madi. Uycha qiyshayib qoldi!",
+  "ready": false
+ },
+ {
+  "id": "kitob-uycha-5",
+  "group": "Kitoblar va ertaklar",
+  "text": "Do‘stlar xafa bo‘lishmadi. Hammasi birga ishlab, ayiq uchun ham joy bor katta uy qurishdi. Birga bo‘lsak, joy topiladi!",
+  "say": "Do‘stlar xafa bo‘lishmadi. Hammasi birga ishlab, ayiq uchun ham joy bor katta uy qurishdi. Birga bo‘lsak, joy topiladi!",
+  "ready": false
+ },
+ {
+  "id": "kitob-tovuq-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Ola tovuq va oltin tuxum",
+  "say": "Ola tovuq va oltin tuxum",
+  "ready": false
+ },
+ {
+  "id": "kitob-tovuq-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bobo va buvining Ola tovug‘i bor ekan. Bir kuni u oddiy emas, oltin tuxum qo‘yibdi!",
+  "say": "Bobo va buvining Ola tovug‘i bor ekan. Bir kuni u oddiy emas, oltin tuxum qo‘yibdi!",
+  "ready": false
+ },
+ {
+  "id": "kitob-tovuq-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bobo urdi — sindirolmadi. Buvi urdi — sindirolmadi. Tuxumni stol ustiga qo‘yishdi.",
+  "say": "Bobo urdi — sindirolmadi. Buvi urdi — sindirolmadi. Tuxumni stol ustiga qo‘yishdi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-tovuq-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Sichqoncha yugurib o‘tdi, dumi tegib ketdi — tuxum yerga tushib, sinib qoldi.",
+  "say": "Sichqoncha yugurib o‘tdi, dumi tegib ketdi — tuxum yerga tushib, sinib qoldi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-tovuq-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bobo bilan buvi yig‘lashdi. Tovuq dedi: «Yig‘lamanglar, men sizlarga oddiy, foydali tuxum qo‘yib beraman!»",
+  "say": "Bobo bilan buvi yig‘lashdi. Tovuq dedi: «Yig‘lamanglar, men sizlarga oddiy, foydali tuxum qo‘yib beraman!»",
+  "ready": false
+ },
+ {
+  "id": "kitob-ordakcha-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Xunuk o‘rdakcha",
+  "say": "Xunuk o‘rdakcha",
+  "ready": false
+ },
+ {
+  "id": "kitob-ordakcha-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "O‘rdak tuxumlaridan jo‘jalar chiqdi. Oxirgisi esa katta va kulrang edi.",
+  "say": "O‘rdak tuxumlaridan jo‘jalar chiqdi. Oxirgisi esa katta va kulrang edi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-ordakcha-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Boshqalar uni «xunuk» deb masxara qilishdi. O‘rdakcha xafa bo‘lib, uzoqqa ketib qoldi.",
+  "say": "Boshqalar uni «xunuk» deb masxara qilishdi. O‘rdakcha xafa bo‘lib, uzoqqa ketib qoldi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-ordakcha-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "U butun qishni yolg‘iz o‘tkazdi. Sovuq bo‘lsa ham, sabr qildi.",
+  "say": "U butun qishni yolg‘iz o‘tkazdi. Sovuq bo‘lsa ham, sabr qildi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-ordakcha-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bahor keldi. O‘rdakcha suvga qaradi-yu, hayron qoldi: u chiroyli oq oqqushga aylangan edi!",
+  "say": "Bahor keldi. O‘rdakcha suvga qaradi-yu, hayron qoldi: u chiroyli oq oqqushga aylangan edi!",
+  "ready": false
+ },
+ {
+  "id": "kitob-ordakcha-5",
+  "group": "Kitoblar va ertaklar",
+  "text": "Hech kimni tashqi ko‘rinishiga qarab masxara qilma. Har kim o‘zicha go‘zal.",
+  "say": "Hech kimni tashqi ko‘rinishiga qarab masxara qilma. Har kim o‘zicha go‘zal.",
+  "ready": false
+ },
+ {
+  "id": "kitob-tulki-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Tulki va uzum",
+  "say": "Tulki va uzum",
+  "ready": false
+ },
+ {
+  "id": "kitob-tulki-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Tulki tokda osilib turgan shirin uzumni ko‘rib qoldi.",
+  "say": "Tulki tokda osilib turgan shirin uzumni ko‘rib qoldi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-tulki-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "U sakradi, yana sakradi, lekin uzumga yetolmadi.",
+  "say": "U sakradi, yana sakradi, lekin uzumga yetolmadi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-tulki-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Oxiri charchab: «Baribir u nordon», dedi-da, ketib qoldi.",
+  "say": "Oxiri charchab: «Baribir u nordon», dedi-da, ketib qoldi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-tulki-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Qila olmagan ishingni yomonlama. Yana urinib ko‘r yoki yordam so‘ra!",
+  "say": "Qila olmagan ishingni yomonlama. Yana urinib ko‘r yoki yordam so‘ra!",
+  "ready": false
+ },
+ {
+  "id": "kitob-fasllar-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "To‘rt fasl",
+  "say": "To‘rt fasl",
+  "ready": false
+ },
+ {
+  "id": "kitob-fasllar-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bahorda qor eriydi, gullar ochiladi, qushlar uyaga qaytadi.",
+  "say": "Bahorda qor eriydi, gullar ochiladi, qushlar uyaga qaytadi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-fasllar-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Yozda quyosh qizdiradi. Mevalar pishadi, biz suvda cho‘milamiz.",
+  "say": "Yozda quyosh qizdiradi. Mevalar pishadi, biz suvda cho‘milamiz.",
+  "ready": false
+ },
+ {
+  "id": "kitob-fasllar-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Kuzda barglar sarg‘ayib to‘kiladi. Bog‘larda uzum, olma, anor pishadi.",
+  "say": "Kuzda barglar sarg‘ayib to‘kiladi. Bog‘larda uzum, olma, anor pishadi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-fasllar-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Qishda qor yog‘adi. Biz issiq kiyinib, qorbobo yasaymiz.",
+  "say": "Qishda qor yog‘adi. Biz issiq kiyinib, qorbobo yasaymiz.",
+  "ready": false
+ },
+ {
+  "id": "kitob-fasllar-5",
+  "group": "Kitoblar va ertaklar",
+  "text": "Hozir qaysi fasl? Derazadan qarab, oyijoningga aytib ber!",
+  "say": "Hozir qaysi fasl? Derazadan qarab, oyijoningga aytib ber!",
+  "ready": false
+ },
+ {
+  "id": "kitob-raqamlar-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Raqamlar mamlakati",
+  "say": "Raqamlar mamlakati",
+  "ready": false
+ },
+ {
+  "id": "kitob-raqamlar-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bitta quyosh osmonda. 1 — bir!",
+  "say": "Bitta quyosh osmonda. 1 — bir!",
+  "ready": false
+ },
+ {
+  "id": "kitob-raqamlar-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Ikki oyoq, ikkita poyabzal. 2 — ikki!",
+  "say": "Ikki oyoq, ikkita poyabzal. 2 — ikki!",
+  "ready": false
+ },
+ {
+  "id": "kitob-raqamlar-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Uch ayiq bir uyda yashaydi. 3 — uch!",
+  "say": "Uch ayiq bir uyda yashaydi. 3 — uch!",
+  "ready": false
+ },
+ {
+  "id": "kitob-raqamlar-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Mashinaning to‘rtta g‘ildiragi bor. 4 — to‘rt!",
+  "say": "Mashinaning to‘rtta g‘ildiragi bor. 4 — to‘rt!",
+  "ready": false
+ },
+ {
+  "id": "kitob-raqamlar-5",
+  "group": "Kitoblar va ertaklar",
+  "text": "Bir qo‘limda beshta barmoq. 5 — besh! Barmoqlaringni sanab ko‘r!",
+  "say": "Bir qo‘limda beshta barmoq. 5 — besh! Barmoqlaringni sanab ko‘r!",
+  "ready": false
+ },
+ {
+  "id": "kitob-tana-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Mening tanam",
+  "say": "Mening tanam",
+  "ready": false
+ },
+ {
+  "id": "kitob-tana-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Ko‘zlarim bilan ko‘raman, quloqlarim bilan eshitaman.",
+  "say": "Ko‘zlarim bilan ko‘raman, quloqlarim bilan eshitaman.",
+  "ready": false
+ },
+ {
+  "id": "kitob-tana-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Tilim bilan ta’mni bilaman: shirin, nordon, sho‘r.",
+  "say": "Tilim bilan ta’mni bilaman: shirin, nordon, sho‘r.",
+  "ready": false
+ },
+ {
+  "id": "kitob-tana-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Qo‘llarim bilan chizaman, quraman, quchoqlayman.",
+  "say": "Qo‘llarim bilan chizaman, quraman, quchoqlayman.",
+  "ready": false
+ },
+ {
+  "id": "kitob-tana-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Oyoqlarim bilan yuguraman, sakrayman, raqsga tushaman.",
+  "say": "Oyoqlarim bilan yuguraman, sakrayman, raqsga tushaman.",
+  "ready": false
+ },
+ {
+  "id": "kitob-tana-5",
+  "group": "Kitoblar va ertaklar",
+  "text": "Tanamni asrayman: qo‘limni yuvaman, foydali ovqat yeyman, vaqtida uxlayman.",
+  "say": "Tanamni asrayman: qo‘limni yuvaman, foydali ovqat yeyman, vaqtida uxlayman.",
+  "ready": false
+ },
+ {
+  "id": "kitob-qollar-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Toza qo‘llar",
+  "say": "Toza qo‘llar",
+  "ready": false
+ },
+ {
+  "id": "kitob-qollar-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Qo‘llarimizda ko‘zga ko‘rinmas mikroblar bo‘ladi.",
+  "say": "Qo‘llarimizda ko‘zga ko‘rinmas mikroblar bo‘ladi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-qollar-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Ovqatdan oldin va hojatxonadan keyin qo‘limni sovun bilan yuvaman.",
+  "say": "Ovqatdan oldin va hojatxonadan keyin qo‘limni sovun bilan yuvaman.",
+  "ready": false
+ },
+ {
+  "id": "kitob-qollar-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Kaftlarni ishqalayman, barmoqlar orasini, tirnoqlarni yuvaman. Sekin yigirmagacha sanayman.",
+  "say": "Kaftlarni ishqalayman, barmoqlar orasini, tirnoqlarni yuvaman. Sekin yigirmagacha sanayman.",
+  "ready": false
+ },
+ {
+  "id": "kitob-qollar-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Toza sochiq bilan artaman. Mana, qo‘llarim yaltiradi!",
+  "say": "Toza sochiq bilan artaman. Mana, qo‘llarim yaltiradi!",
+  "ready": false
+ },
+ {
+  "id": "kitob-kasblar-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Kim bo‘laman?",
+  "say": "Kim bo‘laman?",
+  "ready": false
+ },
+ {
+  "id": "kitob-kasblar-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "O‘qituvchi bolalarga o‘qish va yozishni o‘rgatadi.",
+  "say": "O‘qituvchi bolalarga o‘qish va yozishni o‘rgatadi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-kasblar-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Shifokor kasallarni davolaydi. Tez yordam mashinasi shoshilib keladi.",
+  "say": "Shifokor kasallarni davolaydi. Tez yordam mashinasi shoshilib keladi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-kasblar-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Politsiyachi yo‘lda tartib saqlaydi va bizni himoya qiladi.",
+  "say": "Politsiyachi yo‘lda tartib saqlaydi va bizni himoya qiladi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-kasblar-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Novvoy issiq non yopadi, oshpaz mazali ovqat pishiradi.",
+  "say": "Novvoy issiq non yopadi, oshpaz mazali ovqat pishiradi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-kasblar-5",
+  "group": "Kitoblar va ertaklar",
+  "text": "Sen kim bo‘lishni xohlaysan? Rasmini chizib, ustozingga ko‘rsat!",
+  "say": "Sen kim bo‘lishni xohlaysan? Rasmini chizib, ustozingga ko‘rsat!",
+  "ready": false
+ },
+ {
+  "id": "kitob-shakllar-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Shakllar sayohati",
+  "say": "Shakllar sayohati",
+  "ready": false
+ },
+ {
+  "id": "kitob-shakllar-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Doira dumaloq: quyosh, koptok, likopcha.",
+  "say": "Doira dumaloq: quyosh, koptok, likopcha.",
+  "ready": false
+ },
+ {
+  "id": "kitob-shakllar-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Kvadratning to‘rt tomoni teng: deraza, kubik, ro‘molcha.",
+  "say": "Kvadratning to‘rt tomoni teng: deraza, kubik, ro‘molcha.",
+  "ready": false
+ },
+ {
+  "id": "kitob-shakllar-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Uchburchakning uchta burchagi bor: tom, bayroqcha, tarvuz bo‘lagi.",
+  "say": "Uchburchakning uchta burchagi bor: tom, bayroqcha, tarvuz bo‘lagi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-shakllar-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Uydan qanday shakllarni topa olasan? Qidirib ko‘r!",
+  "say": "Uydan qanday shakllarni topa olasan? Qidirib ko‘r!",
+  "ready": false
+ },
+ {
+  "id": "kitob-uyalar-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Kim qayerda yashaydi?",
+  "say": "Kim qayerda yashaydi?",
+  "ready": false
+ },
+ {
+  "id": "kitob-uyalar-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Qushcha daraxt shoxida, uyada yashaydi.",
+  "say": "Qushcha daraxt shoxida, uyada yashaydi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-uyalar-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Ayiq o‘rmonda, inida qishki uyquga yotadi.",
+  "say": "Ayiq o‘rmonda, inida qishki uyquga yotadi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-uyalar-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Baliq suvda suzadi, u yerda nafas oladi.",
+  "say": "Baliq suvda suzadi, u yerda nafas oladi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-uyalar-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Asalari uyada yashaydi va asal tayyorlaydi.",
+  "say": "Asalari uyada yashaydi va asal tayyorlaydi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-uyalar-5",
+  "group": "Kitoblar va ertaklar",
+  "text": "Men esa oilam bilan uyda yashayman. Sen qayerda yashaysan?",
+  "say": "Men esa oilam bilan uyda yashayman. Sen qayerda yashaysan?",
+  "ready": false
+ },
+ {
+  "id": "kitob-kayfiyat-0",
+  "group": "Kitoblar va ertaklar",
+  "text": "Kayfiyatim qanday?",
+  "say": "Kayfiyatim qanday?",
+  "ready": false
+ },
+ {
+  "id": "kitob-kayfiyat-1",
+  "group": "Kitoblar va ertaklar",
+  "text": "Xursand bo‘lsam, kulaman va hammani quchoqlagim keladi.",
+  "say": "Xursand bo‘lsam, kulaman va hammani quchoqlagim keladi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-kayfiyat-2",
+  "group": "Kitoblar va ertaklar",
+  "text": "Xafa bo‘lsam, yig‘lagim keladi. Shunda oyim yoki ustozimga aytaman.",
+  "say": "Xafa bo‘lsam, yig‘lagim keladi. Shunda oyim yoki ustozimga aytaman.",
+  "ready": false
+ },
+ {
+  "id": "kitob-kayfiyat-3",
+  "group": "Kitoblar va ertaklar",
+  "text": "Jahlim chiqsa, chuqur nafas olaman: burnimdan olaman, og‘zimdan sekin chiqaraman.",
+  "say": "Jahlim chiqsa, chuqur nafas olaman: burnimdan olaman, og‘zimdan sekin chiqaraman.",
+  "ready": false
+ },
+ {
+  "id": "kitob-kayfiyat-4",
+  "group": "Kitoblar va ertaklar",
+  "text": "Qo‘rqsam, kattalarning qo‘lini ushlayman. Ular meni himoya qiladi.",
+  "say": "Qo‘rqsam, kattalarning qo‘lini ushlayman. Ular meni himoya qiladi.",
+  "ready": false
+ },
+ {
+  "id": "kitob-kayfiyat-5",
+  "group": "Kitoblar va ertaklar",
+  "text": "Hamma tuyg‘u kerak. Muhimi, u haqida gapirib berish!",
+  "say": "Hamma tuyg‘u kerak. Muhimi, u haqida gapirib berish!",
+  "ready": false
+ }
+]

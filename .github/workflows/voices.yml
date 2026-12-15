@@ -1,0 +1,32 @@
+name: voices
+on:
+  push:
+    branches: [voices]
+    paths: ['tts/**', '.github/workflows/voices.yml']
+permissions:
+  contents: write
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.10' }
+      - name: Get code and model
+        run: |
+          set -x
+          cd $RUNNER_TEMP
+          git clone --recursive https://github.com/FunAudioLLM/CosyVoice.git
+          cd CosyVoice && git checkout 074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc && git submodule update --init --recursive && cd ..
+          git lfs install
+          git clone https://huggingface.co/aisha-org/navoiy-tts
+          ls -la navoiy-tts navoiy-tts/demo
+          cat navoiy-tts/requirements.txt || true
+          cat navoiy-tts/README.md | head -150
+          cat navoiy-tts/inference.py
+          ls navoiy-tts/*.json; head -c 3000 navoiy-tts/*.json || true
+          cat navoiy-tts/demo/*.json navoiy-tts/demo/*.jsonl navoiy-tts/demo/*.txt 2>/dev/null | head -80
+          cat CosyVoice/requirements.txt
+          grep -n "def inference_instruct2" -A12 CosyVoice/cosyvoice/cli/cosyvoice.py
+          grep -n "def __init__" -A20 CosyVoice/cosyvoice/cli/cosyvoice.py | head -60
