@@ -15,6 +15,11 @@
   # Ochiq (publishable) kalit: brauzer uchun mo'ljallangan, himoyani bazadagi RLS qoidalari beradi
   NEXT_PUBLIC_SUPABASE_KEY = "sb_publishable_h_XrgTdA3B8X6DqATBB4ow_wwzlYaU_"
   NEXT_PUBLIC_REELS_URL = "https://sherbek26.github.io/ideal-bolajon/reels.json"
+  # AI yordamchi: netlify/functions/ai.mjs (Gemini kaliti Netlify sozlamasida, GEMINI_API_KEY)
+  NEXT_PUBLIC_AI_URL = "/api/ai"
+
+[functions]
+  directory = "netlify/functions"
 
 # Brauzer fayllarni uzoq saqlasin: trafik va kreditlar kamroq ketadi
 [[headers]]
@@ -24,6 +29,11 @@
 
 [[headers]]
   for = "/emoji/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/voice/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
 

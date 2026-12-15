@@ -2,6 +2,8 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useMemo } from 'react';
 import { Overlay } from './screen';
+import { ASSET_BASE } from '@/lib/asset';
+import voiceLines from '@/data/voice-lines.json';
 
 const COLORS = ['#E8174A', '#FF8A1F', '#F5B400', '#22B573', '#3B82F6', '#8B5CF6', '#FF6B9A'];
 
@@ -31,8 +33,16 @@ export function Confetti({ burst }: { burst: number }) {
   );
 }
 
-/** Ovoz bilan o'qish (brauzer ruxsat bersa) */
-export function speak(text: string) {
+/* Yozib olingan ovozlar: public/voice/<id>.mp3 (ro'yxat: scripts/voice-lines.mjs tuzadi) */
+const voiceKey = (t: string) => t.normalize('NFC').replace(/[’‘ʻʼ`´']/g, "'").replace(/[«»"“”]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+const VOICE = new Map((voiceLines as { id: string; k: string; ready: boolean }[]).filter((l) => l.ready).map((l) => [l.k, l.id]));
+let player: HTMLAudioElement | null = null;
+export function stopVoice() {
+  try { player?.pause(); window.speechSynthesis?.cancel(); } catch { /* ovoz yo'q */ }
+}
+
+/** Brauzer ovozi (yozib olingan fayl bo'lmasa) */
+function synthSpeak(text: string) {
   try {
     const synth = window.speechSynthesis; if (!synth) return;
     synth.cancel();
@@ -43,6 +53,17 @@ export function speak(text: string) {
   } catch { /* ovoz yo'q */ }
 }
 
+/** Ovoz bilan o'qish: yozib olingan fayl bo'lsa uni qo'yadi, bo'lmasa brauzer ovozida o'qiydi */
+export function speak(text: string) {
+  const id = VOICE.get(voiceKey(text));
+  if (!id) return synthSpeak(text);
+  stopVoice();
+  try {
+    player = new Audio(`${ASSET_BASE}voice/${id}.mp3`);
+    player.play().catch(() => synthSpeak(text));
+  } catch { synthSpeak(text); }
+}
+
 export const shuffle = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 export const rand = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
 
@@ -51,7 +72,7 @@ export function speakIn(text: string, lang: 'ru' | 'en' | 'uz') {
   if (lang === 'uz') return speak(text);
   try {
     const synth = window.speechSynthesis; if (!synth) return;
-    synth.cancel();
+    stopVoice();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = lang === 'ru' ? 'ru-RU' : 'en-US';
     const v = synth.getVoices().find((x) => x.lang.toLowerCase().startsWith(lang));

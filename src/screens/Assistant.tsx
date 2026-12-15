@@ -7,6 +7,19 @@ import { aiAnswers, aiChips, aiFallback } from '@/lib/content';
 
 type Msg = { me: boolean; t: string };
 
+/* Haqiqiy AI manzili (Netlify'da /api/ai). Bo'lmasa yoki javob kelmasa, tayyor javoblar ishlaydi. */
+const AI_URL = process.env.NEXT_PUBLIC_AI_URL || '';
+const canned = (t: string) => aiAnswers.find((x) => x.k.test(t))?.a ?? aiFallback;
+async function askAI(q: string, history: Msg[]): Promise<string | null> {
+  if (!AI_URL) return null;
+  try {
+    const r = await fetch(AI_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q, history: history.slice(-6) }), signal: AbortSignal.timeout(15000) });
+    if (!r.ok) return null;
+    const d = await r.json();
+    return typeof d?.a === 'string' && d.a.trim() ? d.a.trim() : null;
+  } catch { return null; }
+}
+
 export function Assistant() {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState('');
@@ -15,9 +28,13 @@ export function Assistant() {
   useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [msgs, typing]);
   const ask = (q: string) => {
     const t = q.trim(); if (!t || typing) return;
+    const before = msgs;
     setMsgs((m) => [...m, { me: true, t }]); setText(''); setTyping(true);
-    const a = aiAnswers.find((x) => x.k.test(t))?.a ?? aiFallback;
-    setTimeout(() => { setTyping(false); setMsgs((m) => [...m, { me: false, t: a }]); }, 1100);
+    const t0 = Date.now();
+    askAI(t, before).then((ai) => {
+      const a = ai ?? canned(t);
+      setTimeout(() => { setTyping(false); setMsgs((m) => [...m, { me: false, t: a }]); }, Math.max(0, 700 - (Date.now() - t0)));
+    });
   };
   return (
     <div className="flex min-h-[100dvh] flex-col pb-[170px] sm:min-h-full">
@@ -32,7 +49,7 @@ export function Assistant() {
         {msgs.length === 0 && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-[24px] bg-white p-4 text-[15px] font-semibold leading-relaxed shadow-soft">
             Assalomu alaykum! Muhammadali haqida savolingiz bo‘lsa yozing yoki quyidagi mavzulardan birini tanlang.
-            <div className="mt-2 text-[12.5px] font-bold text-mute">Namunaviy versiya: javoblar tayyorlab qo‘yilgan.</div>
+            <div className="mt-2 text-[12.5px] font-bold text-mute">{AI_URL ? 'Javoblar umumiy maslahat. Bolaning sog‘lig‘i bo‘yicha shifokor bilan maslahatlashing. Ism, manzil kabi shaxsiy ma’lumot yozmang.' : 'Namunaviy versiya: javoblar tayyorlab qo‘yilgan.'}</div>
           </motion.div>
         )}
         <AnimatePresence initial={false}>
