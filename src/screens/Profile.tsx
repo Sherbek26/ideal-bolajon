@@ -6,6 +6,9 @@ import { Item, KV, PinkIcon, Row, Screen, Sheet, Switch } from '@/components/scr
 import { Emoji3D } from '@/components/Emoji3D';
 import { Button, Chip, item } from '@/components/ui';
 import { child, groupInfo, teachers } from '@/lib/demo';
+import { useIsLive, useLiveQuery } from '@/lib/liveApi';
+import { liveKid } from '@/lib/live';
+import { sb } from '@/lib/supa';
 import { setState, useStore } from '@/lib/store';
 import { changePassword, parentSignOut, useLive } from '@/lib/live';
 
@@ -57,6 +60,16 @@ export function ChildInfo({ onBack }: { onBack: () => void }) {
 }
 
 export function GroupInfo({ onBack }: { onBack: () => void }) {
+  if (useIsLive()) return (
+    <Screen title="Guruh haqida" onBack={onBack}>
+      <Item className="relative overflow-hidden rounded-[28px] bg-[linear-gradient(140deg,#FFF6DA,#FFEFE2)] p-5 shadow-soft">
+        <div className="text-[22px] font-extrabold">{child.group}</div>
+        {child.age && <div className="text-[14px] font-bold text-ink/60">{child.age}</div>}
+        <Emoji3D name="sun" size={100} className="absolute -right-3 -top-3" />
+      </Item>
+      <Item className="mt-3 rounded-[26px] bg-white px-4 py-1 shadow-soft"><KV k="Bog‘cha" v="Ideal Bolajon" /></Item>
+    </Screen>
+  );
   return (
     <Screen title="Guruh haqida" onBack={onBack}>
       <Item className="relative overflow-hidden rounded-[28px] bg-[linear-gradient(140deg,#FFF6DA,#FFEFE2)] p-5 shadow-soft">
@@ -72,6 +85,25 @@ export function GroupInfo({ onBack }: { onBack: () => void }) {
 }
 
 export function Teachers({ onBack }: { onBack: () => void }) {
+  const lq = useLiveQuery(async () => {
+    if (!liveKid.groupId) return [] as { id: string; full_name: string }[];
+    const { data } = await sb('parent').from('profiles').select('id, full_name').eq('role', 'tarbiyachi').eq('group_id', liveKid.groupId).eq('active', true);
+    return (data ?? []) as { id: string; full_name: string }[];
+  });
+  if (lq.live) return (
+    <Screen title="Tarbiyachilar" onBack={onBack}>
+      {lq.data && !lq.data.length && <p className="px-2 py-8 text-center text-[14px] font-bold text-mute">Guruhga hali tarbiyachi biriktirilmagan.</p>}
+      <div className="grid grid-cols-2 gap-3">
+        {(lq.data ?? []).map((t, i) => (
+          <motion.div key={t.id} variants={item} className={`flex flex-col items-center rounded-[26px] p-4 text-center shadow-soft ${['bg-tint-pink', 'bg-tint-lavender', 'bg-tint-sky', 'bg-tint-mint'][i % 4]}`}>
+            <span className="grid h-20 w-20 place-items-center rounded-full bg-white shadow-soft"><Emoji3D name={['teacher', 'teacher2', 'teacher3'][i % 3]} size={60} /></span>
+            <span className="mt-2.5 text-[15px] font-extrabold leading-tight">{t.full_name}</span>
+            <span className="mt-0.5 text-[12.5px] font-bold text-ink/60">Tarbiyachi</span>
+          </motion.div>
+        ))}
+      </div>
+    </Screen>
+  );
   return (
     <Screen title="Tarbiyachilar" onBack={onBack}>
       <div className="grid grid-cols-2 gap-3">

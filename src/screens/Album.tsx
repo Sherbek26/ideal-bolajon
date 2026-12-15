@@ -8,6 +8,8 @@ import { item, tap } from '@/components/ui';
 import { folders as demoFolders, type Folder, type Media } from '@/lib/demo';
 import { useStore } from '@/lib/store';
 import { dayLong } from '@/lib/dates';
+import { Empty } from '@/components/screen';
+import { loadPhotos, OY, useLiveQuery } from '@/lib/liveApi';
 
 /** Surat o'rnidagi illyustratsiya (haqiqiy rasmlar admin paneldan yuklanadi) */
 function Thumb({ m, big }: { m: Media; big?: boolean }) {
@@ -27,7 +29,24 @@ function Thumb({ m, big }: { m: Media; big?: boolean }) {
 
 /** Admin paneldan yuklangan suratlar "Yangi" papkasi bo'lib eng tepada chiqadi */
 const NONE: never[] = [];
-function useFolders(): Folder[] {
+/** Haqiqiy saytda: bazadagi rasmlar oy bo'yicha papkalarga, kun bo'yicha guruhlarga bo'linadi */
+function liveFolders(photos: { id: string; url: string; caption: string; at: string }[]): Folder[] {
+  const byMonth = new Map<string, typeof photos>();
+  for (const p of photos) { const k = p.at.slice(0, 7); byMonth.set(k, [...(byMonth.get(k) ?? []), p]); }
+  return [...byMonth].map(([k, list]) => {
+    const days = new Map<string, Media[]>();
+    for (const p of list) { const d = new Date(p.at).toDateString(); days.set(d, [...(days.get(d) ?? []), { id: p.id, art: 'photo', bg: '#EEE6FD', caption: p.caption || 'Bog‘chadan rasm', src: p.url }]); }
+    const [y, m] = k.split('-').map(Number);
+    return { id: k, title: `${OY[m - 1]} ${y}`, count: list.length, days: [...days].map(([d, items]) => ({ date: new Date(d), items })) };
+  });
+}
+function useFolders(): { folders: Folder[]; live: boolean; ready: boolean } {
+  const lq = useLiveQuery(loadPhotos);
+  const demo = useDemoFolders();
+  if (lq.live) return { folders: liveFolders(lq.data ?? []), live: true, ready: lq.data !== null };
+  return { folders: demo, live: false, ready: true };
+}
+function useDemoFolders(): Folder[] {
   const ups = useStore((s) => s.uploads ?? NONE);
   if (!ups.length) return demoFolders;
   const items: Media[] = ups.map((u) => ({ id: u.id, art: 'photo', bg: '#EEE6FD', caption: u.caption || 'Yangi surat', src: u.src }));
@@ -35,9 +54,10 @@ function useFolders(): Folder[] {
 }
 
 export function AlbumFolders({ onBack, go }: { onBack: () => void; go: (p: string) => void }) {
-  const folders = useFolders();
+  const { folders, live, ready } = useFolders();
   return (
     <Screen title="Albom" onBack={onBack}>
+      {live && ready && !folders.length && <Empty art="camera" title="Hozircha rasm yo'q" text="Tarbiyachi guruhdan rasm yuklasa, shu yerda chiqadi." />}
       <div className="grid grid-cols-2 gap-3">
         {folders.map((f) => {
           const cover = f.days[0].items;
@@ -54,16 +74,17 @@ export function AlbumFolders({ onBack, go }: { onBack: () => void; go: (p: strin
           );
         })}
       </div>
-      <Item className="mt-4 px-1 text-[12px] font-semibold text-mute">Namuna: suratlar o&apos;rnida illyustratsiyalar, haqiqiylari admin paneldan yuklanadi.</Item>
+      {!live && <Item className="mt-4 px-1 text-[12px] font-semibold text-mute">Namuna: suratlar o&apos;rnida illyustratsiyalar, haqiqiylari admin paneldan yuklanadi.</Item>}
     </Screen>
   );
 }
 
 export function AlbumFolder({ id, onBack }: { id: string; onBack: () => void }) {
-  const folders = useFolders();
+  const { folders } = useFolders();
   const f = folders.find((x) => x.id === id) ?? folders[0];
-  const flat = f.days.flatMap((d) => d.items);
   const [open, setOpen] = useState<number | null>(null);
+  if (!f) return <Screen title="Albom" onBack={onBack}><Empty art="camera" title="Rasmlar yuklanmoqda…" /></Screen>;
+  const flat = f.days.flatMap((d) => d.items);
   return (
     <Screen title={f.title} onBack={onBack}>
       {f.days.map((d) => (

@@ -7,6 +7,7 @@ import {
 import { Emoji3D } from '@/components/Emoji3D';
 import { Chip, IconBadge, Progress, RoundButton, Tile, item, list, tap } from '@/components/ui';
 import { child, counters, health, homeStudy, homeTiles as t } from '@/lib/demo';
+import { loadHealth, loadPayments, loadPhotos, loadPosts, monthLabel, som, useLiveQuery } from '@/lib/liveApi';
 import { useHabitsToday } from '@/screens/Habits';
 import { subjects } from '@/lib/subjects';
 import { nowInPlan } from '@/screens/Lessons';
@@ -22,6 +23,11 @@ const albumThumbs = [
 export function Home({ open }: { open: (t: string) => void }) {
   const habits = useHabitsToday();
   const last = health.measures[health.measures.length - 1];
+  const lq = useLiveQuery(async () => {
+    const [pay, h, posts, photos] = await Promise.all([loadPayments(), loadHealth(), loadPosts(), loadPhotos()]);
+    return { due: pay.find((p) => !p.paid && p.amount > 0), anyPay: pay.length > 0, h: h.filter((x) => x.height != null || x.weight != null).pop(), post: posts[0], photos: photos.length };
+  });
+  const L = lq.live ? lq.data : null;
   return (
     <div className="relative pb-32">
       {/* Gradient + bulut fon */}
@@ -51,8 +57,8 @@ export function Home({ open }: { open: (t: string) => void }) {
             </div>
           </div>
           <div className="flex shrink-0 gap-2">
-            <RoundButton icon={Bell} badge={counters.notifications} label="Bildirishnomalar" onClick={() => open('notifications')} />
-            <RoundButton icon={MessageCircle} badge={counters.chat} label="Chat" onClick={() => open('chat')} />
+            <RoundButton icon={Bell} badge={lq.live ? 0 : counters.notifications} label="Bildirishnomalar" onClick={() => open('notifications')} />
+            <RoundButton icon={MessageCircle} badge={lq.live ? 0 : counters.chat} label="Chat" onClick={() => open('chat')} />
           </div>
         </motion.header>
 
@@ -113,13 +119,14 @@ export function Home({ open }: { open: (t: string) => void }) {
             <b className="text-[22px] font-extrabold leading-none text-solid-green">{habits.done.length}/{habits.total}</b>
           </Tile>
           <Tile tone="pink" icon={AlarmClock} iconColor="red" title="To'lov" art="alarm" onClick={() => open('payment')}>
+            {lq.live ? (L?.due ? <>{monthLabel(L.due.month)}: <b className="text-ink">{som(L.due.amount)}</b></> : L?.anyPay ? 'Hammasi to‘langan' : 'Ma’lumot yo‘q') : (<>
             {t.payment.due} gacha
             <span className="mt-1.5 inline-flex rounded-full bg-brand px-2 py-0.5 text-[11.5px] font-extrabold text-white">
               {t.payment.daysLeft} kun qoldi
-            </span>
+            </span></>)}
           </Tile>
           <Tile tone="peach" icon={Images} iconColor="orange" title="Albom" art="camera" artSize={64} onClick={() => open('album')}>
-            Rasmlar: <b className="text-ink">{t.album.photos}</b>
+            Rasmlar: <b className="text-ink">{lq.live ? (L?.photos ?? 0) : t.album.photos}</b>
             <span className="mt-2 flex -space-x-2">
               {albumThumbs.map((p, i) => (
                 <span key={i} className="grid h-9 w-9 place-items-center rounded-[11px] ring-2 ring-white" style={{ background: p.bg, transform: `rotate(${(i - 1) * 6}deg)` }}>
@@ -129,10 +136,11 @@ export function Home({ open }: { open: (t: string) => void }) {
             </span>
           </Tile>
           <Tile tone="sky" icon={HeartPulse} iconColor="blue" title="Salomatlik" art="heart" onClick={() => open('health')}>
-            Bo&apos;yi {last.height} sm, vazni {String(last.weight).replace('.', ',')} kg
+            {lq.live ? (L?.h ? [L.h.height != null && `Bo‘yi ${L.h.height} sm`, L.h.weight != null && `vazni ${String(L.h.weight).replace('.', ',')} kg`].filter(Boolean).join(', ') : 'O‘lchovlar hali yo‘q')
+              : <>Bo&apos;yi {last.height} sm, vazni {String(last.weight).replace('.', ',')} kg</>}
           </Tile>
           <Tile tone="lavender" icon={Megaphone} iconColor="purple" title="Tadbirlar va e'lonlar" art="megaphone" onClick={() => open('events')}>
-            {t.event.title}, {t.event.when}
+            {lq.live ? (L?.post ? L.post.title : 'Hozircha e’lon yo‘q') : <>{t.event.title}, {t.event.when}</>}
           </Tile>
           <Tile tone="yellow" icon={Gamepad2} iconColor="yellow" title="O'yinlar" art="puzzle" onClick={() => open('games')}>
             <b className="text-ink">{GAMES.length}</b> ta o&apos;yin

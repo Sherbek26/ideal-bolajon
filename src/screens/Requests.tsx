@@ -7,6 +7,8 @@ import { Emoji3D } from '@/components/Emoji3D';
 import { Button, item } from '@/components/ui';
 import { setState, useStore, type RequestItem } from '@/lib/store';
 import { addDays, dayMonth } from '@/lib/dates';
+import { loadRequests, sendRequest, useLiveQuery } from '@/lib/liveApi';
+import { errText } from '@/lib/supa';
 
 const TYPES = [
   { key: 'absent', label: 'Bola kelmaydi', art: 'hourglass' },
@@ -18,15 +20,24 @@ const TYPES = [
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 export function Requests({ onBack }: { onBack: () => void }) {
-  const requests = useStore((s) => s.requests);
+  const demo = useStore((s) => s.requests);
+  const lq = useLiveQuery(loadRequests, [], 20);
+  const requests: RequestItem[] = lq.live ? (lq.data ?? []) : demo;
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
   const [open, setOpen] = useState(false);
   const [type, setType] = useState(TYPES[0].key);
   const [date, setDate] = useState(iso(new Date()));
   const [note, setNote] = useState('');
 
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (lq.live) {
+      setBusy(true); setErr('');
+      try { await sendRequest(type, date, note.trim().slice(0, 500)); setOpen(false); setNote(''); await lq.reload(); } catch (x) { setErr(errText(x)); }
+      setBusy(false); return;
+    }
     const r: RequestItem = { id: String(Date.now()), type, date, note: note.trim(), status: 'pending', created: Date.now() };
     setState((s) => ({ ...s, requests: [r, ...s.requests] }));
     setOpen(false); setNote('');
@@ -80,7 +91,8 @@ export function Requests({ onBack }: { onBack: () => void }) {
             <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} placeholder="Masalan: 15:00 da buvisi olib ketadi"
               className="w-full resize-none rounded-[16px] bg-bg px-4 py-3 text-[16px] font-semibold outline-none placeholder:text-mute focus:ring-2 focus:ring-brand/40" />
           </label>
-          <Button full>Yuborish</Button>
+          {err && <p className="text-[13px] font-bold text-brand">{err}</p>}
+          <Button full disabled={busy}>{busy ? 'Yuborilmoqda…' : 'Yuborish'}</Button>
         </form>
       </Sheet>
     </Screen>

@@ -1,7 +1,7 @@
 'use client';
 // Haqiqiy xodimlar paneli: Supabase bazasi bilan ishlaydi
 import { AnimatePresence, motion } from 'framer-motion';
-import { Baby, BookOpenCheck, Clapperboard, Check, Soup, Copy, Download, KeyRound, LayoutGrid, Loader2, Lock, Pencil, Plus, Search, Trash2, UserPlus, Users, X } from 'lucide-react';
+import { Baby, BookOpenCheck, CalendarCheck, Clapperboard, Check, HeartPulse, Images, Megaphone, MessageCircle, NotebookPen, Soup, UtensilsCrossed, Wallet, Copy, Download, KeyRound, LayoutGrid, Loader2, Lock, Pencil, Plus, Search, Trash2, UserPlus, Users, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Emoji3D } from '@/components/Emoji3D';
 import { errText, loginEmail, loginFrom, sb, tempPassword, type Child, type Group, type Profile } from '@/lib/supa';
@@ -9,6 +9,7 @@ import { AdminShell, AuthCard, type NavItem } from './AdminShell';
 import { Btn, Card, Field, H2, inputCls, Pill, toast } from './kit';
 import { MealsAdmin, ReelsAdmin } from './ContentAdmin';
 import { MethodAdmin } from './MethodAdmin';
+import { AlbumAdmin, ChatAdmin, DayAdmin, HealthAdmin, MenuAdmin, PaymentsAdmin, PostsAdmin, RequestsAdmin, scopeOf } from './LiveSections';
 
 const db = () => sb('admin');
 const ARTS = ['boy', 'teddy', 'car', 'sunflower', 'rocket', 'balloon', 'ball', 'rainbow', 'robot', 'star', 'cat', 'palette', 'dog', 'sun', 'puzzle', 'strawberry', 'globe', 'heart'];
@@ -144,33 +145,53 @@ function useData() {
 type Data = ReturnType<typeof useData>;
 
 /* ── Panel ───────────────────────────────── */
-type Key = 'dash' | 'kids' | 'staff' | 'meals' | 'reels' | 'method' | 'me';
+type Key = 'dash' | 'chat' | 'requests' | 'album' | 'day' | 'health' | 'posts' | 'menu' | 'pay' | 'kids' | 'staff' | 'meals' | 'reels' | 'method' | 'me';
 function Panel({ me, onOut }: { me: Profile; onOut: () => void }) {
   const boss = me.role === 'rahbar';
   const data = useData();
+  const s = useMemo(() => scopeOf(me, data.groups, data.children), [me, data.groups, data.children]);
   const list: NavItem<Key>[] = [
     { key: 'dash', label: 'Bosh sahifa', icon: LayoutGrid },
-    ...(boss ? [{ key: 'kids' as Key, label: 'Bolalar va guruhlar', icon: Baby }, { key: 'staff' as Key, label: 'Xodimlar', icon: Users }] : []),
+    { key: 'chat', label: 'Xabarlar', icon: MessageCircle },
+    { key: 'requests', label: 'Iltimoslar', icon: NotebookPen },
+    { key: 'album', label: 'Albomga yuklash', icon: Images },
+    { key: 'day', label: 'Bolaning kuni', icon: CalendarCheck },
+    { key: 'health', label: 'Salomatlik', icon: HeartPulse },
+    { key: 'posts', label: 'E’lonlar', icon: Megaphone },
+    { key: 'menu', label: 'Menyu', icon: UtensilsCrossed },
     { key: 'meals', label: 'Ovqat rasmlari', icon: Soup },
+    ...(boss ? [{ key: 'pay' as Key, label: 'To‘lovlar', icon: Wallet }, { key: 'kids' as Key, label: 'Bolalar va guruhlar', icon: Baby }, { key: 'staff' as Key, label: 'Xodimlar', icon: Users }] : []),
     { key: 'reels', label: 'Reels videolari', icon: Clapperboard },
     { key: 'method', label: 'Metodika', icon: BookOpenCheck },
     { key: 'me', label: 'Parolim', icon: KeyRound }
   ];
   const [sec, setSec] = useState<Key>('dash');
-  const cur = list.find((s) => s.key === sec) ?? list[0];
+  const cur = list.find((x) => x.key === sec) ?? list[0];
   const myGroup = data.groups.find((g) => g.id === me.group_id);
+  const body = () => {
+    switch (cur.key) {
+      case 'dash': return <Dash me={me} data={data} go={setSec} />;
+      case 'chat': return <ChatAdmin s={s} />;
+      case 'requests': return <RequestsAdmin s={s} />;
+      case 'album': return <AlbumAdmin s={s} />;
+      case 'day': return <DayAdmin s={s} />;
+      case 'health': return <HealthAdmin s={s} />;
+      case 'posts': return <PostsAdmin s={s} />;
+      case 'menu': return <MenuAdmin />;
+      case 'pay': return <PaymentsAdmin s={s} />;
+      case 'kids': return <Kids data={data} />;
+      case 'staff': return <StaffLive me={me} data={data} />;
+      case 'meals': return <MealsAdmin />;
+      case 'reels': return <ReelsAdmin />;
+      case 'method': return <MethodAdmin />;
+      default: return <MyPassword />;
+    }
+  };
   return (
     <AdminShell me={{ name: me.full_name, role: ROLE_LABEL[me.role], art: boss ? 'teacher3' : 'teacher' }}
       badge={boss ? 'Rahbar: barcha bo‘limlar' : `Tarbiyachi${myGroup ? `: ${myGroup.name}` : ''}`}
       list={list} cur={cur} onSelect={setSec} onOut={onOut}>
-      {data.loading ? <div className="flex justify-center py-16"><Loader2 className="animate-spin text-brand" /></div>
-        : cur.key === 'dash' ? <Dash me={me} data={data} go={setSec} />
-          : cur.key === 'kids' ? <Kids data={data} />
-            : cur.key === 'staff' ? <StaffLive me={me} data={data} />
-              : cur.key === 'meals' ? <MealsAdmin />
-                : cur.key === 'reels' ? <ReelsAdmin />
-                  : cur.key === 'method' ? <MethodAdmin />
-                    : <MyPassword />}
+      {data.loading ? <div className="flex justify-center py-16"><Loader2 className="animate-spin text-brand" /></div> : body()}
     </AdminShell>
   );
 }
@@ -214,7 +235,12 @@ function Dash({ me, data, go }: { me: Profile; data: Data; go: (k: Key) => void 
             <div key={c.id} className="flex items-center gap-3 rounded-[16px] p-2"><span className="grid h-10 w-10 place-items-center rounded-[12px] bg-bg"><Emoji3D name={c.art ?? 'boy'} size={28} /></span>
               <span className="min-w-0"><span className="block truncate text-[14px] font-extrabold">{c.full_name}</span><span className="block truncate text-[12.5px] font-semibold text-mute">{c.parent?.full_name ?? '—'} {c.parent?.phone ? `· ${c.parent.phone}` : ''}</span></span></div>
           ))}</div> : <p className="py-4 text-[14px] font-bold text-mute">Sizga hali guruh biriktirilmagan yoki guruhda bola yo‘q.</p>}
-          <p className="mt-3 text-[12.5px] font-semibold text-mute">Xabarlar, albom, kun tartibi kabi bo‘limlar keyingi bosqichda shu bazaga ulanadi.</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Btn small variant="soft" onClick={() => go('day')}>Bugungi davomat</Btn>
+            <Btn small variant="soft" onClick={() => go('requests')}>Iltimoslar</Btn>
+            <Btn small variant="soft" onClick={() => go('chat')}>Ota-onalar bilan chat</Btn>
+            <Btn small variant="soft" onClick={() => go('album')}>Albomga rasm</Btn>
+          </div>
         </Card>
       )}
     </div>

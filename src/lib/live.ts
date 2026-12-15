@@ -12,6 +12,8 @@ const set = (p: Partial<Live>) => { live = { ...live, ...p }; subs.forEach((f) =
 export const useLive = () => useSyncExternalStore((cb) => { subs.add(cb); return () => { subs.delete(cb); }; }, () => live, () => live);
 
 const demoChild = { ...child };
+/** Kirgan ota-onaning farzandi (bazadagi id va guruh) */
+export const liveKid: { id: string | null; groupId: string | null; parentId: string | null } = { id: null, groupId: null, parentId: null };
 const db = () => sb('parent');
 
 /** Profil va farzandni bazadan o'qib, ekranlardagi bola ma'lumotini almashtiradi */
@@ -23,6 +25,7 @@ async function load(): Promise<string | null> {
   if (!p.active) { await db().auth.signOut(); return 'Akkauntingiz to‘xtatilgan. Bog‘chaga murojaat qiling.'; }
   const { data: kids } = await db().from('children').select('*, group:groups(name, age)').eq('parent_id', p.id).order('created_at');
   const k = kids?.[0];
+  Object.assign(liveKid, { id: k?.id ?? null, groupId: k?.group_id ?? null, parentId: p.id });
   const parts = (k?.full_name ?? '').split(/\s+/);
   const b = k?.birth_date ? k.birth_date.split('-').reverse().join('.') : '—';
   Object.assign(child, {
@@ -53,6 +56,7 @@ export async function parentSignIn(login: string, pass: string): Promise<string 
 export async function parentSignOut() {
   setState((s) => ({ ...s, parentIn: false }));
   Object.assign(child, demoChild);
+  Object.assign(liveKid, { id: null, groupId: null, parentId: null });
   if (LIVE && live.status === 'in') { await db().auth.signOut(); set({ status: 'out', msg: '' }); }
 }
 

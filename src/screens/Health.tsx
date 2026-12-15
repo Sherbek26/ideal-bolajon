@@ -6,6 +6,8 @@ import { Item, Screen, Segmented } from '@/components/screen';
 import { Emoji3D } from '@/components/Emoji3D';
 import { item } from '@/components/ui';
 import { health } from '@/lib/demo';
+import { Empty } from '@/components/screen';
+import { loadHealth, OY, useLiveQuery } from '@/lib/liveApi';
 
 function Chart({ values, labels, color, unit }: { values: number[]; labels: string[]; color: string; unit: string }) {
   const min = Math.min(...values) - 0.6, max = Math.max(...values) + 0.4;
@@ -28,7 +30,57 @@ function Chart({ values, labels, color, unit }: { values: number[]; labels: stri
   );
 }
 
+const fmt = (n: number) => String(Math.round(n * 10) / 10).replace('.', ',');
+function LiveHealth({ onBack, data }: { onBack: () => void; data: Awaited<ReturnType<typeof loadHealth>> | null }) {
+  const [m, setM] = useState<'h' | 'w'>('h');
+  const list = data ?? [];
+  const lab = (d: string) => `${Number(d.slice(8, 10))} ${OY[Number(d.slice(5, 7)) - 1].slice(0, 3)}`;
+  const hs = list.filter((x) => x.height != null).slice(-6), ws = list.filter((x) => x.weight != null).slice(-6);
+  const card = (title: string, arr: typeof list, key: 'height' | 'weight', unit: string, bg: string, art: string) => {
+    const last = arr[arr.length - 1], first = arr[0];
+    return (
+      <Item className={`relative overflow-hidden rounded-[26px] ${bg} p-4 shadow-soft`}>
+        <div className="text-[13px] font-bold text-mute">{title}</div>
+        <div className="text-[28px] font-black leading-tight">{last ? fmt(last[key]!) : '—'}<span className="text-[15px] font-extrabold text-mute"> {unit}</span></div>
+        {arr.length > 1 && <div className="text-[12.5px] font-extrabold text-solid-green">{last[key]! - first[key]! >= 0 ? '+' : ''}{fmt(last[key]! - first[key]!)} {unit}</div>}
+        <Emoji3D name={art} size={64} className="absolute -bottom-2 -right-2" />
+      </Item>
+    );
+  };
+  const notes = list.filter((x) => x.note).slice().reverse();
+  return (
+    <Screen title="Salomatlik" onBack={onBack}>
+      {data && !list.length ? <Empty art="heart" title="Hozircha o'lchovlar yo'q" text="Bog'cha hamshirasi bo'yi va vaznini o'lchab kiritgach, shu yerda chiqadi." /> : (<>
+        <div className="grid grid-cols-2 gap-3">{card('Bo\'yi', hs, 'height', 'sm', 'bg-tint-sky', 'ruler')}{card('Vazni', ws, 'weight', 'kg', 'bg-tint-pink', 'heart')}</div>
+        {(hs.length > 1 || ws.length > 1) && (
+          <Item className="mt-3 rounded-[26px] bg-white p-4 shadow-soft">
+            <Segmented value={m} onChange={setM} options={[{ key: 'h', label: 'Bo’yi' }, { key: 'w', label: 'Vazni' }]} />
+            <div className="mt-3">
+              {m === 'h' ? (hs.length > 1 ? <Chart key="h" values={hs.map((x) => x.height!)} labels={hs.map((x) => lab(x.day))} color="#3B82F6" unit="sm" /> : <p className="py-6 text-center text-[13px] font-bold text-mute">Grafik uchun kamida 2 ta o&apos;lchov kerak</p>)
+                : (ws.length > 1 ? <Chart key="w" values={ws.map((x) => x.weight!)} labels={ws.map((x) => lab(x.day))} color="#E8174A" unit="kg" /> : <p className="py-6 text-center text-[13px] font-bold text-mute">Grafik uchun kamida 2 ta o&apos;lchov kerak</p>)}
+            </div>
+          </Item>
+        )}
+        {notes.length > 0 && <Item className="mb-2 mt-6 px-1 text-[17px] font-extrabold">Tibbiy yozuvlar</Item>}
+        <div className="flex flex-col gap-2">
+          {notes.map((c) => (
+            <motion.div key={c.id} variants={item} className="flex items-center gap-3 rounded-[22px] bg-white p-3 shadow-soft">
+              <span className="grid h-11 w-11 place-items-center rounded-[14px] bg-tint-sky text-solid-blue"><Stethoscope size={21} /></span>
+              <span className="flex-1"><span className="block text-[15px] font-extrabold">{c.note}</span><span className="block text-[12.5px] font-semibold text-mute">{c.day.split('-').reverse().join('.')}</span></span>
+            </motion.div>
+          ))}
+        </div>
+      </>)}
+    </Screen>
+  );
+}
+
 export function Health({ onBack }: { onBack: () => void }) {
+  const lq = useLiveQuery(loadHealth);
+  if (lq.live) return <LiveHealth onBack={onBack} data={lq.data} />;
+  return <DemoHealth onBack={onBack} />;
+}
+function DemoHealth({ onBack }: { onBack: () => void }) {
   const [m, setM] = useState<'h' | 'w'>('h');
   const last = health.measures[health.measures.length - 1], first = health.measures[0];
   return (

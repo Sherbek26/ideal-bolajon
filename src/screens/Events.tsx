@@ -7,8 +7,34 @@ import { Emoji3D } from '@/components/Emoji3D';
 import { Button, item, tap } from '@/components/ui';
 import { events, type EventItem } from '@/lib/demo';
 import { dayLong, dayMonth } from '@/lib/dates';
+import { ago, loadPosts, useIsLive, useLiveQuery } from '@/lib/liveApi';
 
+const TAG_ART: Record<string, string> = { 'Tadbir': 'star', 'Bayram': 'balloon', 'Tibbiyot': 'heart', 'Muhim': 'alarm' };
 export function Events({ onBack }: { onBack: () => void }) {
+  if (useIsLive()) return <LivePosts onBack={onBack} />;
+  return <DemoEvents onBack={onBack} />;
+}
+function LivePosts({ onBack }: { onBack: () => void }) {
+  const { data } = useLiveQuery(loadPosts, [], 60);
+  return (
+    <Screen title="Tadbirlar va e'lonlar" onBack={onBack}>
+      {data && !data.length && <Empty art="megaphone" title="Hozircha e'lon yo'q" text="Bog'cha tadbir yoki e'lon joylasa, shu yerda chiqadi." />}
+      <div className="flex flex-col gap-3">
+        {(data ?? []).map((p, i) => (
+          <motion.div key={p.id} variants={item} initial="hidden" animate="show"
+            className={`relative overflow-hidden rounded-[28px] p-4 shadow-soft ${i === 0 ? 'bg-[linear-gradient(135deg,#FF4F7B,#E8174A)] text-white' : 'bg-white'}`}>
+            <span className={`inline-flex rounded-full px-2.5 py-1 text-[12px] font-extrabold ${i === 0 ? 'bg-white/25' : 'bg-brand-soft text-brand'}`}>{p.tag}</span>
+            <div className="mt-2 max-w-[70%] text-[19px] font-extrabold leading-tight">{p.title}</div>
+            {p.text && <p className={`mt-2 max-w-[78%] whitespace-pre-wrap text-[14px] font-semibold leading-snug ${i === 0 ? 'text-white/90' : 'text-ink/75'}`}>{p.text}</p>}
+            <div className={`mt-2 text-[12.5px] font-bold ${i === 0 ? 'text-white/75' : 'text-mute'}`}>{ago(p.at)}</div>
+            <Emoji3D name={TAG_ART[p.tag] ?? 'megaphone'} size={84} className="absolute -bottom-2 -right-1 opacity-90" />
+          </motion.div>
+        ))}
+      </div>
+    </Screen>
+  );
+}
+function DemoEvents({ onBack }: { onBack: () => void }) {
   const [tab, setTab] = useState<'next' | 'past'>('next');
   const [sel, setSel] = useState<EventItem | null>(null);
   const now = new Date(); now.setHours(0, 0, 0, 0);

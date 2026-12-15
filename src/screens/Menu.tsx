@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { DayStrip, Item, Overlay, Screen } from '@/components/screen';
 import { LIVE, sb } from '@/lib/supa';
 import { dayKey, loadMealPhotos, type MealPhoto } from '@/lib/meals';
+import { loadMenu, useLiveQuery } from '@/lib/liveApi';
 import { Emoji3D } from '@/components/Emoji3D';
 import { menuFor } from '@/lib/demo';
 import { defaultDay, KUNLAR, menuWeek, weekDays } from '@/lib/dates';
@@ -36,7 +37,9 @@ export function Menu({ onBack }: { onBack: () => void }) {
   const days = weekDays();
   const [day, setDay] = useState(defaultDay());
   const week = menuWeek(day);
-  const meals = menuFor(day, week);
+  const dk = dayKey(day);
+  const custom = useLiveQuery(() => loadMenu(dk), [dk]).data;
+  const meals = menuFor(day, week).map((m) => (custom?.[m.key]?.trim() ? { ...m, dish: custom[m.key].trim(), parts: '' } : m));
   const [photos, setPhotos] = useState<MealPhoto[]>([]);
   const [view, setView] = useState<MealPhoto | null>(null);
   useEffect(() => {

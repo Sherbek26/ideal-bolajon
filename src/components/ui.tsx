@@ -76,15 +76,15 @@ export function Progress({ value, total, color = '#E8174A', track = 'rgba(255,25
 }
 
 /* ── Asosiy tugma ─────────────────────────── */
-export function Button({ children, variant = 'primary', onClick, full }: { children: React.ReactNode; variant?: 'primary' | 'soft' | 'ghost'; onClick?: () => void; full?: boolean }) {
+export function Button({ children, variant = 'primary', onClick, full, disabled }: { children: React.ReactNode; variant?: 'primary' | 'soft' | 'ghost'; onClick?: () => void; full?: boolean; disabled?: boolean }) {
   const cls = {
     primary: 'bg-brand text-white shadow-[0_10px_22px_rgba(232,23,74,.30)]',
     soft: 'bg-brand-soft text-brand',
     ghost: 'bg-white text-ink shadow-soft'
   }[variant];
   return (
-    <motion.button whileTap={tap} onClick={onClick}
-      className={`h-[52px] rounded-[18px] px-6 text-[16px] font-extrabold ${cls} ${full ? 'w-full' : ''}`}>
+    <motion.button whileTap={tap} onClick={onClick} disabled={disabled}
+      className={`h-[52px] rounded-[18px] px-6 text-[16px] font-extrabold disabled:opacity-50 ${cls} ${full ? 'w-full' : ''}`}>
       {children}
     </motion.button>
   );
