@@ -182,6 +182,7 @@ function Dash({ me, data, go }: { me: Profile; data: Data; go: (k: Key) => void 
         <Stat art="school" n={data.groups.length} label="Guruh" /><Stat art="boy" n={data.children.length} label="Bola" />
         <Stat art="heart" n={parents} label="Ota-ona logini" /><Stat art="teacher" n={staff} label="Xodim" />
       </div>
+      {boss && <PendingPasswords data={data} />}
       {boss ? (
         <Card>
           <H2>Boshlash uchun</H2>
@@ -209,6 +210,48 @@ function Dash({ me, data, go }: { me: Profile; data: Data; go: (k: Key) => void 
         </Card>
       )}
     </div>
+  );
+}
+
+/** Ro'yxatdan baza orqali yaratilgan, hali paroli berilmagan akkauntlar: bir tugma bilan hammasiga parol */
+function PendingPasswords({ data }: { data: Data }) {
+  const { people, children, groups, reload } = data;
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(0);
+  const [creds, setCreds] = useState<Cred[] | null>(null);
+  const pending = people.filter((p) => p.pass_issued === false && p.role !== 'rahbar');
+  const gname = (id: string | null) => groups.find((x) => x.id === id)?.name ?? '';
+  if (!pending.length && !creds) return null;
+  const run = async () => {
+    setBusy(true); setDone(0);
+    const out: Cred[] = []; const bad: string[] = [];
+    const order = [...pending].sort((a, b) => (a.role === b.role ? 0 : a.role === 'tarbiyachi' ? -1 : 1));
+    for (const p of order) {
+      const pass = tempPassword();
+      const { error } = await db().rpc('admin_set_password', { p_user: p.id, p_password: pass });
+      if (error) bad.push(`${p.full_name}: ${errText(error)}`);
+      else if (p.role === 'tarbiyachi') out.push({ name: p.full_name, who: `Tarbiyachi${p.group_id ? ` · ${gname(p.group_id)}` : ''}`, login: p.login, pass });
+      else {
+        const kids = children.filter((c) => c.parent_id === p.id);
+        out.push({ name: p.full_name, who: kids.length ? kids.map((c) => `${c.full_name}${c.group_id ? ` · ${gname(c.group_id)}` : ''}`).join(', ') : 'Ota-ona', login: p.login, pass });
+      }
+      setDone((n) => n + 1);
+    }
+    setBusy(false);
+    if (bad.length) toast(`${bad.length} ta akkauntga parol berilmadi, qayta bosing`);
+    setCreds(out); reload();
+  };
+  return (
+    <>
+      {pending.length > 0 && (
+        <Card>
+          <H2>Parollarni yaratish</H2>
+          <p className="text-[14px] font-bold leading-relaxed text-mute">{pending.length} ta akkaunt (ota-onalar va tarbiyachilar) ro‘yxatdan yaratildi, lekin hali paroli yo‘q. Tugmani bossangiz, hammasiga parol shu yerda yaratiladi va Excel’ga yuklab olasiz. Parollarni faqat siz ko‘rasiz.</p>
+          <div className="mt-3"><Btn onClick={run} disabled={busy}><KeyRound size={16} />{busy ? `Yaratilmoqda… ${done}/${pending.length}` : `${pending.length} ta akkauntga parol yaratish`}</Btn></div>
+        </Card>
+      )}
+      {creds && <Creds list={creds} onClose={() => setCreds(null)} />}
+    </>
   );
 }
 
@@ -323,7 +366,7 @@ function Kids({ data }: { data: Data }) {
       <Card>
         <H2 right={<div className="flex flex-wrap gap-2">
           {g !== 'all' && g !== 'none' && !count(g) && <Btn small variant="ghost" onClick={() => delGroup(g)}><Trash2 size={15} />Guruhni o‘chirish</Btn>}
-          <Btn small variant="soft" onClick={() => setBulk(true)} disabled={!groups.length}><Users size={15} />Ro‘yxatni joylash</Btn>
+          <Btn small variant="soft" onClick={() => setBulk(true)}><Users size={15} />Ro‘yxatni joylash</Btn>
           <Btn small onClick={() => setAdding(true)} disabled={!groups.length}><UserPlus size={15} />Bola qo‘shish</Btn>
         </div>}>{g === 'all' ? 'Barcha bolalar' : g === 'none' ? 'Guruhsiz' : gname(g)}</H2>
         {!groups.length && <p className="mb-3 rounded-[14px] bg-bg p-3 text-[13.5px] font-bold text-mute">Avval “+ Guruh” tugmasi bilan guruh qo‘shing.</p>}

@@ -17,7 +17,7 @@ export function sb(kind: 'parent' | 'admin'): SupabaseClient {
 export const loginEmail = (login: string) => `${login.trim().toLowerCase()}@ideal-bolajon.local`;
 
 export type Role = 'rahbar' | 'tarbiyachi' | 'ota-ona';
-export type Profile = { id: string; login: string; full_name: string; role: Role; phone: string | null; group_id: string | null; active: boolean };
+export type Profile = { id: string; login: string; full_name: string; role: Role; phone: string | null; group_id: string | null; active: boolean; pass_issued?: boolean };
 export type Group = { id: string; name: string; age: string | null };
 export type Child = { id: string; full_name: string; birth_date: string | null; group_id: string | null; parent_id: string | null; art: string | null };
 
