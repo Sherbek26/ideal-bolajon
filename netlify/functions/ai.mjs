@@ -1,8 +1,15 @@
-/* AI yordamchi: ota-onalar savoliga Google Gemini (bepul tarif) orqali javob beradi.
-   Kalit faqat Netlify sozlamasida turadi: GEMINI_API_KEY (kodga va GitHub'ga yozilmaydi).
-   Kalit bo'lmasa yoki limit tugasa, ilova tayyor javoblarga qaytadi. */
+/* AI yordamchi: ota-onalar savoliga Google Gemini orqali javob beradi.
+   Kalit kodda yo'q. Netlify AI Gateway GEMINI_API_KEY va GOOGLE_GEMINI_BASE_URL ni o'zi beradi
+   va bepul tarifdagi oylik kreditdan sarflaydi. Kreditlar tugab sayt to'xtamasligi uchun
+   kunlik va oylik savollar soni cheklangan (AI_DAILY_LIMIT, AI_MONTHLY_LIMIT).
+   Kalit bo'lmasa, cheklov tugasa yoki xato bo'lsa, ilova tayyor javoblarga qaytadi. */
 
-const MODELS = (process.env.GEMINI_MODEL || 'gemini-3.8-flash,gemini-2.5-flash').split(',').map((s) => s.trim()).filter(Boolean);
+import { getStore } from '@netlify/blobs';
+
+const DAILY = Number(process.env.AI_DAILY_LIMIT || 25);
+const MONTHLY = Number(process.env.AI_MONTHLY_LIMIT || 500);
+
+const MODELS = (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite,gemini-flash-lite-latest').split(',').map((s) => s.trim()).filter(Boolean);
 
 const SYSTEM = `Sen "Ideal Bolajon" bog'chasi ilovasidagi ota-onalar uchun yordamchisan.
 Faqat o'zbek tilida (lotin yozuvida), sodda, iliq va hurmat bilan javob ber. Ota-onaga "siz" deb murojaat qil.
@@ -31,26 +38,41 @@ export default async (req) => {
     .map((m) => ({ role: m.me ? 'user' : 'model', parts: [{ text: m.t.slice(0, 1200) }] }));
   const contents = [...history, { role: 'user', parts: [{ text: q }] }];
 
+  // Kunlik va oylik cheklov (Toshkent vaqti bo'yicha)
+  let store, dayKey, monKey, day = 0, mon = 0;
+  try {
+    store = getStore({ name: 'ai-usage', consistency: 'strong' });
+    const now = new Date(Date.now() + 5 * 3600 * 1000).toISOString();
+    dayKey = 'd-' + now.slice(0, 10); monKey = 'm-' + now.slice(0, 7);
+    day = Number(await store.get(dayKey)) || 0;
+    mon = Number(await store.get(monKey)) || 0;
+    if (day >= DAILY || mon >= MONTHLY) return json({ error: 'limit' }, 429);
+  } catch (e) { console.log('blobs', String(e)); return json({ error: 'limit_store' }, 503); }
+
+  const base = (process.env.GOOGLE_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/+$/, '');
   const start = Date.now();
   for (const model of MODELS) {
     const left = 9500 - (Date.now() - start);
     if (left < 1500) break;
     const thinking = /^gemini-2\./.test(model) ? { thinkingBudget: 0 } : { thinkingLevel: 'low' };
     try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      const r = await fetch(`${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM }] },
           contents,
-          generationConfig: { temperature: 0.4, maxOutputTokens: 900, thinkingConfig: thinking }
+          generationConfig: { temperature: 0.4, maxOutputTokens: 700, thinkingConfig: thinking }
         }),
         signal: AbortSignal.timeout(left)
       });
       if (!r.ok) { console.log('gemini', model, r.status); continue; }
       const d = await r.json();
       const text = (d?.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('').trim();
-      if (text) return json({ a: text, model });
+      if (text) {
+        if (store) { try { await store.set(dayKey, String(day + 1)); await store.set(monKey, String(mon + 1)); } catch {} }
+        return json({ a: text, model });
+      }
     } catch (e) { console.log('gemini', model, String(e)); }
   }
   return json({ error: 'unavailable' }, 502);
