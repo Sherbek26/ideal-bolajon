@@ -10,7 +10,8 @@
   GITHUB_PAGES = "1"
   PAGES_BASE_PATH = ""
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
-  NEXT_PUBLIC_SUPABASE_URL = "https://ubbdwuwblrizktoqhkrt.supabase.co"
+  # Baza Netlify orqali ulanadi (pastdagi /sb/ qoidasi): ba'zi internet tarmoqlarida supabase.co ochilmaydi
+  NEXT_PUBLIC_SUPABASE_URL = "https://ideal-bolajon.netlify.app/sb"
   # Ochiq (publishable) kalit: brauzer uchun mo'ljallangan, himoyani bazadagi RLS qoidalari beradi
   NEXT_PUBLIC_SUPABASE_KEY = "sb_publishable_h_XrgTdA3B8X6DqATBB4ow_wwzlYaU_"
   NEXT_PUBLIC_REELS_URL = "https://sherbek26.github.io/ideal-bolajon/reels.json"
@@ -25,3 +26,10 @@
   for = "/emoji/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+
+# Baza so'rovlarini Netlify o'zi Supabase'ga uzatadi: brauzer faqat netlify.app bilan gaplashadi
+[[redirects]]
+  from = "/sb/*"
+  to = "https://ubbdwuwblrizktoqhkrt.supabase.co/:splat"
+  status = 200
+  force = true

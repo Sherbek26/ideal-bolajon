@@ -48,16 +48,18 @@ export function Reels() {
           if (vids.length) break;
         } catch { /* tarmoq yo'q, keyingisini sinaymiz */ }
       }
-      if (LIVE) {
-        // Xodimlar yashirgan videolar darhol chiqmaydi, qo'shganlari darhol chiqadi
-        const { data } = await sb('parent').from('reels_videos').select('video_id,title,channel,lang,kind');
+      if (LIVE) try {
+        // Xodimlar yashirgan videolar darhol chiqmaydi, qo'shganlari darhol chiqadi.
+        // Baza javob bermasa, videolar baribir ko'rinadi (8 soniyadan keyin kutmaymiz)
+        const q = sb('parent').from('reels_videos').select('video_id,title,channel,lang,kind').abortSignal(AbortSignal.timeout(8000));
+        const { data } = await q;
         if (data) {
           const hide = new Set(data.filter((d) => d.kind === 'hide').map((d) => d.video_id));
           const have = new Set(vids.map((v) => v.id));
           vids = vids.filter((v) => !hide.has(v.id));
           for (const d of data) if (d.kind === 'pin' && !have.has(d.video_id)) vids.push({ id: d.video_id, title: d.title || 'Video', channel: d.channel || 'Ideal Bolajon', lang: d.lang || 'uz', short: false, pinned: true });
         }
-      }
+      } catch { /* baza ochilmadi: umumiy ro'yxat yetarli */ }
       if (!off) setAll(dailyOrder(vids));
     })();
     return () => { off = true; };
