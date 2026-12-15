@@ -1,0 +1,27 @@
+# Netlify: ideal-bolajon.netlify.app
+# Statik sayt (out/), manzil ildizda. Reels ro'yxati har kuni GitHub Pages'da yangilanadi,
+# shuning uchun Netlify har kuni qayta qurilmaydi (bepul tarifdagi kreditlarni tejaydi).
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "20"
+  GITHUB_PAGES = "1"
+  PAGES_BASE_PATH = ""
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+  NEXT_PUBLIC_SUPABASE_URL = "https://ubbdwuwblrizktoqhkrt.supabase.co"
+  # Ochiq (publishable) kalit: brauzer uchun mo'ljallangan, himoyani bazadagi RLS qoidalari beradi
+  NEXT_PUBLIC_SUPABASE_KEY = "sb_publishable_h_XrgTdA3B8X6DqATBB4ow_wwzlYaU_"
+  NEXT_PUBLIC_REELS_URL = "https://sherbek26.github.io/ideal-bolajon/reels.json"
+
+# Brauzer fayllarni uzoq saqlasin: trafik va kreditlar kamroq ketadi
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/emoji/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

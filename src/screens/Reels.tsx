@@ -38,7 +38,16 @@ export function Reels() {
     let off = false;
     (async () => {
       let vids: Video[] = [];
-      try { const r = await fetch(`${ASSET_BASE}reels.json?d=${today()}`); vids = (await r.json()).videos ?? []; } catch { /* tarmoq yo'q */ }
+      // Videolar ro'yxati har kuni GitHub'da yangilanadi; boshqa manzildagi sayt ham o'sha ro'yxatni oladi
+      const sources = [process.env.NEXT_PUBLIC_REELS_URL, `${ASSET_BASE}reels.json`].filter(Boolean) as string[];
+      for (const src of sources) {
+        try {
+          const r = await fetch(`${src}?d=${today()}`);
+          if (!r.ok) continue;
+          vids = (await r.json()).videos ?? [];
+          if (vids.length) break;
+        } catch { /* tarmoq yo'q, keyingisini sinaymiz */ }
+      }
       if (LIVE) {
         // Xodimlar yashirgan videolar darhol chiqmaydi, qo'shganlari darhol chiqadi
         const { data } = await sb('parent').from('reels_videos').select('video_id,title,channel,lang,kind');
