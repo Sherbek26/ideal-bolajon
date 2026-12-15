@@ -11,15 +11,15 @@ const UA = { 'user-agent': 'Mozilla/5.0 (IdealBolajon reels builder)', 'accept-l
 const BAD = /(\blive\b|стрим|прямой эфир|трансляц|\bstream|trailer|трейлер|teaser|тизер|реклама|\bad\b|giveaway|розыгрыш|horror|ужас|scary)/i;
 const PER_CHANNEL = 12;
 
-async function get(url, ms = 15000) {
+async function get(url, ms = 15000, extra = {}) {
   const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
-  try { const r = await fetch(url, { headers: UA, signal: c.signal }); return r; } finally { clearTimeout(t); }
+  try { const r = await fetch(url, { headers: { ...UA, ...extra }, signal: c.signal }); return r; } finally { clearTimeout(t); }
 }
 
 async function db(table, query) {
   if (!SB_URL || !SB_KEY) return [];
   try {
-    const r = await get(`${SB_URL}/rest/v1/${table}?${query}`, 15000);
+    const r = await get(`${SB_URL}/rest/v1/${table}?${query}`, 15000, { apikey: SB_KEY });
     if (!r.ok) { console.log(`DB ${table}: ${r.status}`); return []; }
     return await r.json();
   } catch (e) { console.log(`DB ${table}: ${e.message}`); return []; }

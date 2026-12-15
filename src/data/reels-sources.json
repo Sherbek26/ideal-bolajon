@@ -2,12 +2,11 @@
   "_note": "Faqat bolalar uchun rasmiy kanallar. expect: RSS sarlavhasida bo'lishi shart bo'lgan so'z (noto'g'ri kanal tushib qolmasligi uchun).",
   "channels": [
     { "channel": "UCRv76wLBC73jiP7LX4C3l8Q", "name": "Маша и Медведь", "lang": "ru", "expect": "Маша" },
-    { "channel": "UC5A-Wp9ujcr5g9sYagAafEA", "name": "Смешарики", "lang": "ru", "expect": "Смешарики" },
+    { "channel": "UC5A-Wp9ujcr5g9sYagAafEA", "name": "Смешарики", "lang": "ru", "expect": "Smeshariki" },
     { "channel": "UCs_uv3QyUIQjBoL1Ij5BdlQ", "name": "Фиксики", "lang": "ru", "expect": "Фиксики" },
     { "channel": "@tri_kota", "name": "Три кота", "lang": "ru", "expect": "Три кота" },
     { "channel": "UCLsooMJoIpl_7ux2jvdPB-Q", "name": "Super Simple Songs", "lang": "en", "expect": "Super Simple" },
     { "channel": "UCPlwvN0w4qFSP1FllALB92w", "name": "Numberblocks", "lang": "en", "expect": "Numberblocks" },
-    { "channel": "@Alphablocks", "name": "Alphablocks", "lang": "en", "expect": "Alphablocks" },
     { "channel": "@PeppaPigOfficial", "name": "Peppa Pig", "lang": "en", "expect": "Peppa" },
     { "channel": "@SesameStreet", "name": "Sesame Street", "lang": "en", "expect": "Sesame" }
   ],
