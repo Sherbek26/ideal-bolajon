@@ -1,7 +1,8 @@
 'use client';
 import { motion } from 'framer-motion';
 import { Baby, CalendarCheck, CreditCard, Images, LayoutGrid, Megaphone, MessageCircle, NotebookPen, Soup, Users, HeartPulse, Lock } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { initTelegram } from '@/lib/tg';
 import { Emoji3D } from '@/components/Emoji3D';
 import { staffUsers, type Role } from '@/lib/adminDemo';
 import { Btn, Field, inputCls } from './kit';
@@ -27,6 +28,7 @@ const SECTIONS: { key: SectionKey; label: string; icon: typeof LayoutGrid; only?
 
 export function AdminApp() {
   const [demo, setDemo] = useState(!LIVE);
+  useEffect(() => { initTelegram(); }, []);
   if (!demo) return <LiveAdmin onDemo={() => setDemo(true)} />;
   return <DemoAdmin onReal={LIVE ? () => setDemo(false) : undefined} />;
 }

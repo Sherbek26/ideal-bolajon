@@ -3,6 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { LogOut, ShieldCheck, type LucideIcon } from 'lucide-react';
 import { Emoji3D } from '@/components/Emoji3D';
 import { Toaster } from './kit';
+import { useEffect, useState } from 'react';
+import { initTelegram, syncBackButton, whenTelegram } from '@/lib/tg';
 
 export type NavItem<K extends string> = { key: K; label: string; icon: LucideIcon };
 type Me = { name: string; role: string; art: string };
@@ -11,6 +13,14 @@ type Me = { name: string; role: string; art: string };
 export function AdminShell<K extends string>({ me, badge, list, cur, onSelect, onOut, banner, children }: {
   me: Me; badge: string; list: NavItem<K>[]; cur: NavItem<K>; onSelect: (k: K) => void; onOut: () => void; banner?: React.ReactNode; children: React.ReactNode;
 }) {
+  // Telegram ichida: tepadagi "orqaga" tugmasi bosh bo'limga qaytaradi
+  const [tgReady, setTgReady] = useState(false);
+  useEffect(() => { initTelegram(); whenTelegram(() => setTgReady(true)); }, []);
+  const home = list[0]?.key;
+  useEffect(() => {
+    if (!tgReady || !home) return;
+    return syncBackButton(cur.key !== home, () => onSelect(home));
+  }, [tgReady, cur.key, home]);
   return (
     <div className="min-h-[100dvh] bg-bg lg:flex">
       <aside className="sticky top-0 hidden h-[100dvh] w-[264px] shrink-0 flex-col border-r border-white bg-white/70 p-4 backdrop-blur-xl lg:flex">

@@ -34,13 +34,13 @@ export function tg(): WebApp | null {
   return w && w.initData !== undefined && w.platform !== 'unknown' ? w : null;
 }
 
-/** Skript yuklanguncha kutadi (ko'pi bilan 6 soniya) */
+/** Skript yuklanguncha kutadi (ko'pi bilan 20 soniya) */
 export function whenTelegram(cb: (w: WebApp) => void) {
   if (!inTelegram()) return;
   let n = 0;
   const t = setInterval(() => {
     const w = tg();
-    if (w || ++n > 60) { clearInterval(t); if (w) cb(w); }
+    if (w || ++n > 200) { clearInterval(t); if (w) cb(w); }
   }, 100);
 }
 
