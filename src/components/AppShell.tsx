@@ -25,6 +25,7 @@ import { Assistant } from '@/screens/Assistant';
 import { ParentLogin } from '@/screens/ParentLogin';
 import { useStore } from '@/lib/store';
 import { startLive, useLive } from '@/lib/live';
+import { initTelegram, syncBackButton, whenTelegram } from '@/lib/tg';
 
 const slide = {
   initial: { x: '100%' },
@@ -67,7 +68,7 @@ function renderPage(key: string, { go, back }: Nav) {
 export function AppShell() {
   const demoIn = useStore((s) => s.parentIn);
   const live = useLive();
-  useEffect(() => { startLive(); }, []);
+  useEffect(() => { startLive(); initTelegram(); }, []);
   if (live.status === 'loading' && !demoIn) return <PhoneFrame><div className="grid h-full place-items-center"><span className="h-10 w-10 animate-spin rounded-full border-4 border-brand-soft border-t-brand" /></div></PhoneFrame>;
   if (!(demoIn || live.status === 'in')) return <PhoneFrame><div className="no-scrollbar h-full overflow-y-auto"><ParentLogin /></div></PhoneFrame>;
   return <SignedIn />;
@@ -96,6 +97,15 @@ function SignedIn() {
   const go = (p: string) => setStack((s) => [...s, p]);
   const back = () => setStack((s) => s.slice(0, -1));
   const nav = { go, back };
+
+  // Telegram ichida: tepadagi "orqaga" tugmasi ichki sahifani yopadi, boshqa tabda bo'lsa bosh sahifaga qaytaradi
+  const [tgReady, setTgReady] = useState(false);
+  useEffect(() => { whenTelegram(() => setTgReady(true)); }, []);
+  useEffect(() => {
+    if (!tgReady) return;
+    const canBack = stack.length > 0 || tab !== 'home';
+    return syncBackButton(canBack, () => { if (stack.length) back(); else setTab('home'); });
+  }, [tgReady, stack.length, tab]);
 
   const tabView = tab === 'home' ? <Home open={go} /> : tab === 'profile' ? <Profile go={go} />
     : tab === 'library' ? <Library go={go} /> : tab === 'reels' ? <Reels /> : <Assistant />;

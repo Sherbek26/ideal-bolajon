@@ -1,12 +1,13 @@
 'use client';
 import { motion } from 'framer-motion';
 import { Eye, EyeOff, Lock, User } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Emoji3D } from '@/components/Emoji3D';
 import { Button } from '@/components/ui';
 import { setState } from '@/lib/store';
 import { LIVE } from '@/lib/supa';
 import { parentSignIn, useLive } from '@/lib/live';
+import { tgUser, whenTelegram } from '@/lib/tg';
 
 /** Ota-onalar kirishi: login va parolni bog'cha rahbari beradi (email va SMS shart emas) */
 export function ParentLogin() {
@@ -16,6 +17,9 @@ export function ParentLogin() {
   const { msg } = useLive();
   const [err, setErr] = useState(msg);
   const [busy, setBusy] = useState(false);
+  // Telegram ichida ochilsa, ota-onani ismi bilan kutib oladi (faqat salomlashish uchun)
+  const [tgName, setTgName] = useState('');
+  useEffect(() => { whenTelegram(() => setTgName(tgUser()?.first_name ?? '')); }, []);
   const enter = () => setState((s) => ({ ...s, parentIn: true }));
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,7 +42,7 @@ export function ParentLogin() {
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="relative flex flex-col items-center pt-6 text-center">
         <motion.div animate={{ y: [0, -10, 0], rotate: [0, -4, 0] }} transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}><Emoji3D name="teddy" size={132} /></motion.div>
         <h1 className="mt-3 text-[30px] font-extrabold leading-tight">Ideal Bolajon</h1>
-        <p className="mt-1 text-[15px] font-bold text-ink/60">Farzandingizning bog‘chadagi kuni bir joyda</p>
+        <p className="mt-1 text-[15px] font-bold text-ink/60">{tgName ? `Assalomu alaykum, ${tgName}! ` : ''}Farzandingizning bog‘chadagi kuni bir joyda</p>
       </motion.div>
       <motion.form onSubmit={submit} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} className="relative mt-8 flex flex-col gap-3">
         <label className={box}><User size={20} className="text-mute" />

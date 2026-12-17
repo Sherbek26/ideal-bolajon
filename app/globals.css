@@ -9,3 +9,8 @@ body { color: #2B2233; font-family: Nunito, ui-rounded, system-ui, sans-serif; f
 .no-scrollbar { scrollbar-width: none; }
 .emoji3d { filter: drop-shadow(0 10px 14px rgba(150, 80, 130, .22)); user-select: none; -webkit-user-drag: none; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Telegram Mini App ichida: fon ilova rangida, ekran balandligi Telegram oynasiga teng */
+html.tg, html.tg body { background: #FBF5FA; overscroll-behavior: none; }
+html.tg #phone { height: var(--tg-viewport-stable-height, 100dvh); }
+html.tg .min-h-\[100dvh\] { min-height: var(--tg-viewport-stable-height, 100dvh); }
