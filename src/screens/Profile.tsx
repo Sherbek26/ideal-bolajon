@@ -178,27 +178,42 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
 }
 
 export function Feedback({ onBack }: { onBack: () => void }) {
+  const live = useIsLive();
   const [sent, setSent] = useState(false);
   const [kind, setKind] = useState('Taklif');
+  const [body, setBody] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault(); const t = body.trim(); if (!t || busy) return;
+    if (!live) { setSent(true); setBody(''); return; }
+    setBusy(true); setErr('');
+    const { error } = await sb('parent').from('feedback').insert({ kind, body: t.slice(0, 2000), child_id: liveKid.id ?? null });
+    setBusy(false);
+    if (error) { setErr('Yuborib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.'); return; }
+    setSent(true); setBody('');
+  };
   return (
     <Screen title="Shikoyat va takliflar" onBack={onBack}>
       {sent ? (
         <Item className="flex flex-col items-center rounded-[28px] bg-white px-6 py-10 text-center shadow-soft">
           <Emoji3D name="envelope" size={110} />
           <div className="mt-3 text-[19px] font-extrabold">Rahmat, xabaringiz yuborildi</div>
-          <p className="mt-1 text-[14.5px] font-semibold text-mute">Ma&apos;muriyat 1 ish kuni ichida javob beradi.</p>
+          <p className="mt-1 text-[14.5px] font-semibold text-mute">Xabaringizni faqat bog‘cha rahbari o‘qiydi.</p>
           <div className="mt-5"><Button variant="soft" onClick={() => setSent(false)}>Yana yozish</Button></div>
         </Item>
       ) : (
         <Item>
-          <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="flex flex-col gap-4 rounded-[28px] bg-white p-4 shadow-soft">
+          <form onSubmit={submit} className="flex flex-col gap-4 rounded-[28px] bg-white p-4 shadow-soft">
             <div className="flex gap-2">
               {['Taklif', 'Shikoyat', 'Rahmat'].map((k) => (
                 <button type="button" key={k} onClick={() => setKind(k)} className={`flex-1 rounded-full py-2.5 text-[14px] font-extrabold ${kind === k ? 'bg-brand text-white' : 'bg-bg'}`}>{k}</button>
               ))}
             </div>
-            <textarea required rows={5} placeholder="Fikringizni yozing…" className="w-full resize-none rounded-[16px] bg-bg px-4 py-3 text-[16px] font-semibold outline-none placeholder:text-mute focus:ring-2 focus:ring-brand/40" />
-            <Button full>Yuborish</Button>
+            <p className="-mt-1 text-[12.5px] font-bold text-mute">Buni faqat bog‘cha rahbari ko‘radi, tarbiyachilar ko‘rmaydi.</p>
+            <textarea required rows={5} value={body} onChange={(e) => setBody(e.target.value)} maxLength={2000} placeholder="Fikringizni yozing…" className="w-full resize-none rounded-[16px] bg-bg px-4 py-3 text-[16px] font-semibold outline-none placeholder:text-mute focus:ring-2 focus:ring-brand/40" />
+            {err && <p className="text-[13px] font-bold text-brand">{err}</p>}
+            <Button full disabled={busy}>{busy ? 'Yuborilmoqda…' : 'Yuborish'}</Button>
           </form>
         </Item>
       )}

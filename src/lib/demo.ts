@@ -24,16 +24,15 @@ const baseDay: Slot[] = [
   { from: '08:45', to: '09:15', title: 'Nonushta', kind: 'meal' },
   { from: '09:20', to: '09:50', title: 'Nutq o’stirish', kind: 'lesson', note: 'Tovushlar va so’z boyligi' },
   { from: '09:55', to: '10:25', title: 'Nimaga?', kind: 'lesson', note: 'Atrofimizdagi olam' },
-  { from: '10:25', to: '10:40', title: 'Ikkinchi nonushta', kind: 'meal' },
+  { from: '10:25', to: '10:40', title: 'Lanch', kind: 'meal' },
   { from: '10:40', to: '11:10', title: 'Ingliz tili', kind: 'lesson', note: 'Colors and shapes' },
   { from: '11:15', to: '11:45', title: 'Loydan yasash', kind: 'lesson', note: 'Plastilin bilan ijod' },
   { from: '11:50', to: '12:30', title: 'Sayr', kind: 'lesson', note: 'Ochiq havoda o’yinlar' },
   { from: '12:30', to: '13:10', title: 'Tushlik', kind: 'meal' },
   { from: '13:10', to: '15:00', title: 'Uyqu', kind: 'rest' },
-  { from: '15:20', to: '15:45', title: 'Peshin choyi', kind: 'meal' },
+  { from: '15:20', to: '15:45', title: 'Kechki choy', kind: 'meal' },
   { from: '15:50', to: '16:20', title: 'Matematika', kind: 'lesson', note: 'Sanash va shakllar' },
-  { from: '16:50', to: '17:20', title: 'Kechki ovqat', kind: 'meal' },
-  { from: '17:20', to: '18:30', title: 'Erkin o’yin, uyga ketish', kind: 'lesson' }
+  { from: '16:25', to: '18:30', title: 'Erkin o’yin, uyga ketish', kind: 'lesson' }
 ];
 // Kunlarga qarab ba'zi mashg'ulotlar almashadi (1 = dushanba ... 6 = shanba)
 const swaps: Record<number, Record<string, [string, string]>> = {
@@ -50,8 +49,8 @@ export function scheduleFor(d: Date): Slot[] {
 
 /* ── Menyu (2 haftalik aylanma) ──────────── */
 export type Meal = { key: string; title: string; dish: string; parts: string; art: string };
-const mealArt = ['bowl', 'apple', 'soup', 'cookie', 'plate'];
-const mealTitles = ['Nonushta', 'Lanch', 'Tushlik', 'Peshin choyi', 'Kechki ovqat'];
+const mealArt = ['bowl', 'apple', 'soup', 'cookie'];
+const mealTitles = ['Nonushta', 'Lanch', 'Tushlik', 'Kechki choy'];
 const menus: Record<string, string[][]> = {
   '1': [
     ['Sutli guruch bo’tqasi', 'Olma', 'Mastava', 'Kefir, pechenye', 'Tovuqli palov'],
@@ -77,7 +76,7 @@ const parts: Record<string, string> = {
 };
 export function menuFor(d: Date, week: number): Meal[] {
   const row = menus[String(week)][Math.max(0, d.getDay() - 1) % 6];
-  return row.map((dish, i) => ({ key: mealTitles[i], title: mealTitles[i], dish, parts: parts[dish] || 'mavsumiy mahsulotlar', art: mealArt[i] }));
+  return row.slice(0, 4).map((dish, i) => ({ key: mealTitles[i], title: mealTitles[i], dish, parts: parts[dish] || 'mavsumiy mahsulotlar', art: mealArt[i] }));
 }
 
 /* ── Albom ──────────────────────────────── */
@@ -136,12 +135,12 @@ export const events: EventItem[] = [
 
 /* ── To'lov ─────────────────────────────── */
 export const payment = {
-  amount: '1 850 000', month: `${OYLAR[today.getMonth()][0].toUpperCase()}${OYLAR[today.getMonth()].slice(1)}`,
+  amount: '500 000', month: `${OYLAR[today.getMonth()][0].toUpperCase()}${OYLAR[today.getMonth()].slice(1)}`,
   due: dmy(payDue), dueDate: payDue, daysLeft: 1,
   history: [
-    { month: 'Noyabr 2026', amount: '1 850 000', paid: '05.11.2026', via: 'Click' },
-    { month: 'Oktabr 2026', amount: '1 850 000', paid: '03.10.2026', via: 'Payme' },
-    { month: 'Sentabr 2026', amount: '1 850 000', paid: '02.09.2026', via: 'Naqd' },
+    { month: 'Noyabr 2026', amount: '500 000', paid: '05.11.2026', via: 'Click' },
+    { month: 'Oktabr 2026', amount: '500 000', paid: '03.10.2026', via: 'Payme' },
+    { month: 'Sentabr 2026', amount: '500 000', paid: '02.09.2026', via: 'Naqd' },
     { month: 'May 2026', amount: '1 700 000', paid: '06.05.2026', via: 'Click' }
   ]
 };

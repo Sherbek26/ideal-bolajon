@@ -117,3 +117,57 @@ export const ago = (iso: string) => {
   if (s < 60) return 'Hozirgina'; if (s < 3600) return `${Math.floor(s / 60)} daqiqa oldin`; if (s < 86400) return `${Math.floor(s / 3600)} soat oldin`;
   const d = new Date(iso); return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
 };
+
+/* ── Bildirishnomalar: bog'chadan kelgan hamma yangiliklar bir joyda ── */
+export type LiveNote = { id: string; title: string; text: string; at: string; art: string; go?: string };
+const REQ_NAME: Record<string, string> = { absent: 'Bola kelmaydi', early: 'Erta olib ketish', 'other-person': 'Boshqa odam olib ketadi', food: 'Ovqat bo‘yicha', other: 'Iltimos' };
+export async function loadNotes(): Promise<LiveNote[]> {
+  const kid = liveKid.id;
+  const [msgs, reqs, posts, photos, meals, pays] = await Promise.all([
+    kid ? db().from('messages').select('id, body, created_at, sender_id, sender:profiles(full_name)').eq('child_id', kid).order('created_at', { ascending: false }).limit(40) : null,
+    kid ? db().from('requests').select('id, type, status, reply, created_at, answered_at').eq('child_id', kid).neq('status', 'pending').order('created_at', { ascending: false }).limit(20) : null,
+    db().from('posts').select('id, title, body, tag, created_at').order('created_at', { ascending: false }).limit(30),
+    db().from('photos').select('id, caption, created_at').order('created_at', { ascending: false }).limit(200),
+    db().from('meal_photos').select('id, meal, day, created_at').order('created_at', { ascending: false }).limit(60),
+    kid ? db().from('payments').select('id, month, amount, paid').eq('child_id', kid).eq('paid', false).gt('amount', 0) : null
+  ]);
+  const out: LiveNote[] = [];
+  for (const m of (msgs?.data ?? []) as unknown as { id: string; body: string; created_at: string; sender_id: string; sender: { full_name: string } | null }[])
+    if (m.sender_id !== liveKid.parentId) out.push({ id: `m-${m.id}`, title: `${m.sender?.full_name ?? 'Tarbiyachi'} xabar yozdi`, text: m.body, at: m.created_at, art: 'chat', go: 'chat' });
+  for (const r of (reqs?.data ?? []) as { id: string; type: string; status: string; reply: string | null; created_at: string; answered_at: string | null }[])
+    out.push({ id: `r-${r.id}`, title: `${REQ_NAME[r.type] ?? 'Iltimos'}: ${r.status === 'accepted' ? 'qabul qilindi' : 'rad etildi'}`, text: r.reply || 'Iltimosnomangizga javob berildi', at: r.answered_at ?? r.created_at, art: r.status === 'accepted' ? 'check' : 'memo', go: 'request' });
+  for (const p of (posts.data ?? []) as { id: string; title: string; body: string | null; tag: string | null; created_at: string }[])
+    out.push({ id: `p-${p.id}`, title: `${p.tag ?? 'E’lon'}: ${p.title}`, text: p.body ?? '', at: p.created_at, art: 'megaphone', go: 'events' });
+  const byDay = new Map<string, { n: number; at: string; cap: string }>();
+  for (const p of (photos.data ?? []) as { id: string; caption: string | null; created_at: string }[]) {
+    const d = p.created_at.slice(0, 10); const x = byDay.get(d);
+    if (x) x.n++; else byDay.set(d, { n: 1, at: p.created_at, cap: p.caption ?? '' });
+  }
+  for (const [d, x] of byDay) out.push({ id: `ph-${d}`, title: `Albomga ${x.n} ta rasm qo‘shildi`, text: x.cap || 'Yangi rasmlar', at: x.at, art: 'camera', go: 'album' });
+  const mealDay = new Map<string, { meals: Set<string>; at: string }>();
+  for (const m of (meals.data ?? []) as { id: string; meal: string; day: string; created_at: string }[]) {
+    const x = mealDay.get(m.day); if (x) x.meals.add(m.meal); else mealDay.set(m.day, { meals: new Set([m.meal]), at: m.created_at });
+  }
+  for (const [d, x] of mealDay) out.push({ id: `mp-${d}`, title: 'Oshxonadan yangi rasm', text: [...x.meals].join(', '), at: x.at, art: 'soup', go: 'food' });
+  for (const p of (pays?.data ?? []) as { id: string; month: string; amount: number }[])
+    out.push({ id: `pay-${p.id}`, title: `${monthLabel(p.month.slice(0, 7))} uchun to‘lov`, text: `${som(Number(p.amount))} so‘m, hali to‘lanmagan`, at: `${p.month.slice(0, 7)}-01T08:00:00`, art: 'money', go: 'payment' });
+  return out.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 60);
+}
+
+/** O'qilmaganlar: oxirgi marta ochilgan vaqtni telefonda saqlaymiz */
+const SEEN = (k: string) => `ib-seen-${k}-${liveKid.id ?? ''}`;
+export const seenAt = (k: 'notes' | 'chat') => (typeof localStorage === 'undefined' ? '' : localStorage.getItem(SEEN(k)) ?? '');
+export const markSeen = (k: 'notes' | 'chat') => { try { localStorage.setItem(SEEN(k), new Date().toISOString()); window.dispatchEvent(new Event('ib-seen')); } catch { /* */ } };
+export function useUnread() {
+  const q = useLiveQuery(loadNotes, [], 30);
+  const [, bump] = useState(0);
+  useEffect(() => { const f = () => bump((n) => n + 1); window.addEventListener('ib-seen', f); return () => window.removeEventListener('ib-seen', f); }, []);
+  const notes = q.data ?? [];
+  const sn = seenAt('notes'), sc = seenAt('chat');
+  const norm = (iso: string) => new Date(iso).toISOString();
+  return {
+    live: q.live,
+    notes: notes.filter((n) => !n.id.startsWith('pay-') && norm(n.at) > sn).length + notes.filter((n) => n.id.startsWith('pay-')).length,
+    chat: notes.filter((n) => n.go === 'chat' && norm(n.at) > sc).length
+  };
+}

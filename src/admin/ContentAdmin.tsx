@@ -6,11 +6,15 @@ import { Emoji3D } from '@/components/Emoji3D';
 import { dayKey, loadMealPhotos, MEALS, shrink, type MealPhoto } from '@/lib/meals';
 import { errText, sb } from '@/lib/supa';
 import { Btn, Card, Field, H2, inputCls, Pill, toast } from './kit';
+import { GroupPick, type Scope } from './LiveSections';
 
 const db = () => sb('admin');
 
 /* ── Ovqat rasmlari ───────────────────────── */
-export function MealsAdmin() {
+export function MealsAdmin({ s }: { s: Scope }) {
+  const boss = s.me.role === 'rahbar';
+  const [g, setG] = useState(boss ? '' : (s.me.group_id ?? ''));
+  const gName = (id: string | null) => (id ? s.groups.find((x) => x.id === id)?.name ?? 'Guruh' : 'Hamma guruhlar');
   const [day, setDay] = useState(dayKey(new Date()));
   const [meal, setMeal] = useState<string>(MEALS[0]);
   const [caption, setCaption] = useState('');
@@ -30,7 +34,7 @@ export function MealsAdmin() {
         const path = `meals/${day}/${crypto.randomUUID()}.jpg`;
         const up = await db().storage.from('photos').upload(path, blob, { contentType: 'image/jpeg' });
         if (up.error) throw up.error;
-        const ins = await db().from('meal_photos').insert({ day, meal, path, caption: caption.trim() || null });
+        const ins = await db().from('meal_photos').insert({ day, meal, path, caption: caption.trim() || null, group_id: g || null });
         if (ins.error) { await db().storage.from('photos').remove([path]); throw ins.error; }
       }
       toast('Rasm qo‘shildi, ota-onalar menyuda ko‘radi');
@@ -56,7 +60,10 @@ export function MealsAdmin() {
           <Field label="Taom vaqti">
             <select value={meal} onChange={(e) => setMeal(e.target.value)} className={inputCls}>{MEALS.map((m) => <option key={m}>{m}</option>)}</select>
           </Field>
-          <div className="sm:col-span-2"><Field label="Izoh (ixtiyoriy)"><input value={caption} onChange={(e) => setCaption(e.target.value)} placeholder="Masalan: sutli guruch bo‘tqa" className={inputCls} /></Field></div>
+          <Field label="Qaysi guruh uchun">
+            {boss ? <GroupPick s={s} value={g} onChange={setG} all="Hamma guruhlar" /> : <div className={`${inputCls} flex items-center font-extrabold`}>{gName(g || null)}</div>}
+          </Field>
+          <div><Field label="Izoh (ixtiyoriy)"><input value={caption} onChange={(e) => setCaption(e.target.value)} placeholder="Masalan: sutli guruch bo‘tqa" className={inputCls} /></Field></div>
         </div>
         <input ref={file} type="file" accept="image/*" multiple capture="environment" className="hidden" onChange={(e) => upload(e.target.files)} />
         <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -73,7 +80,7 @@ export function MealsAdmin() {
                 <div key={p.id} className="overflow-hidden rounded-[18px] bg-bg">
                   {p.url ? <img src={p.url} alt="" className="aspect-square w-full object-cover" /> : <div className="aspect-square" />}
                   <div className="flex items-center justify-between gap-2 p-2.5">
-                    <span className="min-w-0"><span className="block text-[13px] font-extrabold">{p.meal}</span>{p.caption && <span className="block truncate text-[12px] font-semibold text-mute">{p.caption}</span>}</span>
+                    <span className="min-w-0"><span className="block text-[13px] font-extrabold">{p.meal}</span><span className="block truncate text-[12px] font-bold text-solid-purple">{gName(p.group_id)}</span>{p.caption && <span className="block truncate text-[12px] font-semibold text-mute">{p.caption}</span>}</span>
                     <button onClick={() => del(p)} aria-label="O‘chirish" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-tint-pink text-brand"><Trash2 size={15} /></button>
                   </div>
                 </div>

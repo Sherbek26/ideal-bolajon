@@ -6,7 +6,7 @@ import { Toaster } from './kit';
 import { useEffect, useState } from 'react';
 import { initTelegram, syncBackButton, whenTelegram } from '@/lib/tg';
 
-export type NavItem<K extends string> = { key: K; label: string; icon: LucideIcon };
+export type NavItem<K extends string> = { key: K; label: string; icon: LucideIcon; badge?: number };
 type Me = { name: string; role: string; art: string };
 
 /** Xodimlar panelining umumiy ko'rinishi: yon menyu (kompyuter), yuqori tablar (telefon) */
@@ -34,7 +34,7 @@ export function AdminShell<K extends string>({ me, badge, list, cur, onSelect, o
             return (
               <button key={s.key} onClick={() => onSelect(s.key)} className={`relative flex h-11 items-center gap-3 rounded-[14px] px-3 text-left text-[14.5px] font-extrabold transition-colors ${on ? 'text-brand' : 'text-ink/75 hover:bg-white'}`}>
                 {on && <motion.span layoutId="adm-nav" className="absolute inset-0 rounded-[14px] bg-brand-soft" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
-                <s.icon size={19} className="relative" /><span className="relative">{s.label}</span>
+                <s.icon size={19} className="relative" /><span className="relative flex-1">{s.label}</span>{!!s.badge && <span className="relative grid h-6 min-w-6 place-items-center rounded-full bg-brand px-1.5 text-[12px] font-black text-white">{s.badge}</span>}
               </button>
             );
           })}
@@ -56,7 +56,7 @@ export function AdminShell<K extends string>({ me, badge, list, cur, onSelect, o
           <div className="no-scrollbar flex gap-1.5 overflow-x-auto px-3 pb-2.5">
             {list.map((s) => (
               <button key={s.key} onClick={() => onSelect(s.key)} className={`flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-[13.5px] font-extrabold ${s.key === cur.key ? 'bg-brand text-white' : 'bg-white text-ink/80 shadow-soft'}`}>
-                <s.icon size={16} />{s.label}
+                <s.icon size={16} />{s.label}{!!s.badge && <span className={`grid h-5 min-w-5 place-items-center rounded-full px-1 text-[11px] font-black ${s.key === cur.key ? 'bg-white text-brand' : 'bg-brand text-white'}`}>{s.badge}</span>}
               </button>
             ))}
           </div>

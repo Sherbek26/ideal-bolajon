@@ -465,7 +465,7 @@ export function Payments() {
             <tbody>{kids.filter((k) => f === 'all' || k.pay === f).map((k) => (
               <tr key={k.id} className="border-t border-[#F3ECF3]">
                 <td className="px-5 py-2.5 text-[14px] font-bold">{k.name}</td><td className="px-2 py-2.5 text-[13.5px] font-semibold text-mute">{k.parent}</td>
-                <td className="px-2 py-2.5 text-[14px] font-extrabold">1 850 000</td><td className="px-2 py-2.5"><Pill tone={tone[k.pay]}>{label[k.pay]}</Pill></td>
+                <td className="px-2 py-2.5 text-[14px] font-extrabold">500 000</td><td className="px-2 py-2.5"><Pill tone={tone[k.pay]}>{label[k.pay]}</Pill></td>
                 <td className="px-3 py-2.5 text-right">{k.pay !== 'paid' && (sent.includes(k.id) ? <Pill tone="gray">Eslatildi</Pill> : <Btn small variant="soft" onClick={() => { setSent((s) => [...s, k.id]); toast(`${k.parent}ga eslatma yuborildi`); }}>Eslatish</Btn>)}</td>
               </tr>
             ))}</tbody>

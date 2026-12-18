@@ -7,36 +7,37 @@ import { Emoji3D } from '@/components/Emoji3D';
 import { item } from '@/components/ui';
 import { chatSeed, notifications, teachers } from '@/lib/demo';
 import { setState, useStore } from '@/lib/store';
-import { ago, loadChat, loadPhotos, loadPosts, sendChat, useIsLive, useLiveQuery } from '@/lib/liveApi';
+import { ago, loadChat, loadNotes, markSeen, seenAt, sendChat, useIsLive, useLiveQuery } from '@/lib/liveApi';
 import { errText } from '@/lib/supa';
 
 const NONE: never[] = [];
-export function Notifications({ onBack }: { onBack: () => void }) {
-  if (useIsLive()) return <LiveNotifications onBack={onBack} />;
+export function Notifications({ onBack, go }: { onBack: () => void; go?: (p: string) => void }) {
+  if (useIsLive()) return <LiveNotifications onBack={onBack} go={go} />;
   return <DemoNotifications onBack={onBack} />;
 }
-function LiveNotifications({ onBack }: { onBack: () => void }) {
-  const { data } = useLiveQuery(async () => {
-    const [posts, photos] = await Promise.all([loadPosts(), loadPhotos()]);
-    const byDay = new Map<string, number>(); for (const p of photos) byDay.set(p.at.slice(0, 10), (byDay.get(p.at.slice(0, 10)) ?? 0) + 1);
-    return [
-      ...posts.map((p) => ({ id: p.id, title: `${p.tag}: ${p.title}`, text: p.text, at: p.at, art: 'megaphone' })),
-      ...[...byDay].map(([d, n]) => ({ id: `ph-${d}`, title: `Albomga ${n} ta rasm qo’shildi`, text: photos.find((p) => p.at.startsWith(d))?.caption || 'Yangi rasmlar', at: photos.find((p) => p.at.startsWith(d))!.at, art: 'camera' }))
-    ].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 40);
-  });
+
+function LiveNotifications({ onBack, go }: { onBack: () => void; go?: (p: string) => void }) {
+  const { data, err } = useLiveQuery(loadNotes, [], 20);
+  const [seen] = useState(() => seenAt('notes'));
+  useEffect(() => { if (data) markSeen('notes'); }, [data]);
   return (
     <Screen title="Bildirishnomalar" onBack={onBack}>
-      {!data ? null : !data.length ? <Empty art="megaphone" title="Hozircha yangilik yo'q" text="Bog'cha e'lon yoki albomga rasm qo'shsa, shu yerda chiqadi." /> : (
+      {err && <p className="mb-2 rounded-[16px] bg-white p-3 text-[13px] font-bold text-brand">{err}</p>}
+      {!data ? null : !data.length ? <Empty art="megaphone" title="Hozircha yangilik yo'q" text="Tarbiyachi yozsa, iltimosnomangizga javob kelsa, albom yoki oshxonaga rasm qo‘shilsa, shu yerda chiqadi." /> : (
         <div className="flex flex-col gap-2">
-          {data.map((n) => (
-            <motion.div key={n.id} variants={item} className="flex items-center gap-3 rounded-[22px] bg-white p-3 shadow-soft">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[16px] bg-tint-pink"><Emoji3D name={n.art} size={34} /></span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[14.5px] font-extrabold leading-snug">{n.title}</span>
-                <span className="block truncate text-[12.5px] font-semibold text-mute">{n.text} · {ago(n.at)}</span>
-              </span>
-            </motion.div>
-          ))}
+          {data.map((n) => {
+            const unread = n.id.startsWith('pay-') || new Date(n.at).toISOString() > seen;
+            return (
+              <motion.button key={n.id} variants={item} onClick={() => n.go && go?.(n.go)} className={`relative flex items-center gap-3 rounded-[22px] p-3 text-left shadow-soft ${unread ? 'bg-white' : 'bg-white/60'}`}>
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[16px] bg-tint-pink"><Emoji3D name={n.art} size={34} /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[14.5px] font-extrabold leading-snug">{n.title}</span>
+                  <span className="block truncate text-[12.5px] font-semibold text-mute">{n.text} · {ago(n.at)}</span>
+                </span>
+                {unread && <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-brand" />}
+              </motion.button>
+            );
+          })}
         </div>
       )}
     </Screen>
@@ -80,7 +81,7 @@ function LiveChat({ onBack }: { onBack: () => void }) {
   const [sendErr, setSendErr] = useState('');
   const end = useRef<HTMLDivElement>(null);
   const msgs = data ?? [];
-  useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth' }); }, [msgs.length]);
+  useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth' }); if (data) markSeen('chat'); }, [msgs.length, data]);
   const send = async (e: React.FormEvent) => {
     e.preventDefault(); const t = text.trim(); if (!t || busy) return;
     setBusy(true); setSendErr('');

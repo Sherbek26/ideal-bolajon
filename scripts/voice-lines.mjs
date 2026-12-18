@@ -5,7 +5,7 @@ import jitiFactory from 'jiti';
 import { writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const jiti = jitiFactory(fileURLToPath(import.meta.url), { alias: { '@': fileURLToPath(new URL('../src', import.meta.url)) }, interopDefault: true });
-const { books } = jiti('../src/lib/content.ts');
+const { books, twisters } = jiti('../src/lib/content.ts');
 const { quiz } = jiti('../src/lib/demo.ts');
 const S = jiti('../src/lib/subjects.ts');
 
@@ -42,6 +42,7 @@ S.emotions.forEach((e, i) => add('Tuyg‘ular', `tuygu-${i + 1}`, e.uz));
 S.emotionStories.forEach((e, i) => add('Tuyg‘ular', `tuygu-hikoya-${i + 1}`, e.text));
 S.roadQuiz.forEach((q, i) => add('Yo‘l qoidalari', `yol-${i + 1}`, q.q));
 quiz.forEach((q, i) => add('Viktorina', `viktorina-${i + 1}`, q.q));
+twisters.forEach((t, i) => add('Tez aytish', `tez-${i + 1}`, t.t));
 books.forEach((b) => {
   add('Kitoblar va ertaklar', `kitob-${b.id}-0`, b.title);
   b.pages.forEach((p, i) => add('Kitoblar va ertaklar', `kitob-${b.id}-${i + 1}`, p.text));

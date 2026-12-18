@@ -46,7 +46,7 @@ function renderPage(key: string, { go, back }: Nav) {
     case 'payment': return <Payment onBack={back} />;
     case 'health': return <Health onBack={back} />;
     case 'habits': return <Habits onBack={back} />;
-    case 'notifications': return <Notifications onBack={back} />;
+    case 'notifications': return <Notifications onBack={back} go={go} />;
     case 'chat': return <Chat onBack={back} />;
     case 'study': return arg === 'quiz' ? <Quiz onBack={back} /> : <Study onBack={back} go={go} />;
     case 'games': return arg ? <GamePlay id={arg} onBack={back} /> : <GamesList onBack={back} go={go} />;

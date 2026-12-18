@@ -7,7 +7,7 @@ import {
 import { Emoji3D } from '@/components/Emoji3D';
 import { Chip, IconBadge, Progress, RoundButton, Tile, item, list, tap } from '@/components/ui';
 import { child, counters, health, homeStudy, homeTiles as t } from '@/lib/demo';
-import { loadHealth, loadPayments, loadPhotos, loadPosts, monthLabel, som, useLiveQuery } from '@/lib/liveApi';
+import { loadHealth, loadPayments, loadPhotos, loadPosts, monthLabel, som, useLiveQuery, useUnread } from '@/lib/liveApi';
 import { useHabitsToday } from '@/screens/Habits';
 import { subjects } from '@/lib/subjects';
 import { nowInPlan } from '@/screens/Lessons';
@@ -28,6 +28,7 @@ export function Home({ open }: { open: (t: string) => void }) {
     return { due: pay.find((p) => !p.paid && p.amount > 0), anyPay: pay.length > 0, h: h.filter((x) => x.height != null || x.weight != null).pop(), post: posts[0], photos: photos.length };
   });
   const L = lq.live ? lq.data : null;
+  const un = useUnread();
   return (
     <div className="relative pb-32">
       {/* Gradient + bulut fon */}
@@ -57,8 +58,8 @@ export function Home({ open }: { open: (t: string) => void }) {
             </div>
           </div>
           <div className="flex shrink-0 gap-2">
-            <RoundButton icon={Bell} badge={lq.live ? 0 : counters.notifications} label="Bildirishnomalar" onClick={() => open('notifications')} />
-            <RoundButton icon={MessageCircle} badge={lq.live ? 0 : counters.chat} label="Chat" onClick={() => open('chat')} />
+            <RoundButton icon={Bell} badge={un.live ? un.notes : counters.notifications} label="Bildirishnomalar" onClick={() => open('notifications')} />
+            <RoundButton icon={MessageCircle} badge={un.live ? un.chat : counters.chat} label="Chat" onClick={() => open('chat')} />
           </div>
         </motion.header>
 

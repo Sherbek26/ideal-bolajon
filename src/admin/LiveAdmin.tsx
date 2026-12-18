@@ -1,7 +1,7 @@
 'use client';
 // Haqiqiy xodimlar paneli: Supabase bazasi bilan ishlaydi
 import { AnimatePresence, motion } from 'framer-motion';
-import { Baby, BookOpenCheck, CalendarCheck, Clapperboard, Check, HeartPulse, Images, Megaphone, MessageCircle, NotebookPen, Soup, UtensilsCrossed, Wallet, Copy, Download, KeyRound, LayoutGrid, Loader2, Lock, Pencil, Plus, Search, Trash2, UserPlus, Users, X } from 'lucide-react';
+import { Baby, BookOpenCheck, MessageSquareHeart, CalendarCheck, Clapperboard, Check, HeartPulse, Images, Megaphone, MessageCircle, NotebookPen, Soup, UtensilsCrossed, Wallet, Copy, Download, KeyRound, LayoutGrid, Loader2, Lock, Pencil, Plus, Search, Trash2, UserPlus, Users, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Emoji3D } from '@/components/Emoji3D';
 import { errText, loginEmail, loginFrom, sb, tempPassword, type Child, type Group, type Profile } from '@/lib/supa';
@@ -9,7 +9,7 @@ import { AdminShell, AuthCard, type NavItem } from './AdminShell';
 import { Btn, Card, Field, H2, inputCls, Pill, toast } from './kit';
 import { MealsAdmin, ReelsAdmin } from './ContentAdmin';
 import { MethodAdmin } from './MethodAdmin';
-import { AlbumAdmin, ChatAdmin, DayAdmin, HealthAdmin, MenuAdmin, PaymentsAdmin, PostsAdmin, RequestsAdmin, scopeOf } from './LiveSections';
+import { AlbumAdmin, ChatAdmin, DayAdmin, FeedbackAdmin, HealthAdmin, MenuAdmin, PaymentsAdmin, PostsAdmin, RequestsAdmin, scopeOf, useAdminCounts } from './LiveSections';
 
 const db = () => sb('admin');
 const ARTS = ['boy', 'teddy', 'car', 'sunflower', 'rocket', 'balloon', 'ball', 'rainbow', 'robot', 'star', 'cat', 'palette', 'dog', 'sun', 'puzzle', 'strawberry', 'globe', 'heart'];
@@ -145,15 +145,17 @@ function useData() {
 type Data = ReturnType<typeof useData>;
 
 /* ── Panel ───────────────────────────────── */
-type Key = 'dash' | 'chat' | 'requests' | 'album' | 'day' | 'health' | 'posts' | 'menu' | 'pay' | 'kids' | 'staff' | 'meals' | 'reels' | 'method' | 'me';
+type Key = 'dash' | 'chat' | 'requests' | 'feedback' | 'album' | 'day' | 'health' | 'posts' | 'menu' | 'pay' | 'kids' | 'staff' | 'meals' | 'reels' | 'method' | 'me';
 function Panel({ me, onOut }: { me: Profile; onOut: () => void }) {
   const boss = me.role === 'rahbar';
   const data = useData();
   const s = useMemo(() => scopeOf(me, data.groups, data.children), [me, data.groups, data.children]);
+  const cnt = useAdminCounts(s);
   const list: NavItem<Key>[] = [
     { key: 'dash', label: 'Bosh sahifa', icon: LayoutGrid },
-    { key: 'chat', label: 'Xabarlar', icon: MessageCircle },
-    { key: 'requests', label: 'Iltimoslar', icon: NotebookPen },
+    { key: 'chat', label: 'Xabarlar', icon: MessageCircle, badge: cnt.chat },
+    { key: 'requests', label: 'Iltimoslar', icon: NotebookPen, badge: cnt.requests },
+    ...(boss ? [{ key: 'feedback' as Key, label: 'Shikoyat va takliflar', icon: MessageSquareHeart, badge: cnt.feedback }] : []),
     { key: 'album', label: 'Albomga yuklash', icon: Images },
     { key: 'day', label: 'Bolaning kuni', icon: CalendarCheck },
     { key: 'health', label: 'Salomatlik', icon: HeartPulse },
@@ -173,6 +175,7 @@ function Panel({ me, onOut }: { me: Profile; onOut: () => void }) {
       case 'dash': return <Dash me={me} data={data} go={setSec} />;
       case 'chat': return <ChatAdmin s={s} />;
       case 'requests': return <RequestsAdmin s={s} />;
+      case 'feedback': return boss ? <FeedbackAdmin s={s} /> : null;
       case 'album': return <AlbumAdmin s={s} />;
       case 'day': return <DayAdmin s={s} />;
       case 'health': return <HealthAdmin s={s} />;
@@ -181,7 +184,7 @@ function Panel({ me, onOut }: { me: Profile; onOut: () => void }) {
       case 'pay': return <PaymentsAdmin s={s} />;
       case 'kids': return <Kids data={data} />;
       case 'staff': return <StaffLive me={me} data={data} />;
-      case 'meals': return <MealsAdmin />;
+      case 'meals': return <MealsAdmin s={s} />;
       case 'reels': return <ReelsAdmin />;
       case 'method': return <MethodAdmin />;
       default: return <MyPassword />;

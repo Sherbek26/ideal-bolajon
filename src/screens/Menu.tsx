@@ -67,15 +67,29 @@ export function Menu({ onBack }: { onBack: () => void }) {
           <path d="M30 40 C 70 60, 80 80, 70 130 S 20 190, 30 240 S 80 300, 70 340 S 20 400, 30 460" fill="none" stroke="#F3B4C8" strokeWidth="0.7" strokeDasharray="2.2 2.2" vectorEffect="non-scaling-stroke" style={{ strokeWidth: 3 }} />
         </svg>
         <motion.div key={day.toDateString()} initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.08 } } }} className="relative flex flex-col gap-1">
-          {meals.map((m, i) => (
-            <motion.div key={m.key} variants={{ hidden: { opacity: 0, scale: 0.7 }, show: { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 300, damping: 22 } } }}
-              className={`flex ${i % 2 ? 'justify-end' : 'justify-start'}`}>
+          {meals.map((m, i) => {
+            const ph = photos.filter((p) => p.meal === m.key);
+            const pop = { hidden: { opacity: 0, scale: 0.7 }, show: { opacity: 1, scale: 1, transition: { type: 'spring' as const, stiffness: 300, damping: 22 } } };
+            if (ph.length) return (
+              <motion.div key={m.key} variants={pop} className="relative my-2 overflow-hidden rounded-[30px] bg-white shadow-soft">
+                <button onClick={() => setView(ph[0])} aria-label="Taom rasmini kattalashtirish" className="relative block w-full">
+                  <img src={ph[0].url} alt={m.title} className="aspect-[4/3] w-full object-cover" />
+                  <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[12.5px] font-extrabold text-solid-purple shadow-soft">{ph[0].group}</span>
+                  {ph.length > 1 && <span className="absolute right-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[12.5px] font-black text-white">+{ph.length - 1} rasm</span>}
+                </button>
+                <div className="flex items-center gap-3 p-4" style={{ background: circles[i % circles.length] }}>
+                  <Emoji3D name={m.art} size={48} />
+                  <div className="min-w-0">
+                    <div className="font-hand text-[24px] leading-none text-brand">{m.title}</div>
+                    <div className="mt-1 text-[15px] font-extrabold leading-tight">{m.dish}</div>
+                    {ph[0].caption && <div className="mt-0.5 text-[12.5px] font-semibold text-mute">{ph[0].caption}</div>}
+                  </div>
+                </div>
+              </motion.div>
+            );
+            return (
+            <motion.div key={m.key} variants={pop} className={`flex ${i % 2 ? 'justify-end' : 'justify-start'}`}>
               <div className="relative grid h-[190px] w-[190px] place-items-center rounded-full p-5 text-center shadow-soft" style={{ background: circles[i % circles.length] }}>
-                {(() => { const ph = photos.filter((p) => p.meal === m.key); return ph.length ? (
-                  <button onClick={() => setView(ph[0])} aria-label="Taom rasmi" className={`absolute -top-1 ${i % 2 ? '-left-2' : '-right-2'} h-[72px] w-[72px] overflow-hidden rounded-full border-4 border-white shadow-lift`}>
-                    <img src={ph[0].url} alt="" className="h-full w-full object-cover" />
-                    {ph.length > 1 && <span className="absolute bottom-0 right-0 rounded-full bg-brand px-1.5 text-[11px] font-black text-white">+{ph.length - 1}</span>}
-                  </button>) : null; })()}
                 <div className="flex flex-col items-center">
                   <Emoji3D name={m.art} size={58} />
                   <div className="mt-1 font-hand text-[23px] leading-none text-brand">{m.title}</div>
@@ -84,18 +98,22 @@ export function Menu({ onBack }: { onBack: () => void }) {
                 </div>
               </div>
             </motion.div>
-          ))}
+            );
+          })}
         </motion.div>
       </div>
 
       {photos.length > 0 && (
         <Item className="relative mt-6 rounded-[26px] bg-white p-4 shadow-soft">
           <div className="mb-3 flex items-center gap-2 text-[17px] font-extrabold"><Camera size={20} className="text-brand" />Oshxonadan rasmlar</div>
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="flex flex-col gap-3">
             {photos.map((p) => (
-              <button key={p.id} onClick={() => setView(p)} className="relative overflow-hidden rounded-[18px]">
-                <img src={p.url} alt={p.meal} className="aspect-square w-full object-cover" />
-                <span className="absolute bottom-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-[12px] font-extrabold text-brand">{p.meal}</span>
+              <button key={p.id} onClick={() => setView(p)} className="relative overflow-hidden rounded-[22px]">
+                <img src={p.url} alt={p.meal} className="aspect-[4/3] w-full object-cover" />
+                <span className="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
+                  <span className="rounded-full bg-white/95 px-2.5 py-1 text-[12.5px] font-extrabold text-brand">{p.meal}</span>
+                  <span className="rounded-full bg-white/95 px-2.5 py-1 text-[12.5px] font-extrabold text-solid-purple">{p.group}</span>
+                </span>
               </button>
             ))}
           </div>
@@ -107,7 +125,7 @@ export function Menu({ onBack }: { onBack: () => void }) {
           className="pointer-events-auto absolute inset-0 z-[70] flex flex-col items-center justify-center bg-black/85 p-4">
           <button aria-label="Yopish" className="absolute right-4 top-[max(16px,env(safe-area-inset-top))] grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white"><X /></button>
           <img src={view.url} alt={view.meal} className="max-h-[75%] w-full rounded-[22px] object-contain" />
-          <div className="mt-3 text-center text-white"><div className="font-hand text-[24px]">{view.meal}</div>{view.caption && <div className="text-[14px] font-semibold opacity-85">{view.caption}</div>}</div>
+          <div className="mt-3 text-center text-white"><div className="font-hand text-[24px]">{view.meal} · {view.group}</div>{view.caption && <div className="text-[14px] font-semibold opacity-85">{view.caption}</div>}</div>
         </motion.div>
       )}</AnimatePresence></Overlay>
     </Screen>

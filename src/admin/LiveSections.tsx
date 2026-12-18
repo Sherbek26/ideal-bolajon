@@ -17,6 +17,7 @@ export function scopeOf(me: Profile, groups: Group[], kids: Kid[]): Scope {
   return { me, groups: groups.filter((g) => g.id === me.group_id), kids: kids.filter((k) => k.group_id && k.group_id === me.group_id) };
 }
 const today = () => dayKey(new Date());
+const som = (n: number) => n.toLocaleString('ru-RU').replace(/\s|,/g, ' ');
 const when = (iso: string) => {
   const d = new Date(iso); const t = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
   return dayKey(d) === today() ? t : `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')} ${t}`;
@@ -24,7 +25,7 @@ const when = (iso: string) => {
 const NoKids = () => <Card><p className="py-6 text-center text-[14px] font-bold text-mute">Sizga hali guruh biriktirilmagan yoki guruhda bola yo‘q. Rahbar guruh biriktirgach, bu yerda chiqadi.</p></Card>;
 const Spin = () => <div className="flex justify-center py-10"><Loader2 className="animate-spin text-brand" /></div>;
 
-function GroupPick({ s, value, onChange, all }: { s: Scope; value: string; onChange: (v: string) => void; all?: string }) {
+export function GroupPick({ s, value, onChange, all }: { s: Scope; value: string; onChange: (v: string) => void; all?: string }) {
   if (s.me.role !== 'rahbar' && !all) return null;
   return (
     <select value={value} onChange={(e) => onChange(e.target.value)} className={`${inputCls} !w-auto`}>
@@ -497,7 +498,7 @@ export function PaymentsAdmin({ s }: { s: Scope }) {
   const [month, setMonth] = useState(thisMonth());
   const [g, setG] = useState('');
   const [rows, setRows] = useState<Record<string, Pay> | null>(null);
-  const [def, setDef] = useState('');
+  const [def, setDef] = useState('500000');
   const kids = s.kids.filter((k) => !g || k.group_id === g);
   const load = useCallback(async () => {
     setRows(null);
@@ -520,6 +521,12 @@ export function PaymentsAdmin({ s }: { s: Scope }) {
     if (!list.length) return toast('Bu oy uchun hammaga summa qo‘yilgan');
     if (await save(list)) toast(`${list.length} ta bolaga summa qo‘yildi`);
   };
+  const fillAll = async () => {
+    const a = amountOf(def); if (!a) return toast('Summani yozing');
+    if (!confirm(`${kids.length} ta bolaning shu oydagi summasi ${som(a)} so‘m qilinsinmi? To‘langan belgisi o‘zgarmaydi.`)) return;
+    const list = kids.map((k) => ({ child_id: k.id, month, amount: a, paid: rows?.[k.id]?.paid ?? false }));
+    if (await save(list)) toast(`${list.length} ta bolaga ${som(a)} so‘m qo‘yildi`);
+  };
   const paidN = kids.filter((k) => rows?.[k.id]?.paid).length;
   return (
     <div className="flex flex-col gap-4">
@@ -532,6 +539,7 @@ export function PaymentsAdmin({ s }: { s: Scope }) {
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <input inputMode="numeric" value={def} onChange={(e) => setDef(e.target.value)} placeholder="Oylik summa, so‘m" className={`${inputCls} !w-[200px]`} />
           <Btn small variant="soft" onClick={fill}>Summasi yo‘qlarga qo‘yish</Btn>
+          <Btn small variant="ghost" onClick={fillAll}>Hammasiga shu summani qo‘yish</Btn>
         </div>
         <p className="mt-2 text-[12.5px] font-semibold text-mute">Ota-ona ilovasining «To‘lov» bo‘limida shu oy summasi va to‘langan-to‘lanmagani chiqadi.</p>
       </Card>
@@ -583,4 +591,70 @@ export function MenuAdmin() {
       )}
     </Card>
   );
+}
+
+/* ═════════ Shikoyat va takliflar (faqat rahbar) ═════════ */
+type Fb = { id: string; kind: string; body: string; seen: boolean; created_at: string; child_id: string | null; parent_id: string | null };
+export function FeedbackAdmin({ s }: { s: Scope }) {
+  const [rows, setRows] = useState<Fb[] | null>(null);
+  const [tab, setTab] = useState<string>('');
+  const load = useCallback(async () => {
+    const { data, error } = await db().from('feedback').select('*').order('created_at', { ascending: false }).limit(300);
+    if (error) toast(errText(error)); else setRows(data as Fb[]);
+  }, []);
+  useEffect(() => { load(); }, [load]);
+  if (s.me.role !== 'rahbar') return <Card><p className="py-6 text-center text-[14px] font-bold text-mute">Bu bo‘limni faqat rahbar ko‘radi.</p></Card>;
+  if (!rows) return <Spin />;
+  const kid = (id: string | null) => s.kids.find((k) => k.id === id);
+  const shown = rows.filter((r) => !tab || r.kind === tab);
+  const mark = async (r: Fb) => {
+    const { error } = await db().from('feedback').update({ seen: !r.seen }).eq('id', r.id);
+    if (error) return toast(errText(error)); load();
+  };
+  const tone: Record<string, 'red' | 'green' | 'yellow'> = { Shikoyat: 'red', Rahmat: 'green', Taklif: 'yellow' };
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-[13.5px] font-bold text-mute">Ota-onalarning shikoyat, taklif va rahmatlarini faqat siz ko‘rasiz. Tarbiyachilarga bu bo‘lim ko‘rinmaydi.</p>
+      <div className="flex flex-wrap gap-2">
+        {['', 'Shikoyat', 'Taklif', 'Rahmat'].map((t) => <Btn key={t || 'all'} small variant={tab === t ? 'primary' : 'ghost'} onClick={() => setTab(t)}>{t || 'Hammasi'} ({rows.filter((r) => !t || r.kind === t).length})</Btn>)}
+      </div>
+      {!shown.length && <Card><p className="py-6 text-center text-[14px] font-bold text-mute">Hozircha yozilmagan.</p></Card>}
+      {shown.map((r) => {
+        const k = kid(r.child_id);
+        return (
+          <Card key={r.id} className={`!p-4 ${r.seen ? 'opacity-70' : ''}`}>
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2"><Pill tone={tone[r.kind] ?? 'yellow'}>{r.kind}</Pill><span className="text-[12.5px] font-bold text-mute">{when(r.created_at)}</span></div>
+                <div className="mt-1 text-[13px] font-bold text-mute">{k?.parent?.full_name ?? 'Ota-ona'}{k ? ` · ${k.full_name}` : ''}{k?.parent?.phone ? ` · ${k.parent.phone}` : ''}</div>
+                <p className="mt-1.5 whitespace-pre-wrap text-[14.5px] font-semibold">{r.body}</p>
+              </div>
+              <Btn small variant={r.seen ? 'ghost' : 'primary'} onClick={() => mark(r)}><Check size={15} />{r.seen ? 'O‘qilgan' : 'O‘qidim'}</Btn>
+            </div>
+          </Card>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Yon menyudagi raqamlar: javob kutayotgan xabarlar, yangi iltimoslar, o'qilmagan shikoyatlar */
+export function useAdminCounts(s: Scope) {
+  const [c, setC] = useState<{ chat: number; requests: number; feedback: number }>({ chat: 0, requests: 0, feedback: 0 });
+  const ids = useMemo(() => s.kids.map((k) => k.id), [s.kids]);
+  const boss = s.me.role === 'rahbar';
+  const load = useCallback(async () => {
+    if (!ids.length) { setC({ chat: 0, requests: 0, feedback: 0 }); return; }
+    const [m, r, f] = await Promise.all([
+      db().from('messages').select('child_id, sender_id, created_at').in('child_id', ids).order('created_at', { ascending: false }).limit(800),
+      db().from('requests').select('id', { count: 'exact', head: true }).in('child_id', ids).eq('status', 'pending'),
+      boss ? db().from('feedback').select('id', { count: 'exact', head: true }).eq('seen', false) : Promise.resolve({ count: 0 })
+    ]);
+    const last = new Map<string, string | null>();
+    for (const x of (m.data ?? []) as { child_id: string; sender_id: string | null }[]) if (!last.has(x.child_id)) last.set(x.child_id, x.sender_id);
+    const chat = s.kids.filter((k) => k.parent && last.get(k.id) === k.parent.id).length;
+    setC({ chat, requests: r.count ?? 0, feedback: (f as { count: number | null }).count ?? 0 });
+  }, [ids, boss, s.kids]);
+  useEffect(() => { load(); const t = setInterval(() => { if (document.visibilityState === 'visible') load(); }, 20000); return () => clearInterval(t); }, [load]);
+  return c;
 }

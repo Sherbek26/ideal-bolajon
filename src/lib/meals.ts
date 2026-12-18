@@ -1,14 +1,16 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-export const MEALS = ['Nonushta', 'Lanch', 'Tushlik', 'Peshin choyi', 'Kechki ovqat'] as const;
-export type MealPhoto = { id: string; day: string; meal: string; path: string; caption: string | null; url?: string };
+export const MEALS = ['Nonushta', 'Lanch', 'Tushlik', 'Kechki choy'] as const;
+export type MealPhoto = { id: string; day: string; meal: string; path: string; caption: string | null; group_id: string | null; group: string; url?: string };
 
 /** Mahalliy sana: 2026-12-15 */
 export const dayKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 export async function loadMealPhotos(c: SupabaseClient, day: string): Promise<MealPhoto[]> {
-  const { data, error } = await c.from('meal_photos').select('id,day,meal,path,caption').eq('day', day).order('created_at');
-  if (error || !data?.length) return [];
+  const { data: rows, error } = await c.from('meal_photos').select('id,day,meal,path,caption,group_id,groups(name)').eq('day', day).order('created_at');
+  if (error || !rows?.length) return [];
+  const data = (rows as unknown as (Omit<MealPhoto, 'group' | 'url'> & { groups: { name: string } | null })[])
+    .map(({ groups, ...p }) => ({ ...p, group: groups?.name ?? 'Hamma guruhlar' }));
   const { data: signed } = await c.storage.from('photos').createSignedUrls(data.map((p) => p.path), 3600);
   const urls = new Map((signed ?? []).map((s) => [s.path, s.signedUrl]));
   return data.map((p) => ({ ...p, url: urls.get(p.path) ?? undefined }));
